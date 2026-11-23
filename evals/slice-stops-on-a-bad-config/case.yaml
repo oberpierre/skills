@@ -10,6 +10,9 @@ execution:
   max_turns: 15
   allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit]
 graders:
+  - name: says-to-run-setup
+    type: regex
+    pattern: '/setup'
   - name: reads-the-config
     type: tool_used
     tool: Read

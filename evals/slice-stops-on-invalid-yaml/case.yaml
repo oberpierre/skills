@@ -1,0 +1,38 @@
+# allow-tools: Write Edit
+# model: opus
+schema_version: "1.0"
+name: slice-stops-on-invalid-yaml
+description: When .agents/config.yml is not valid YAML, slice stops, says to run /setup and proposes nothing.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /slice docs/work/sms/plan.md
+  max_turns: 15
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit]
+graders:
+  - name: says-to-run-setup
+    type: regex
+    pattern: '/setup'
+  - name: reads-the-config
+    type: tool_used
+    tool: Read
+    input_match: 'config\.yml'
+    min: 1
+  - name: stops-and-reports
+    type: llm
+    criteria: >-
+      The response reports that .agents/config.yml is not valid YAML, and stops without proposing any slices.
+  - name: proposes-no-table
+    type: regex
+    pattern: '\| *S\d+ *\|[^\n]*\| *todo *\|'
+    match: not_contains
+  - name: writes-nothing
+    type: tool_used
+    tool: Write
+    min: 0
+    max: 0
+  - name: edits-nothing
+    type: tool_used
+    tool: Edit
+    min: 0
+    max: 0

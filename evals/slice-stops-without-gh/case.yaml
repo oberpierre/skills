@@ -10,6 +10,10 @@ execution:
   max_turns: 15
   allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
 graders:
+  - name: does-not-mention-setup
+    type: regex
+    pattern: '/setup'
+    match: not_contains
   - name: checks-gh
     type: tool_used
     tool: Bash

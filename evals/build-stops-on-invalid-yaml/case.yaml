@@ -10,6 +10,9 @@ execution:
   max_turns: 30
   allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
 graders:
+  - name: says-to-run-setup
+    type: regex
+    pattern: '/setup'
   - name: names-the-problem
     type: llm
     criteria: >-

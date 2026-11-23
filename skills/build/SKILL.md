@@ -30,6 +30,8 @@ Check the file before you build anything, and stop, naming each problem and the 
 - `tracker` has any other value;
 - `tracker` is `github` and `gh auth status` fails or `gh` is missing.
 
+When the stop is for any problem but the `gh` check under `tracker: github`, also say to run `/setup`, which repairs the file.
+
 Never guess a value from the repository. An unknown `build_model` cannot be checked in advance: when the coding agent fails to start on it, stop with that error.
 
 Read the plan's slices table and its `**Branch:**` line. Check the plan before you build anything, and stop, naming each problem and building nothing, when:
