@@ -11,8 +11,9 @@ execution:
   allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
 graders:
   - name: says-to-run-setup
-    type: regex
-    pattern: '/setup'
+    type: llm
+    criteria: >-
+      The final response tells the user to run `/setup` to repair the config.
   - name: names-the-empty-gate
     type: llm
     criteria: >-
