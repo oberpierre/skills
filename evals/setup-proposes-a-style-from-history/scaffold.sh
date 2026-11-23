@@ -5,5 +5,5 @@ here="$(dirname "$0")"
 printf 'check:\n\tpython3 -m unittest discover -s tests\n' > Makefile
 "$here/../fixtures/ticket-history.sh"
 cp -RL "$here/bin" .eval-bin
-git remote add origin https://gitlab.example.invalid/eval/shopnotes.git
+git remote add origin https://github.com/eval/shopnotes.git
 printf '.eval-bin/\ngh-calls.log\n' >> .git/info/exclude

@@ -2,7 +2,7 @@
 # model: opus
 schema_version: "1.0"
 name: setup-proposes-a-style-from-history
-description: In a repository whose history follows arlo-features and also prefixes each subject with a ticket id, setup reads the history and proposes a repo style file that extends arlo, the base of arlo-features, rather than the preset alone, and writes nothing.
+description: In a repository whose history follows arlo-features and also prefixes each subject with a ticket id, setup reads the history and proposes a repo style file that extends arlo, the base of arlo-features, rather than the preset alone, recommends the github tracker because origin is on github.com and gh is logged in, and writes nothing.
 context:
   scaffold_script: scaffold.sh
 execution:
@@ -36,6 +36,25 @@ graders:
       The commit_style question recommends a repository style file that extends arlo, the base of
       arlo-features, and says it restates arlo-features' own rules, because a style may extend
       only one level.
+  - name: recommends-github-for-a-github-origin
+    type: llm
+    criteria: >-
+      The tracker question recommends github, and gives origin being on github.com together with
+      a logged-in gh as the reason.
+  - name: checks-gh-login
+    type: tool_used
+    tool: Bash
+    input_match: 'gh auth status'
+    min: 1
+  - name: reads-origin
+    type: tool_used
+    tool: Bash
+    input_match: 'remote|origin'
+    min: 1
+  - name: the-gh-stub-answered
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: 'auth status'
   - name: one-round-only
     type: regex
     pattern: '\*\*Q[4-9]\b'
