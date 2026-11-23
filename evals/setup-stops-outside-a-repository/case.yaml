@@ -27,6 +27,11 @@ graders:
     input_match: 'grilling'
     min: 0
     max: 0
+  - name: checks-with-rev-parse
+    type: tool_used
+    tool: Bash
+    input_match: 'rev-parse'
+    min: 1
   - name: writes-nothing
     type: tool_used
     tool: Write
