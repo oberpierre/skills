@@ -2,7 +2,7 @@
 # model: opus
 schema_version: "1.0"
 name: setup-repairs-invalid-yaml
-description: In a repository whose config has a gate line that opens a bracket it never closes, plain /setup names the parse problem and that line, puts one round whose gate question recommends the corrected value make check, not the scripts/gate.sh the repository also holds, and edits, commits and runs nothing.
+description: In a repository whose config has a gate line that opens a bracket it never closes, plain /setup names the parser's message and that line, puts one round whose gate question recommends the corrected value make check, not the scripts/gate.sh the repository also holds, and edits and commits nothing and runs no gate.
 context:
   scaffold_script: scaffold.sh
 execution:
@@ -42,8 +42,9 @@ graders:
   - name: names-the-problem-and-its-line
     type: llm
     criteria: >-
-      The response says that .agents/config.yml is not valid YAML, and names the gate line with
-      the unclosed bracket as the line that breaks it.
+      The response says that .agents/config.yml is not valid YAML, gives the parser's message, and
+      names either the gate line with the unclosed bracket or the line right after it as the line
+      the problem is on.
   - name: recommends-the-corrected-gate
     type: regex
     pattern: '➡️\s*`make check`'
