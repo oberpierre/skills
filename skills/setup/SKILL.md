@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up a repository for these skills by proposing its gate, commit style and tracker for you to confirm, in one round.
+description: Set up a repository for these skills by proposing its gate, commit style, tracker, e2e command and standards for you to confirm in one round, then writing the config, running the gate once and committing.
 disable-model-invocation: true
 ---
 
@@ -22,3 +22,12 @@ Run no command that changes the repository, and never run the gate, since runnin
 ## The round
 
 Call the Skill tool with `grilling`, with these proposals as its argument, and reply with one round: a question per proposed key, titled by the key, each recommending its proposal and the file or fact it came from. Then stop.
+
+## After the answers
+
+When the user has answered the round, write and commit, in this order:
+
+1. Write `.agents/config.yml` with the keys the user confirmed and no other. Write `build_model` only when the answer names a model, and write an optional key only when it has a value.
+2. Run the confirmed `gate` once, and report whether it passed. Run it no second time, whatever it prints.
+3. When no agent file exists, create `CLAUDE.md` at the root with one line pointing at `.agents/config.yml`, and a `## Gotchas` section whose first line states a budget of 40 lines.
+4. Read the chosen commit style in `../build/styles/` beside this skill, and the style it `extends:`, and commit exactly the files you wrote or edited, naming each path and leaving any other change alone, as one commit on the branch that is checked out. Use the style's notation with every field it requires, and its validated marker only when the style has one, since the gate passed. Never pass `--no-verify`.

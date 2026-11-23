@@ -9,7 +9,7 @@ Built for solo projects, and usable in any repository: the build, test and track
 ## How it works
 
 ```
-/setup     once per repository: gate command, tracker, commit style
+/setup     once per repository: gate command, commit style, tracker, e2e command, standards
 /grill     you decide the shape, in rounds of questions, ending with a challenge of the plan
 /slice     the plan as ordered vertical slices, each with its acceptance test
 /build     one slice, or the whole feature, test-first, one commit per behaviour
