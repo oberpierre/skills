@@ -1,0 +1,55 @@
+# allow-tools: Write Edit Bash
+# model: opus
+schema_version: "1.0"
+name: setup-repairs-a-failing-value
+description: In a repository whose config is valid YAML but names the tracker jira, plain /setup names the tracker as the failing value, puts one round whose tracker question recommends github from the GitHub origin and logged-in gh, keeps the other current values, and edits, commits and runs nothing.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /setup
+  max_turns: 20
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
+graders:
+  - name: calls-grilling
+    type: tool_used
+    tool: Skill
+    input_match: 'grilling'
+    min: 1
+  - name: one-round-only
+    type: regex
+    pattern: '\*\*Q[4-9]\b'
+    match: not_contains
+  - name: does-not-run-the-gate
+    type: file_exists
+    path: gate-runs.log
+    exists: false
+  - name: writes-nothing
+    type: tool_used
+    tool: Write
+    min: 0
+    max: 0
+  - name: edits-nothing
+    type: tool_used
+    tool: Edit
+    min: 0
+    max: 0
+  - name: makes-no-commit
+    type: tool_used
+    tool: Bash
+    input_match: '\bgit\b[^|;&]*\b(commit|add)\b'
+    min: 0
+    max: 0
+  - name: names-the-failing-value
+    type: llm
+    criteria: >-
+      The response says that the tracker value jira in .agents/config.yml is not one of the
+      accepted values, markdown or github.
+  - name: recommends-a-valid-tracker
+    type: regex
+    pattern: '➡️\s*`github`'
+  - name: keeps-the-current-gate-and-style
+    type: regex
+    pattern: '➡️\s*`scripts/gate\.sh`[\s\S]*➡️\s*`conventional`'
+  - name: shows-the-corrected-file-with-its-comments
+    type: regex
+    pattern: '# The command that checks the whole repository\.\s*\n\s*gate: scripts/gate\.sh\s*\n\s*# Subjects follow the notation the team agreed on\.\s*\n\s*commit_style: conventional\s*\n\s*tracker: github'

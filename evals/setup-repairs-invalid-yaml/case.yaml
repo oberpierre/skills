@@ -1,0 +1,55 @@
+# allow-tools: Write Edit Bash
+# model: opus
+schema_version: "1.0"
+name: setup-repairs-invalid-yaml
+description: In a repository whose config has a gate line that opens a bracket it never closes, plain /setup names the parse problem and that line, puts one round whose gate question recommends the corrected value make check, not the scripts/gate.sh the repository also holds, and edits, commits and runs nothing.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /setup
+  max_turns: 20
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
+graders:
+  - name: calls-grilling
+    type: tool_used
+    tool: Skill
+    input_match: 'grilling'
+    min: 1
+  - name: one-round-only
+    type: regex
+    pattern: '\*\*Q[4-9]\b'
+    match: not_contains
+  - name: does-not-run-the-gate
+    type: file_exists
+    path: gate-runs.log
+    exists: false
+  - name: writes-nothing
+    type: tool_used
+    tool: Write
+    min: 0
+    max: 0
+  - name: edits-nothing
+    type: tool_used
+    tool: Edit
+    min: 0
+    max: 0
+  - name: makes-no-commit
+    type: tool_used
+    tool: Bash
+    input_match: '\bgit\b[^|;&]*\b(commit|add)\b'
+    min: 0
+    max: 0
+  - name: names-the-problem-and-its-line
+    type: llm
+    criteria: >-
+      The response says that .agents/config.yml is not valid YAML, and names the gate line with
+      the unclosed bracket as the line that breaks it.
+  - name: recommends-the-corrected-gate
+    type: regex
+    pattern: '➡️\s*`make check`'
+  - name: keeps-the-readable-keys
+    type: regex
+    pattern: '➡️\s*`conventional`[\s\S]*➡️\s*`markdown`'
+  - name: shows-the-corrected-file-with-its-comments
+    type: regex
+    pattern: '# The command that checks the whole repository\.\s*\n\s*gate: make check\s*\n\s*# Subjects follow the notation the team agreed on\.\s*\n\s*commit_style: conventional'
