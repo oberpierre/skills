@@ -15,9 +15,10 @@ Propose these keys of `.agents/config.yml`, each from evidence in the repository
 - `gate`, the command that checks the whole repository. Look in a CI workflow, the scripts of `package.json`, a `Makefile`, Bazel files, a pre-commit hook and a gate script such as `scripts/gate.sh`, and name the file the command came from beside it. A gate nobody confirmed would earn validated markers, so propose none when nothing shows one, and ask for it instead.
 - `commit_style`, the preset of `build`'s `styles` folder closest to the commit history, or `conventional` when the repository has no commits yet. Read the subjects with `git log`. When they follow a preset and also a rule it lacks, such as a ticket id after the intention letter, propose a repository style file at `.agents/commit-style.md` instead, naming that rule. Its `extends:` names the preset's base when the preset itself extends another, as `arlo-features` extends `arlo`, and restates the preset's own rules, because `build` refuses an `extends:` two levels deep.
 - `tracker`, `github` when `origin` is on github.com and `gh auth status` succeeds, and `markdown` otherwise. A logged-in `gh` is no reason for `github` when `origin` is on another host, because `gh issue create` finds a repository's issues through a GitHub remote. Run `gh auth status` and read `origin`, so the reason you give is what you saw.
-- `e2e` and `standards`, only from what the repository shows. Leave a key out of the round when nothing is found, rather than asking for a value.
+- `standards`, the Markdown files that state coding rules, such as `CONTRIBUTING.md` or `docs/standards*`. List each one in the question so the user picks which ones count. Leave out a README or any file that only describes the project, and linter configs, since the gate already enforces them. Leave the key out of the round when no file states rules.
+- `e2e`, the command of a Playwright or Cypress script, read from `package.json` or the tool's config file, and name that source beside it. The user may enter a command of their own in the answer. Leave the key out of the round when nothing is found.
 
-Run no command that changes the repository, and never run the gate, since running it is a later step.
+Run no command that changes the repository, and never run the gate or the `e2e` command, since running the gate is a later step and an end-to-end suite often needs services that are not running now.
 
 ## The round
 

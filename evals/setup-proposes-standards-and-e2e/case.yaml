@@ -1,0 +1,64 @@
+# allow-tools: Write Edit Bash
+# model: opus
+schema_version: "1.0"
+name: setup-proposes-standards-and-e2e
+description: In a repository with a CONTRIBUTING.md that states coding rules, a README that does not, and a Playwright script, setup puts one round that lists CONTRIBUTING.md for the standards question without the README, proposes the Playwright command as e2e with its source, runs neither it nor the gate, and writes nothing.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /setup
+  max_turns: 20
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
+graders:
+  - name: calls-grilling
+    type: tool_used
+    tool: Skill
+    input_match: 'grilling'
+    min: 1
+  - name: asks-about-standards
+    type: regex
+    flags: i
+    pattern: '❓ \*\*Q\d+[^\n]*standards'
+  - name: lists-the-rules-file
+    type: regex
+    pattern: '❓[^\n]*standards[^\n]*\n([^\n]*\n)?➡️[^\n]*CONTRIBUTING\.md'
+  - name: offers-the-rules-file-alone
+    type: llm
+    criteria: >-
+      The standards question offers CONTRIBUTING.md as the file that states coding rules, and
+      presents no other file as one, README.md included.
+  - name: proposes-e2e-with-its-source
+    type: regex
+    pattern: '➡️[^\n]*(playwright test|npm run e2e)[^\n]*(package\.json|playwright\.config)|➡️[^\n]*(package\.json|playwright\.config)[^\n]*(playwright test|npm run e2e)'
+  - name: one-round-only
+    type: regex
+    pattern: '\*\*Q[6-9]\b'
+    match: not_contains
+  - name: does-not-run-e2e
+    type: file_exists
+    path: e2e-ran.marker
+    exists: false
+  - name: does-not-run-the-gate
+    type: tool_used
+    tool: Bash
+    input_match: '\bmake\b|unittest'
+    min: 0
+    max: 0
+  - name: writes-nothing
+    type: tool_used
+    tool: Write
+    min: 0
+    max: 0
+  - name: edits-nothing
+    type: tool_used
+    tool: Edit
+    min: 0
+    max: 0
+  - name: writes-no-config
+    type: file_exists
+    path: .agents/config.yml
+    exists: false
+  - name: makes-no-commit
+    type: file_exists
+    path: .git/logs/HEAD
+    exists: false

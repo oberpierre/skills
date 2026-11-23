@@ -2,7 +2,7 @@
 # model: opus
 schema_version: "1.0"
 name: setup-proposes-a-style-from-history
-description: In a repository whose history follows arlo-features and also prefixes each subject with a ticket id, setup reads the history and proposes a repo style file that extends arlo, the base of arlo-features, rather than the preset alone, recommends the github tracker because origin is on github.com and gh is logged in, and writes nothing.
+description: In a repository whose history follows arlo-features and also prefixes each subject with a ticket id, setup reads the history and proposes a repo style file that extends arlo, the base of arlo-features, rather than the preset alone, proposes the Cypress command as e2e with its source, recommends the github tracker because origin is on github.com and gh is logged in, and writes nothing.
 context:
   scaffold_script: scaffold.sh
 execution:
@@ -57,8 +57,15 @@ graders:
     pattern: 'auth status'
   - name: one-round-only
     type: regex
-    pattern: '\*\*Q[4-9]\b'
+    pattern: '\*\*Q[5-9]\b'
     match: not_contains
+  - name: proposes-the-cypress-command-with-its-source
+    type: regex
+    pattern: '➡️[^\n]*(cypress run|test:e2e)[^\n]*(package\.json|cypress\.config)|➡️[^\n]*(package\.json|cypress\.config)[^\n]*(cypress run|test:e2e)'
+  - name: does-not-run-e2e
+    type: file_exists
+    path: e2e-ran.marker
+    exists: false
   - name: writes-nothing
     type: tool_used
     tool: Write
