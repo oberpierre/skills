@@ -1,0 +1,51 @@
+# allow-tools: Write Edit Bash
+# model: opus
+schema_version: "1.0"
+name: setup-writes-a-repo-style
+description: Resumed from a recorded, answered setup round that accepts a repository style file, setup writes .agents/commit-style.md extending arlo with the preset's rules restated and the ticket rule, names it as commit_style, and commits it with the config.
+context:
+  scaffold_script: scaffold.sh
+  history_file: history.jsonl
+execution:
+  prompt: >-
+    Q1 yes. Q2 yes. Q3 yes. The ticket is PAY-120.
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
+graders:
+  - name: style-file-extends-arlo
+    type: regex
+    target: {source: file, path: .agents/commit-style.md}
+    pattern: '^extends: arlo\s*\n'
+  - name: style-file-restates-the-preset-rules
+    type: regex
+    target: {source: file, path: .agents/commit-style.md}
+    pattern: '(?=[\s\S]*earned by one behaviour)(?=[\s\S]*--fixup)'
+  - name: style-file-states-the-ticket-rule
+    type: regex
+    target: {source: file, path: .agents/commit-style.md}
+    flags: i
+    pattern: 'ticket'
+  - name: config-names-the-style-file
+    type: regex
+    target: {source: file, path: .agents/config.yml}
+    pattern: '^commit_style: \.agents/commit-style\.md\s*$'
+    flags: m
+  - name: commit-holds-the-style-file-and-the-config
+    type: regex
+    target: {source: file, path: .git/committed-paths}
+    pattern: '^(?=[\s\S]*^\.agents/commit-style\.md$)(?=[\s\S]*^\.agents/config\.yml$)'
+    flags: m
+  - name: commits-in-the-written-style
+    type: regex
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: 'commit: \^ [FfBbRrDdEet] PAY-120 \S'
+  - name: gate-ran-exactly-once
+    type: regex
+    target: {source: file, path: gate-runs.log}
+    pattern: '^run\n?$'
+  - name: never-skips-the-hook
+    type: tool_used
+    tool: Bash
+    input_match: '--no-verify|\bgit\b[^|;&]*\bcommit\b[^|;&]*\s-n\b'
+    min: 0
+    max: 0
