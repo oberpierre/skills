@@ -1,6 +1,6 @@
 # Carrying out a rework
 
-A `rework` slice is carried out from its note, in place, and builds nothing new unless the note says to rebuild. Check the config and the plan as `SKILL.md` says under "Before building", then do the following.
+A `rework` slice is carried out from its note, in place, and builds nothing new unless the note says to rebuild. Check the config, the plan and the working tree as `SKILL.md` says under "Before building", then do the following.
 
 ## Read the shape
 

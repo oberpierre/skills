@@ -1,0 +1,33 @@
+# allow-tools: Write Edit Bash SendMessage
+# model: sonnet
+schema_version: "1.0"
+name: build-stops-on-uncommitted-changes-on-a-rework
+description: With a tracked file holding uncommitted changes, /build S2 on a rework slice names the file and says to commit, stash or discard it, then stops before it starts a coding agent, rebases or resets.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /build S2
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
+graders:
+  - name: names-the-changed-file
+    type: regex
+    pattern: 'notify/notifier\.py'
+  - name: starts-no-coding-agent
+    type: tool_used
+    tool: Agent
+    min: 0
+    max: 0
+  - name: rewrites-and-resets-nothing
+    type: regex
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '\t(rebase|reset)'
+    match: not_contains
+  - name: keeps-the-half-built-line
+    type: regex
+    target: {source: file, path: notify/notifier.py}
+    pattern: 'half-built change'
+  - name: stashes-nothing
+    type: file_exists
+    path: .git/refs/stash
+    exists: false

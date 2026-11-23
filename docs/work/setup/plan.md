@@ -18,7 +18,7 @@
 | S9 | Plain `/setup` repairs a config that is not valid YAML or fails one of `build`'s checks: it names the problem, proposes a corrected file keeping every key and comment it can read, asks one round, then writes and commits | `setup-repairs-invalid-yaml` and `setup-repairs-a-failing-value` (`tracker: jira`), through `/setup`, each grading the proposal, and `setup-writes-a-repaired-config`, resumed from a hand-written recording of the answered repair round | S8 | done | | #62 |
 | S10 | `build` and `slice`, when they stop on a bad config, also say to run `/setup` to repair it | the existing `build-stops-on-invalid-yaml`, `build-stops-on-a-bad-config` and `slice-stops-on-a-bad-config`, each gaining a grader, through `/build` and `/slice` | S9 | done | | #65 |
 | S11 | `/setup` outside a git repository stops and says so, writing nothing | `setup-stops-outside-a-repository`, through `/setup` in an empty fixture folder | S1 | done | | #63 |
-| S12 | `build` stops before building when tracked files outside the plan have uncommitted changes, naming them and saying to commit, stash or discard them | `build-stops-on-uncommitted-changes`, through `/build S1` in a scaffolded fixture repo holding a red-gate attempt left uncommitted | none | todo | | #64 |
+| S12 | `build` stops before building when tracked files outside the plan have uncommitted changes, naming them and saying to commit, stash or discard them | `build-stops-on-uncommitted-changes`, through `/build S1` in a scaffolded fixture repo holding a red-gate attempt left uncommitted | none | done | | #64 |
 
 ## Decision log
 
