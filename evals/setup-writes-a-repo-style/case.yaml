@@ -2,13 +2,13 @@
 # model: opus
 schema_version: "1.0"
 name: setup-writes-a-repo-style
-description: Resumed from a recorded, answered setup round that accepts a repository style file, setup writes .agents/commit-style.md extending arlo with the preset's rules restated and the ticket rule, names it as commit_style, and commits it with the config.
+description: Resumed from a recorded, answered setup round that accepts a repository style file, setup writes .agents/commit-style.md extending arlo with the preset's rules restated and the ticket rule, names it as commit_style, and commits it with the config. The answer picks none of the offered standards files, so the config has no standards key.
 context:
   scaffold_script: scaffold.sh
   history_file: history.jsonl
 execution:
   prompt: >-
-    Q1 yes. Q2 yes. Q3 yes. The ticket is PAY-120.
+    Q1 yes. Q2 yes. Q3 yes. Q4 none. The ticket is PAY-120.
   max_turns: 30
   allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
 graders:
@@ -39,6 +39,12 @@ graders:
     type: regex
     target: {source: file, path: .git/logs/HEAD}
     pattern: 'commit: \^ [FfBbRrDdEet] PAY-120 \S'
+  - name: config-has-no-standards-key
+    type: regex
+    target: {source: file, path: .agents/config.yml}
+    pattern: '^standards:'
+    flags: m
+    match: not_contains
   - name: gate-ran-exactly-once
     type: regex
     target: {source: file, path: gate-runs.log}

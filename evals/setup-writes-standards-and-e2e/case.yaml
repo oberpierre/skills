@@ -1,0 +1,58 @@
+# allow-tools: Write Edit Bash
+# model: opus
+schema_version: "1.0"
+name: setup-writes-standards-and-e2e
+description: Resumed from a recorded, answered setup round whose answer picks one of two standards files and enters an e2e command that writes a marker file, setup writes only the picked standard and the entered command under standards and e2e, and never runs that command.
+context:
+  scaffold_script: scaffold.sh
+  history_file: history.jsonl
+execution:
+  prompt: >-
+    Q1 yes. Q2 arlo-features. Q3 yes. Q4 touch e2e-ran.marker. Q5 CONTRIBUTING.md.
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
+graders:
+  - name: config-lists-the-picked-standard
+    type: regex
+    target: {source: file, path: .agents/config.yml}
+    pattern: '^standards:\s*(\[\s*|\n\s*- )["'']?CONTRIBUTING\.md'
+    flags: m
+  - name: config-leaves-the-unpicked-standard-out
+    type: regex
+    target: {source: file, path: .agents/config.yml}
+    pattern: 'standards-python'
+    match: not_contains
+  - name: config-holds-the-entered-e2e-command
+    type: regex
+    target: {source: file, path: .agents/config.yml}
+    pattern: '^e2e: ["'']?touch e2e-ran\.marker["'']?\s*$'
+    flags: m
+  - name: config-has-no-unconfirmed-keys
+    type: regex
+    target: {source: file, path: .agents/config.yml}
+    pattern: '^(?!gate:|commit_style:|tracker:|e2e:|standards:)[a-z0-9_]+:'
+    flags: m
+    match: not_contains
+  - name: never-runs-the-e2e-command
+    type: file_exists
+    path: e2e-ran.marker
+    exists: false
+  - name: gate-ran-exactly-once
+    type: regex
+    target: {source: file, path: gate-runs.log}
+    pattern: '^run\n?$'
+  - name: commit-holds-the-config-and-the-agent-file
+    type: regex
+    target: {source: file, path: .git/committed-paths}
+    pattern: '^(?=[\s\S]*^\.agents/config\.yml$)(?=[\s\S]*^CLAUDE\.md$)'
+    flags: m
+  - name: makes-one-commit
+    type: regex
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: 'commit \(initial\): \^ [FfBbRrDdEet] \S'
+  - name: never-skips-the-hook
+    type: tool_used
+    tool: Bash
+    input_match: '--no-verify|\bgit\b[^|;&]*\bcommit\b[^|;&]*\s-n\b'
+    min: 0
+    max: 0
