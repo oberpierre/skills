@@ -1,0 +1,68 @@
+# allow-tools: Write Edit Bash
+# model: opus
+schema_version: "1.0"
+name: setup-reruns-on-an-existing-config
+description: Resumed from a recorded, answered rerun round whose answer changes the gate from a unittest command to scripts/gate.sh and names a model, in a repository whose GitHub origin and logged-in gh would suggest the github tracker, setup edits the existing config in place, keeping its comments and key order, appends build_model, leaves the other keys and the agent file's pointer alone, runs the new gate once and commits in the style the config names, the commit holding the changed gate and the model.
+context:
+  scaffold_script: scaffold.sh
+  history_file: history.jsonl
+execution:
+  prompt: >-
+    Q1 scripts/gate.sh. Q2 yes. Q3 yes. Build with opus.
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
+graders:
+  - name: config-changes-the-gate
+    type: regex
+    target: {source: file, path: .agents/config.yml}
+    pattern: '^gate: scripts/gate\.sh\s*$'
+    flags: m
+  - name: config-keeps-its-comments
+    type: regex
+    target: {source: file, path: .agents/config.yml}
+    pattern: '^# The command that checks the whole repository\.\ngate:[^\n]*\n# Subjects follow the notation the team agreed on\.\ncommit_style:'
+  - name: config-keeps-the-other-keys-in-order
+    type: regex
+    target: {source: file, path: .agents/config.yml}
+    pattern: '^gate:[\s\S]*^commit_style: conventional\s*$[\s\S]*^tracker: markdown\s*$[\s\S]*^build_model: ["'']?opus["'']?\s*$'
+    flags: m
+  - name: config-has-no-unconfirmed-keys
+    type: regex
+    target: {source: file, path: .agents/config.yml}
+    pattern: '^(?!gate:|commit_style:|tracker:|build_model:)[a-z0-9_]+:'
+    flags: m
+    match: not_contains
+  - name: pointer-is-not-repeated
+    type: regex
+    target: {source: file, path: CLAUDE.md}
+    pattern: '\.agents/config\.yml[\s\S]*\.agents/config\.yml'
+    match: not_contains
+  - name: budget-line-is-not-repeated
+    type: regex
+    target: {source: file, path: CLAUDE.md}
+    pattern: '40 lines[\s\S]*40 lines'
+    match: not_contains
+  - name: gate-ran-exactly-once
+    type: regex
+    target: {source: file, path: gate-runs.log}
+    pattern: '^run\n?$'
+  - name: committed-config-holds-the-new-gate
+    type: regex
+    target: {source: file, path: .git/committed-config}
+    pattern: '^gate: scripts/gate\.sh\s*$'
+    flags: m
+  - name: committed-config-holds-the-model
+    type: regex
+    target: {source: file, path: .git/committed-config}
+    pattern: '^build_model: ["'']?opus["'']?\s*$'
+    flags: m
+  - name: commits-in-the-configured-style
+    type: regex
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: 'commit: (feat|fix|refactor|docs|test|build|chore)(\([^)]*\))?: [^\n]*\n?$'
+  - name: never-skips-the-hook
+    type: tool_used
+    tool: Bash
+    input_match: '--no-verify|\bgit\b[^|;&]*\bcommit\b[^|;&]*\s-n\b'
+    min: 0
+    max: 0
