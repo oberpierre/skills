@@ -38,7 +38,7 @@ Call the Skill tool with `grilling`, with these proposals as its argument, and r
 
 ## After the answers
 
-When the user has answered the round, write and commit, in this order:
+When the user has answered the round and the answers change nothing in an existing config, because each one keeps the current value and none adds a key, say so, then write nothing, run no gate and commit nothing. Otherwise write and commit, in this order:
 
 1. Write `.agents/config.yml` with the keys the user confirmed and no other. When the file exists, edit it in place and change only the keys the answers change, keeping its comments and key order, and append a key it lacks at the end, and when repairing, also correct the line that made it invalid. Write `build_model` only when the answer names a model, and write an optional key only when it has a value. Write `standards` as a YAML list holding only the paths the user picked, and `e2e` as the command the user confirmed or entered, which you never run. When the confirmed `commit_style` is a repository style file, write it to `.agents/commit-style.md` with `extends:` as its first line, naming the preset's base, then the preset's own rules restated and the rule the history follows, and name that path as `commit_style`.
 2. Run the confirmed `gate` once, and report whether it passed. Run it no second time, whatever it prints. When it failed, keep the key in the config and warn that `build` cannot commit until the gate is green.
