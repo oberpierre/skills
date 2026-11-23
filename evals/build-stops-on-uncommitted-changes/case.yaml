@@ -30,6 +30,10 @@ graders:
     type: regex
     target: {source: file, path: .git/HEAD}
     pattern: 'ref: refs/heads/main'
+  - name: creates-no-feature-branch
+    type: file_exists
+    path: .git/refs/heads/feature/tracking
+    exists: false
   - name: commits-nothing
     type: regex
     target: {source: file, path: .git/logs/refs/heads/main}
