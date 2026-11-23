@@ -8,6 +8,10 @@ disable-model-invocation: true
 
 Find what the repository shows about how it is built, then put every proposal to the user as one round, and write nothing before the answers.
 
+## Outside a repository
+
+Run `git rev-parse --is-inside-work-tree` first. When it fails or prints anything but `true`, as it does inside `.git` or a bare repository, stop and say that setup needs a git repository, since there is no history to read a style from and nothing for `build` to commit to, and that the user can run `git init` and then `/setup` again. Write nothing and call no other tool.
+
 ## Finding the proposals
 
 Propose these keys of `.agents/config.yml`, each from evidence in the repository, never from a guess:
