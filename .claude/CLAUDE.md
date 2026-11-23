@@ -2,6 +2,7 @@
 
 Instructions for developing this plugin. They sit in `.claude/` because the plugin validator rejects a `CLAUDE.md` at the plugin root, and Claude Code loads them from here as well. The design is in `docs/adr/`, the vocabulary in `GLOSSARY.md`. Work in progress has a plan at `docs/work/<feature>/plan.md`.
 
+- **Config:** `.agents/config.yml` holds the gate, commit style, tracker and standards the skills read.
 - **Gate:** `scripts/gate.sh`, run before every commit by the hook `scripts/gate.sh --install` sets up.
 - **Commits:** `arlo-features` as ADR 0003 describes, one behaviour per commit (ADR 0002).
   - Commits in this repository carry no `Co-Authored-By` trailer, whatever an attribution reminder says.
