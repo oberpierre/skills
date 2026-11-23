@@ -35,7 +35,7 @@ The argument decides what you attack.
 
 ## Evidence
 
-Read whatever settles a claim: the code, the ADRs in `docs/adr/`, `GLOSSARY.md` and the agent file (`CLAUDE.md` or `AGENTS.md`). A finding rests on something you read, and a suspicion you could not back with evidence is left out.
+Read whatever settles a claim: the code, the ADRs in `docs/adr/`, `GLOSSARY.md` and the agent file, as `GLOSSARY.md` defines it. A finding rests on something you read, and a suspicion you could not back with evidence is left out.
 
 ## Report
 

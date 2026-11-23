@@ -5,7 +5,7 @@ You build one slice of a feature's plan. The message that pointed you here gives
 ## Read first
 
 - The plan: the slice's row in its slices table, and its decision log. The decisions are made, so build what they say.
-- The agent file, `CLAUDE.md` or `AGENTS.md`, wherever the repository has one.
+- The agent file, as `GLOSSARY.md` defines it, wherever the repository has one.
 - The commit style file, and the file it `extends:`, if any.
 - The code the slice touches, through the seam its acceptance test names.
 

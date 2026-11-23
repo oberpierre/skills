@@ -86,6 +86,10 @@ _Avoid_: review pass, critique
 One view a code challenge takes. The diff lens sees only the diff, and the plan lens sees the diff with its slice and decisions.
 _Avoid_: reviewer
 
+**Agent file**:
+The one file where a repository keeps instructions for coding agents: the first that exists of the root `CLAUDE.md`, `.claude/CLAUDE.md` and `AGENTS.md`, where a `CLAUDE.md` that only imports `AGENTS.md` stands for `AGENTS.md`. `/setup` creates a root `CLAUDE.md` when there is none.
+_Avoid_: instructions file
+
 **Gotcha**:
 A surprise about a tool or the codebase, recorded in the agent file so the next agent is spared it.
 _Avoid_: tip
