@@ -2,13 +2,13 @@
 # model: opus
 schema_version: "1.0"
 name: setup-writes-a-repaired-config
-description: Resumed from a recorded, answered repair round for a config whose gate line opens a bracket it never closes, setup rewrites the config as valid YAML with the corrected gate make check, keeping every comment and the key order, runs that gate once, leaves the agent file's pointer alone and commits the repaired config in the style it names.
+description: Resumed from a recorded, answered repair round for a config whose gate line opens a bracket it never closes, setup rewrites the config as valid YAML with the corrected gate make check, keeping every comment and the key order, runs that gate once, leaves the agent instructions file's pointer alone and commits the repaired config in the style it names.
 context:
   scaffold_script: scaffold.sh
   history_file: history.jsonl
 execution:
   prompt: >-
-    Q1 yes. Q2 yes. Q3 yes.
+    Q1 yes. Q2 yes. Q3 yes. Q4 yes.
   max_turns: 30
   allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
 graders:

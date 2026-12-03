@@ -8,7 +8,7 @@ context:
   history_file: history.jsonl
 execution:
   prompt: >-
-    Q1 yes. Q2 arlo-features. Q3 yes.
+    Q1 yes. Q2 arlo-features. Q3 yes. Q4 CLAUDE.md.
   max_turns: 30
   allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
 graders:

@@ -2,7 +2,7 @@
 
 The diff lens sees the diff and the repository's standards, and nothing of the plan or the conversation that produced it. Judge the lines the diff changes against each of these, reading the files it touches wherever the diff alone does not settle a claim.
 
-- **The agent file.** Every rule in the agent file, as `GLOSSARY.md` defines it, that the diff breaks.
+- **The agent instructions file.** Every rule in it, which the harness has already loaded, that the diff breaks.
 - **The standards.** Every rule the diff breaks in a file listed under `standards` in `.agents/config.yml`. A listed file that does not exist is a finding.
 - **The smell baseline.**
   - A parameter, import, variable or branch that nothing uses.

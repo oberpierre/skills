@@ -35,7 +35,7 @@ The argument decides what you attack.
 
 ## Evidence
 
-Read whatever settles a claim: the code, the ADRs in `docs/adr/`, `GLOSSARY.md` and the agent file, as `GLOSSARY.md` defines it. A finding rests on something you read, and a suspicion you could not back with evidence is left out.
+Read whatever settles a claim: the code, the ADRs in `docs/adr/`, `GLOSSARY.md` and the agent instructions file, which the harness has already loaded. A finding rests on something you read, and a suspicion you could not back with evidence is left out.
 
 Before you report a finding, read what it rests on once more and score from 0 to 100 your confidence that it is real and that building or merging as it stands would be wrong. Report only a finding you score at 80 or above. A doubt that rests on something you read but that you cannot show matters stays below 80, and so does one about what might happen under conditions nothing in the artifact states, unless a check in `PLAN.md` or `CODE.md` names that gap as a finding.
 

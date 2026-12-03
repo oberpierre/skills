@@ -8,7 +8,7 @@ A repository that ignores the plan keeps it as a local file that never reaches t
 
 `GLOSSARY.md` holds the project's domain language and nothing else: one entry per term, with the words to avoid. It is committed. A project that wants it local adds it to `.gitignore` by hand, and no configuration key exists for that.
 
-Surprises about tools and the codebase go into a `## Gotchas` section of the agent file (`CLAUDE.md` or `AGENTS.md`), under a line budget the section states.
+Surprises about tools and the codebase go into a `## Gotchas` section of the agent instructions file (`CLAUDE.md` or `AGENTS.md`), under a line budget the section states.
 
 The tracker is local Markdown by default, meaning the plan alone. GitHub Issues is an option when `setup` finds `gh` available, and it mirrors the plan: one issue per slice, with native blocking links, closed when the slice is done and linked from the pull request. The slices' issues are sub-issues of one parent issue for the feature, which the pull request body closes with `Closes #<parent>` when it merges, or which `build` closes after a local merge. The decision log and the slices' status stay in the plan.
 
@@ -18,7 +18,7 @@ An ADR for every decision more than one unit of work depends on produces dozens 
 
 A glossary makes names in code, tests and conversation agree, and an agent that shares the project's vocabulary needs fewer words to say the same thing.
 
-Notes the agent always loads compete for one budget, and one section of the agent file makes their cost visible where it is paid.
+Notes the agent always loads compete for one budget, and one section of the agent instructions file makes their cost visible where it is paid.
 
 An issue tracker is good at showing progress and blocked work, and bad at state that `build` rewrites, such as a slice's status during a rework. Keeping that state in one file means two stores cannot disagree. A slice's commits are found from the plan's history, or from the slice branches when the plan is ignored and has no history, only while the branch is unmerged, since a squash or rebase merge gives them new identities, so the plan has served its purpose once the branch merges. Its decisions are what outlive it, which is why they move before it is deleted. Issues record what each slice did, and they do not record why.
 
