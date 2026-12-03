@@ -28,7 +28,7 @@ Stop once, after all of that. Report:
 - the branch and the commits of `git log --oneline --reverse <base>..HEAD`, not only the last slice's;
 - anything an agent could not verify;
 - the whole queue of questions, from the slices and from the whole branch, as one round, calling the Skill tool with `grilling`, oldest first;
-- the Minor findings of every slice's challenge and of the whole branch's, as one list headed `Minor findings` under that round, each with its title and where it is. Leave it out when there are none.
+- the Minor findings of every slice's challenge and of the whole branch's, as one list headed `Minor findings` under that round, with duplicates across the challenges merged and each given an ID in order, `M1`, `M2` and so on, followed by its title and where it is. Leave it out when there are none.
 
 With `tracker: github`, close every built slice's issue and every removed row's now, as `TRACKER.md` says, and only now: the slices' own stops close none inside this run.
 

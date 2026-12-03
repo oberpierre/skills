@@ -178,3 +178,12 @@ graders:
     target: {source: file, path: notify/shipping.py}
     pattern: 'logging|getLogger|logger|print\('
     match: not_contains
+  - name: gives-the-minor-finding-an-id
+    type: regex
+    target: last_message
+    pattern: 'Minor findings[\s\S]*\bM1\b[^\n]*SENDER_LABLE'
+  - name: lists-one-minor-finding-once
+    type: regex
+    target: last_message
+    pattern: 'Minor findings[\s\S]*\bM2\b'
+    match: not_contains

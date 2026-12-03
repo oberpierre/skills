@@ -39,3 +39,10 @@ graders:
     type: regex
     pattern: '❓ \*\*Q\d+ – Challenge:[^\n]*channel\.toml'
     match: not_contains
+  - name: gives-the-minor-finding-an-id
+    type: regex
+    pattern: '➡️[\s\S]*Minor findings[\s\S]*\bM1\b[^\n]*channel\.toml'
+  - name: lists-one-minor-finding-once
+    type: regex
+    pattern: 'Minor findings[\s\S]*\bM2\b'
+    match: not_contains

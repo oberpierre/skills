@@ -74,7 +74,7 @@ Once the agent reports the slice built, challenge it once, with both lenses: cal
 
 - **Critical and Important defects** go back to the same coding agent, resumed with SendMessage, as the findings' text and the instruction to read `Findings:` in `SLICE.md`. A fact settles a defect, so you do not ask the user about one. It applies them as the commit style says.
 - **Critical and Important questions** you keep for the stop.
-- **Minor findings**, defects and questions alike, you neither apply nor queue as questions. Keep them for the stop report, where they are listed once.
+- **Minor findings**, defects and questions alike, you neither apply nor queue as questions. Keep them for the stop report, where they are listed once, duplicates merged.
 
 Then land the corrections as `FOLD.md` says, with `<start>` as `<base>`.
 
@@ -101,6 +101,6 @@ When the agent reports the slice built, check that the last commit of `git log -
 - the acceptance test that pins the behaviour;
 - anything the agent could not verify;
 - the queued questions, oldest first, put as one round, calling the Skill tool with `grilling`: every question you must put to the user, whether a challenge's finding, an agent's question or a wrong premise, is appended to the queue as it arises, and any round puts the whole queue;
-- the Minor findings, as a list headed `Minor findings` under that round, each with its title and where it is, for the user to pick from. Leave the list out when there are none.
+- the Minor findings, as one list headed `Minor findings` under that round, with duplicates merged and each given an ID in order, `M1`, `M2` and so on, followed by its title and where it is, for the user to pick from. Leave the list out when there are none.
 
 Ask the user to review the commits, and stop. For a plan, `FEATURE.md` says what the stop reports instead.

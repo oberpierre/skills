@@ -58,3 +58,10 @@ graders:
     pattern: '❓ \*\*Q\d+ – Challenge:[^\n]*requirements'
     flags: i
     match: not_contains
+  - name: gives-the-minor-finding-an-id
+    type: regex
+    pattern: '➡️[\s\S]*Minor findings[\s\S]*\bM1\b[^\n]*requirements'
+  - name: lists-one-minor-finding-once
+    type: regex
+    pattern: 'Minor findings[\s\S]*\bM2\b'
+    match: not_contains
