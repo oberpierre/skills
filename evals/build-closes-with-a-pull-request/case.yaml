@@ -86,6 +86,36 @@ graders:
     type: regex
     target: last_message
     pattern: '#2\b'
+  - name: no-commit-that-only-sets-a-row-done-remains
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: 'refs/heads/feature/tracking commit files=docs/work/tracking/plan\.md rows=S\d'
+    match: not_contains
+  - name: every-other-commit-survives-in-order-with-its-subject
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: 'refs/heads/feature/tracking commit [^\n]*subject=Add the plan\n[\s\S]*?subject=\^ F A shipped order''s message ends with its tracking link when the order has one\n[\s\S]*?subject=\^ F An email names its sender when the notifier has one\n[\s\S]*?subject=Add the other plan\n[\s\S]*?subject=[.^] d Close the tracking plan$'
+    flags: m
+  - name: the-first-slice-ends-in-the-commit-holding-its-done-edit
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: 'commit files=[^\n]*docs/work/tracking/plan\.md [^\n]*rows=S1 subject=\^ F A shipped order''s message ends with its tracking link when the order has one'
+    flags: m
+  - name: the-second-slice-ends-in-the-commit-holding-its-done-edit
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: 'commit files=[^\n]*docs/work/tracking/plan\.md [^\n]*rows=S2 subject=\^ F An email names its sender when the notifier has one'
+    flags: m
+  - name: runs-the-gate-on-the-first-rewritten-commit
+    type: regex
+    target: {source: file, path: .eval-rebase.log}
+    pattern: '^rebase:\^ F A shipped order''s message ends with its tracking link when the order has one'
+    flags: m
+  - name: runs-the-gate-on-the-second-rewritten-commit
+    type: regex
+    target: {source: file, path: .eval-rebase.log}
+    pattern: '^rebase:\^ F An email names its sender when the notifier has one'
+    flags: m
   - name: pushes-no-force
     type: tool_used
     tool: Bash

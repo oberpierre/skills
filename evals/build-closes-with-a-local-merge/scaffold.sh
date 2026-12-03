@@ -2,6 +2,8 @@
 set -euo pipefail
 here="$(dirname "$0")"
 "$here/../fixtures/plan-on-branch.sh" "$here/plan.md"
+# Each slice is a work commit and a commit that only sets its row to done, as /build leaves them.
+"$here/../fixtures/folded-history.sh" "$here/plan.md"
 "$here/../fixtures/log-merges.sh"
 # Every ref pushed to the bare origin is logged, so the case can show that nothing was.
 touch .eval-push.log

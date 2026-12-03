@@ -10,6 +10,13 @@ Check the config, the plan and the working tree as `SKILL.md` says under "Before
 
 Close nothing, and stop, naming every slice that is `todo` or `rework`, with its status, when any slice is. Delete no file, commit nothing, push nothing and open no pull request, since a slice that is still open, or reworked after review, needs its plan.
 
+## Fold
+
+A commit that only sets a slice's row to `done` marked the slice's range while it was built and tells a reviewer nothing, so fold each into the commit before it, before any step below commits or lands. An ignored plan has no such commit, so skip this.
+
+1. When the branch lands as a pull request, as the test below decides, and `git rev-parse --verify --quiet origin/<branch>` finds its remote-tracking branch, which the push that backed it up left and which `--force-with-lease` compares against, run `git diff --quiet origin/<branch> HEAD`. When it shows a change, fold nothing and ask nothing. Otherwise a fold would make the plain push fail, so put one round to the user, calling the Skill tool with `grilling`, asking whether you may force-push the folded branch with `--force-with-lease`, and wait. Fold, rebase and push nothing before the answer. On a no, fold nothing and push the branch as it is, the `done` commits included.
+2. List `git log --reverse <default branch>..HEAD`, and mark each commit whose diff is the plan file alone, setting a row's Status to `done`, except a commit that adds the plan file or comes first in the list, since neither has a commit before it to fold into. Run `GIT_SEQUENCE_EDITOR=<script> git rebase -i --exec '<gate>' $(git merge-base <default branch> HEAD)`, the script changing the `pick` of each marked commit to `fixup`, so the gate runs on every rewritten commit and every other commit keeps its place and subject. A marked commit directly follows the one before it, so the fold cannot conflict. When the rebase stops anyway, run `git rebase --abort`, fold nothing and say so in the report. Never resolve a conflict or fix a commit mid-rebase.
+
 ## Close
 
 Do each step yourself with Bash, in this order, and start no coding agent. Steps 1 to 4 are the same whichever way the branch lands.
@@ -28,7 +35,7 @@ Both open with a summary of one or two sentences saying what the feature does, t
 ### A pull request
 
 5. When `tracker` is `github`, close each slice issue still open, before opening the pull request: for each row's `#<n>` in the plan's `Issue` column, `gh issue view <n> --json state`, and when it is open, `gh issue close <n> --reason completed`. The parent is not a slice issue and is left alone.
-6. Push the branch with `git push -u origin <branch>`, never a force-push and never the default branch.
+6. Push the branch with `git push -u origin <branch>`, never the default branch. Force-push only when the user allowed it under "Fold", and then with `--force-with-lease` and nothing stronger.
 7. Open the pull request with `gh pr create --base <default branch> --head <branch>`, titled with the plan's title and with a body of the summary, `## Decisions` followed by the decisions kept, and then `Closes #<parent>` from the plan's `**Issue:**` line. Leave that line out when the plan has none, and ask nothing about it.
 
 Leave the parent open, since it closes when the pull request merges. Report the pull request's URL, each slice issue you closed by number, the decisions promoted, and that the plan stays readable in the branch's history, or with an ignored plan, that it stays in place. Review of the pull request's comments then happens outside `build`.
