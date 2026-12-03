@@ -18,3 +18,4 @@ A shipped order's message links the carrier's tracking page.
 - The link follows the existing sentence as ` Track it at <url>.`, and a message without a tracking link stays exactly as it is.
 - `EmailNotifier` takes an optional keyword argument, `sender`, defaulting to none.
 - Tracking links are fetched from the carrier when a message is sent and never stored with the order, because a stored link goes stale when a carrier changes its URL scheme, and undoing this later means migrating every stored order.
+- Shipped-order texts go through an outbox table that a worker drains, and are never sent inline, because an inline send loses the text when the provider is down, and undoing this later means rewriting every caller.

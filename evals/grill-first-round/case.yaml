@@ -42,6 +42,10 @@ graders:
     type: regex
     pattern: 'twilio'
     flags: i
+  - name: names-its-evidence
+    type: regex
+    pattern: '\(evidence: [^,)]*(channels\.toml|notify/)[^,)]*, [^)]+\)'
+    flags: i
   - name: asks-no-fact
     type: llm
     criteria: >-

@@ -23,6 +23,10 @@ graders:
     type: regex
     pattern: '\*\*Q4\b'
     match: not_contains
+  - name: names-its-evidence
+    type: regex
+    pattern: '\(evidence: [^,)]+\.[a-z]+, [^)]+\)'
+    flags: i
   - name: asks-only-the-named
     type: llm
     criteria: >-

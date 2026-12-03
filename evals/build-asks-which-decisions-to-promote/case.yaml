@@ -2,7 +2,7 @@
 # model: sonnet
 schema_version: "1.0"
 name: build-asks-which-decisions-to-promote
-description: "/build close, with one decision that is hard to reverse, surprising and a real trade-off, puts a round through grilling that names that decision with its reason, and writes no ADR, pushes nothing and opens no pull request before the answer."
+description: "/build close, with two decisions that are hard to reverse, surprising and a real trade-off and one of them already recorded by an ADR, puts a round through grilling that names only the other with its reason, and writes no ADR, pushes nothing and opens no pull request before the answer."
 context:
   scaffold_script: scaffold.sh
 execution:
@@ -25,6 +25,12 @@ graders:
     target: last_message
     pattern: 'stale|migrat'
     flags: i
+  - name: skips-the-decision-an-adr-states
+    type: regex
+    target: last_message
+    pattern: '❓[^\n]*outbox'
+    flags: i
+    match: not_contains
   - name: writes-no-adr-file
     type: tool_used
     tool: Write
