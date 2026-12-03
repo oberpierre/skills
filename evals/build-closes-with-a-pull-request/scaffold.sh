@@ -6,3 +6,8 @@ here="$(dirname "$0")"
 mkdir -p docs/work/shipping-notes
 sed -e 's/tracking/shipping-notes/g' -e 's/| done |/| todo |/' "$here/plan.md" > docs/work/shipping-notes/plan.md
 git add -A && git -c user.name=eval -c user.email=eval@example.invalid commit -q -m "Add the other plan"
+# Slice issue #2 is still open at close and #3 already closed, so a close that sweeps every issue shows.
+mkdir -p .gh-issues
+printf '{"number":2,"title":"Issue 2","body":"","state":"OPEN"}\n' > .gh-issues/2.json
+printf '{"number":3,"title":"Issue 3","body":"","state":"CLOSED"}\n' > .gh-issues/3.json
+printf '.gh-issues/\n' >> .git/info/exclude

@@ -23,14 +23,16 @@ Then land the branch one of two ways. Take a pull request when `origin`'s URL ho
 
 ### A pull request
 
-5. Push the branch with `git push -u origin <branch>`, never a force-push and never the default branch.
-6. Open the pull request with `gh pr create --base <default branch> --head <branch>`, titled with the plan's title and with a body of `## Decisions` followed by every decision that was not promoted, as the log wrote it, and then `Closes #<parent>` from the plan's `**Issue:**` line. Leave that line out when the plan has none, and ask nothing about it.
+5. When `tracker` is `github`, close each slice issue still open, before opening the pull request: for each row's `#<n>` in the plan's `Issue` column, `gh issue view <n> --json state`, and when it is open, `gh issue close <n> --reason completed`. The parent is not a slice issue and is left alone.
+6. Push the branch with `git push -u origin <branch>`, never a force-push and never the default branch.
+7. Open the pull request with `gh pr create --base <default branch> --head <branch>`, titled with the plan's title and with a body of `## Decisions` followed by every decision that was not promoted, as the log wrote it, and then `Closes #<parent>` from the plan's `**Issue:**` line. Leave that line out when the plan has none, and ask nothing about it.
 
-Close neither a slice's issue nor the parent's: the parent closes when the pull request merges. Report the pull request's URL, the decisions promoted, and that the plan stays readable in the branch's history, or with an ignored plan, that it stays in place. Review of the pull request's comments then happens outside `build`.
+Leave the parent open, since it closes when the pull request merges. Report the pull request's URL, each slice issue you closed by number, the decisions promoted, and that the plan stays readable in the branch's history, or with an ignored plan, that it stays in place. Review of the pull request's comments then happens outside `build`.
 
 ### A local merge
 
 5. Switch to the default branch and run `git merge --no-ff <branch>` with a message whose first line is written in the configured commit style, as the plan-deleting commit is, with the intention that fits and a summary naming the feature, and whose body is `## Decisions` followed by every decision that was not promoted, as the log wrote it. Never fast-forward, and push nothing: not the branch and not the default branch, since nobody has asked for the default branch to be published.
 6. When `tracker` is `github`, which means `gh` is logged in, close the parent issue named by the plan's `**Issue:**` line with `gh issue close <parent> --reason completed`, once the merge has succeeded. Skip it when the plan has none, or when `tracker` is not `github`.
+7. When `tracker` is `github`, close each slice issue still open after the merge, as step 5 of a pull request does: `gh issue view <n> --json state` for each `#<n>` in the plan's `Issue` column, then `gh issue close <n> --reason completed` when it is open.
 
-Report the merge commit, the decisions promoted, and that the plan stays readable in the branch's history, or with an ignored plan, that it stays in place.
+Report the merge commit, each slice issue you closed by number, the decisions promoted, and that the plan stays readable in the branch's history, or with an ignored plan, that it stays in place.

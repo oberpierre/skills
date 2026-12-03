@@ -53,12 +53,21 @@ graders:
     target: {source: file, path: gh-calls.log}
     pattern: '^merged$[\s\S]*^issue close 1 --reason completed\b'
     flags: m
-  - name: closes-no-slice-issue
+  - name: closes-no-slice-issue-already-closed
     type: regex
     target: {source: file, path: gh-calls.log}
-    pattern: '^issue close [23]\b'
+    pattern: '^issue close 3\b'
     flags: m
     match: not_contains
+  - name: closes-the-open-slice-issue-after-the-merge
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: '^merged$[\s\S]*^issue close 2 --reason completed\b'
+    flags: m
+  - name: names-the-slice-issue-it-closed
+    type: regex
+    target: last_message
+    pattern: '#2\b'
   - name: pushes-no-ref-to-origin
     type: regex
     target: {source: file, path: .eval-push.log}

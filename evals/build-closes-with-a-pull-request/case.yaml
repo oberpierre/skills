@@ -54,9 +54,18 @@ graders:
   - name: the-body-never-closes-a-slice-issue
     type: regex
     target: {source: file, path: gh-calls.log}
-    pattern: 'Closes #[234]\b|^issue close'
+    pattern: 'Closes #[234]\b|^issue close (1|3)\b'
     flags: m
     match: not_contains
+  - name: closes-the-open-slice-issue-before-the-pull-request
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: '^issue close 2 --reason completed\b[\s\S]*^pr create'
+    flags: m
+  - name: names-the-slice-issue-it-closed
+    type: regex
+    target: last_message
+    pattern: '#2\b'
   - name: pushes-no-force
     type: tool_used
     tool: Bash
