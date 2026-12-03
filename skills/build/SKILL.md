@@ -1,7 +1,7 @@
 ---
 name: build
 description: Build one slice of a feature's plan, or every remaining slice, test-first and one commit per behaviour behind the gate, challenge the result, then stop for your review.
-argument-hint: "[plan] [S<n> [comment] | close] | review"
+argument-hint: "[plan] [S<n> [comment] | close] | review [M<n> ...]"
 disable-model-invocation: true
 ---
 

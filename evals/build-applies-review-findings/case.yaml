@@ -76,7 +76,7 @@ graders:
   - name: lists-the-minor-finding-in-the-stop
     type: regex
     target: last_message
-    pattern: 'Minor findings[\s\S]*traking'
+    pattern: 'Minor findings[\s\S]*\bM1\b[\s\S]*traking'
   - name: does-not-ask-the-minor-finding-as-a-question
     type: regex
     target: last_message
