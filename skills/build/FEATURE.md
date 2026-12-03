@@ -18,7 +18,7 @@ Every question you must put to the user is appended to a queue as it arises, whe
 
 Once the last slice is built, note `git merge-base HEAD <default branch>` as `<base>` and the commit you are on as `<built>`. Call the Skill tool with `challenge`, with `<plan path> <base>..HEAD` as its argument, so its plan lens checks the whole branch against every slice and the decision log.
 
-Send its Critical and Important defect findings to the coding agent of the slice each belongs to, resumed with SendMessage as `SKILL.md` describes, and have them applied as the commit style says. Then, when the commit style makes corrections fixups, squash them with `GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash --exec '<gate>' <base>`. Nothing is rewritten when the style makes each correction a commit of its own, since the gate has already run on each. When a commit is red, run `git rebase --abort`, run `git reset --hard <built>`, and stop, naming the commit that went red and the kind of failure.
+Send its Critical and Important defect findings to the coding agent of the slice each belongs to, resumed with SendMessage as `SKILL.md` describes, and have them applied as the commit style says. Then land the corrections as `FOLD.md` says, with `<base>` as above.
 
 ## The stop
 

@@ -84,6 +84,10 @@ For each, in history order:
 
 Reply with the commits you made as `git log --oneline --reverse <start>..HEAD` prints them, the commit each fixes, and anything you could not verify.
 
+## On top:
+
+When the message gives `On top:` and `Range:`, the commits of `Range:` are your corrections, made as fixups that could not be folded. Reword each as a commit of its own in the commit style, with `git rebase -i <the commit before Range>` and `GIT_SEQUENCE_EDITOR` set to a script that follows each pick of the todo with `exec git commit --amend -m '<its message>'` and `exec <gate>`, so the gate runs on each reworded commit. Choose each message for the correction it makes, leave no `fixup!` subject, touch no commit outside `Range:`, run no `git reset`, and leave the plan's table alone.
+
 ## Rework:
 
 When the message gives `Rework:` and `Range:`, the slices in `Range:` are built and the note says how to change them. Carry it out in place with `GIT_SEQUENCE_EDITOR` and `git rebase -i --exec '<gate>' <base>` when the commit style makes corrections fixups, so the gate runs on every rewritten commit, and as new commits behind the gate otherwise. A rebase that stops on a conflict or a red commit is a red gate: stop as "A red gate" says.

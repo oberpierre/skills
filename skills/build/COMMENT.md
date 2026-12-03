@@ -19,15 +19,13 @@ Slices are not always built in number order, so use the plan's history. List `gi
 
 ## Correct
 
-Start the coding agent as `SKILL.md` describes under "Building", with the extra lines `Comment: <the comment>` and `Range: <base>..<head>` and the instruction to read `Comment:` in `SLICE.md`. It makes the corrections as the commit style says for a correction of a review finding. Note `<pre>` with `git rev-parse HEAD` once it reports.
+Start the coding agent as `SKILL.md` describes under "Building", with the extra lines `Comment: <the comment>` and `Range: <base>..<head>` and the instruction to read `Comment:` in `SLICE.md`. It makes the corrections as the commit style says for a correction of a review finding. Note `<built>` with `git rev-parse HEAD` before it starts.
 
-When the style makes the corrections fixups, squash them with `GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash --exec '<gate>' <base>`. That rewrites the slice's commits and every commit built after them, running the gate on each. When a commit goes red, or the rebase stops on a conflict, run `git rebase --abort`, run `git reset --hard <pre>` so the agent's fixups stay, and stop, naming the commit that went red or conflicted and the kind of failure. Never try to fix it mid-rebase.
-
-When the style makes each correction a commit of its own, rewrite nothing, since the gate has already run on each of them.
+Then land the corrections as `FOLD.md` says. A fold rewrites the slice's commits and every commit built after them.
 
 ## Stop for review
 
-Check that `git log --oneline --reverse <base>..HEAD` shows no `fixup!` or `squash!` subject and that the slice's row is still `done`. Then report:
+Check that `git log --oneline --reverse <base>..HEAD` shows no `fixup!` or `squash!` subject, that a correction left on top ran the gate and that the slice's row is still `done`. Then report:
 
 - the slice and the comment, in one sentence;
 - the commits of `<base>..HEAD` that the comment changed, and the later slices' commits that were rewritten on top of them, each marked as such, oldest first;

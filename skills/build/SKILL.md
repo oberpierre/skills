@@ -76,7 +76,7 @@ Once the agent reports the slice built, challenge it once, with both lenses: cal
 - **Critical and Important questions** you keep for the stop.
 - **Minor findings**, defects and questions alike, you neither apply nor queue as questions. Keep them for the stop report, where they are listed once.
 
-When the commit style makes corrections fixups, squash them with `GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash --exec '<gate>' <start>`, which runs the gate on every rewritten commit and not only on the tip. When one is red, run `git rebase --abort`, restore the branch to `<built>` with `git reset --hard <built>` if the abort left it elsewhere, and stop, naming the commit that went red and the kind of failure. Never try to fix it mid-rebase.
+Then land the corrections as `FOLD.md` says, with `<start>` as `<base>`.
 
 ## When the agent returns a question
 
@@ -94,7 +94,7 @@ When the agent reports that the gate stayed red, it has left the red behaviour's
 
 ## Stopping for review
 
-When the agent reports the slice built, check that the last commit of `git log --oneline <start>..HEAD` is the one that sets the slice's row to `done`. When `tracker` is `github`, close the slice's issue as `TRACKER.md` says. Then tell the user:
+When the agent reports the slice built, check that the last commit of `git log --oneline <start>..HEAD` is the one that sets the slice's row to `done`, or, when `FOLD.md` left corrections on top, that the row reads `done` at HEAD. When `tracker` is `github`, close the slice's issue as `TRACKER.md` says. Then tell the user:
 
 - the slice and its behaviour, in one sentence;
 - the branch and the commits, oldest first, as `git log --oneline --reverse <start>..HEAD` prints them;
