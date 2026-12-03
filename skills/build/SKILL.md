@@ -72,7 +72,7 @@ Instead of "Building" and "Challenging the slice", read `REWORK.md` in this skil
 
 Once the agent reports the slice built, challenge it once, with both lenses: call the Skill tool with `challenge`, with `<plan path> <slice id> <start>..HEAD` as its argument. Note the commit you are on with `git rev-parse HEAD` first, as `<built>`.
 
-- **Critical and Important defects** go back to the same coding agent, resumed with SendMessage, as the findings' text and the instruction to read `Findings:` in `SLICE.md`. A fact settles a defect, so you do not ask the user about one. It applies them as the commit style says and moves the `done` marking onto the slice's real last commit.
+- **Critical and Important defects** go back to the same coding agent, resumed with SendMessage, as the findings' text and the instruction to read `Findings:` in `SLICE.md`. A fact settles a defect, so you do not ask the user about one. It applies them as the commit style says.
 - **Critical and Important questions** you keep for the stop.
 - **Minor findings**, defects and questions alike, you neither apply nor queue as questions. Keep them for the stop report, where they are listed once.
 
@@ -94,7 +94,7 @@ When the agent reports that the gate stayed red, it has left the red behaviour's
 
 ## Stopping for review
 
-When the agent reports the slice built, check that the last commit of `git log --oneline <start>..HEAD` is the one that sets the slice's row to `done`, or, when `FOLD.md` left corrections on top, that the row reads `done` at HEAD. When `tracker` is `github`, close the slice's issue as `TRACKER.md` says. Then tell the user:
+When the agent reports the slice built, check that the last commit of `git log --oneline <start>..HEAD` is the one that only sets the slice's row to `done`. When `tracker` is `github`, close the slice's issue as `TRACKER.md` says. Then tell the user:
 
 - the slice and its behaviour, in one sentence;
 - the branch and the commits, oldest first, as `git log --oneline --reverse <start>..HEAD` prints them;

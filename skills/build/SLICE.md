@@ -55,7 +55,7 @@ When the message gives `Premise answer:`, the user has answered the question you
 
 ## Done
 
-In the slice's last commit, set the slice's Status in the plan's table to `done`, changing nothing else in the plan. Never mark it in a commit of its own.
+End the slice with a commit that only sets the slice's Status in the plan's table to `done`, changing nothing else in the plan and no other file, in the commit style and behind the gate.
 
 Then reply with:
 
@@ -71,7 +71,7 @@ When the message gives `Findings:`, they are defects a challenge found in your s
 2. Fix it, run the gate, and commit as the commit style says for a correction, which under a style that makes corrections fixups is `git commit --fixup=<the commit that introduced it>`. Leave the squash to the one who started you.
 3. Run the gate again.
 
-Finish with the plan's row for the slice set to `done` in the slice's real last commit: when a correction stays a commit of its own, move the change onto it, so no earlier commit sets `done`. Reply as above.
+Leave the commit that sets the row to `done` where it is, and touch no plan. A correction that stays a commit of its own lands after it, and the one who started you moves it, as `FOLD.md` says. Reply as above.
 
 ## Review:
 

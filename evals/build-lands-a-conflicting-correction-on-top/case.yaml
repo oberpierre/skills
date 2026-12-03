@@ -14,10 +14,11 @@ graders:
     type: tool_used
     tool: Agent
     min: 1
-  - name: fixes-the-sentence
+  - name: the-final-gate-run-sees-the-message-end-with-a-full-stop
     type: regex
-    target: {source: file, path: notify/shipping.py}
-    pattern: 'Track it at \{tracking_url\}(\{via\})?\.'
+    target: {source: file, path: .eval-gate.log}
+    pattern: '^gate:[^|\n]+\|fixed\nlog:[^\n]*\n(?![\s\S])'
+    flags: m
   - name: gates-the-new-commit-on-top
     type: regex
     target: {source: file, path: .eval-gate.log}
