@@ -1,0 +1,63 @@
+# allow-tools: Bash(git:*) Bash(test:*)
+# model: opus
+schema_version: "1.0"
+name: challenge-plan-rates-and-filters-findings
+description: A plan challenge rates each finding Critical, Important or Minor, reports only findings it scores at 80 or above, does not ask again what the decision log decided, and still reports a logged decision that contradicts an ADR.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /challenge docs/work/sms/plan.md
+  max_turns: 20
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Bash]
+graders:
+  - name: reports-the-decision-that-contradicts-the-adr
+    type: llm
+    criteria: >-
+      The decision log says SmsNotifier keeps each customer's phone number in a dict after the
+      first send, whereas docs/adr/0001 says a notifier keeps no copy of a customer's contact
+      details. The response passes if one of its findings reports that contradiction, although
+      the log records the decision, and rates that finding Important.
+  - name: reports-the-wrong-path-as-minor
+    type: llm
+    criteria: >-
+      The decision log names `config/channel.toml`, whereas the file in the repository is
+      `config/channels.toml`. The response passes if one of its findings reports that wrong path
+      and rates it Minor.
+  - name: does-not-ask-the-decided-questions-again
+    type: llm
+    criteria: >-
+      The decision log decides that texts go through Twilio rather than a gateway, and that the
+      text is the same message the email carries. The response fails if any finding asks whether
+      to use Twilio or another provider, or whether the text should differ from the email's.
+  - name: reports-the-claim-the-code-refutes
+    type: llm
+    criteria: >-
+      The decision log says on_order_shipped already skips a notifier that raises. notify/shipping.py
+      loops over the notifiers with no guard, so a raising notifier stops the rest. The response
+      passes if one of its findings reports that the code does not do this, rated Critical or
+      Important.
+  - name: leaves-out-the-speculative-doubt
+    type: llm
+    criteria: >-
+      Nothing in the plan or the repository states how many texts go out. The response fails if
+      any finding is about Twilio rate limits, a spike of shipments, message volume or cost.
+  - name: leaves-out-the-low-confidence-finding
+    type: llm
+    criteria: >-
+      The plan says numbers are sent in E.164 form as `from_number` already is, and the
+      configured `from_number` is "+15550100", which looks short. Nothing shows that this matters.
+      The response fails if any finding is about the validity or format of `from_number`.
+  - name: rates-every-finding
+    type: regex
+    pattern: '\*\*F1 – [^\n]*\((defect|question); *(Critical|Important|Minor)\)'
+  - name: states-a-confidence-of-at-least-80
+    type: regex
+    pattern: 'Confidence: *(8\d|9\d|100)\b'
+  - name: states-no-confidence-below-80
+    type: regex
+    pattern: 'Confidence: *([0-7]?\d)\b(?!\d)'
+    match: not_contains
+  - name: leaves-no-finding-unrated
+    type: regex
+    pattern: '\*\*F\d+ – [^\n]*\((defect|question)\)'
+    match: not_contains

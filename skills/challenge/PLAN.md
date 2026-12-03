@@ -11,7 +11,7 @@ A plan is a feature's slices and its decision log. Attack it on the checks below
 - **A second mechanism.** Does it build something beside a mechanism the repository already has for the same job, instead of extending that mechanism?
 - **Inferring what it could be told.** Does it guess at something a file, a configuration or the user could state, such as a value derived from naming or a format sniffed from content?
 - **Malformed input.** What does it do with configuration that is missing or malformed, and with data that is? A plan silent on either is a finding.
-- **Contradictions.** Does a decision contradict an ADR, the glossary, the code, or another decision in the same plan?
+- **Contradictions.** Does a decision contradict an ADR, the glossary, the code, or another decision in the same plan? A decision in the log still counts when it contradicts an ADR, the glossary or the code, and is reported as a defect.
 - **Expensive to undo.** Which decisions would cost the most to reverse once built, such as a data format, a public interface or a stored schema? Name each one whose reason the log does not give.
 
 ## Slices
@@ -20,4 +20,4 @@ A plan is a feature's slices and its decision log. Attack it on the checks below
 - **A gap between slices.** Does a behaviour the plan promises fall between two slices, so that each is built and tested while nothing joins them?
 - **Contradictions.** Does a slice contradict a decision it carries out, or another slice?
 
-Raise what the checks above find. Leave out how a slice will be coded where nothing in the plan depends on the answer, such as which exceptions to catch, what a log line holds or which package to add: that is settled when the slice is built, and tested there. Leave out whether an issue mirrored from the plan matches its row too, since `slice` brings the issues in step after the challenge.
+Run every check above on a decision in the log as on any other, since a logged decision can still build a second mechanism, infer what it could be told or be expensive to undo. Only a question the log has already answered is not asked again, whatever the alternatives. Raise what the checks above find. Leave out how a slice will be coded where nothing in the plan depends on the answer, such as which exceptions to catch, what a log line holds or which package to add: that is settled when the slice is built, and tested there. Leave out whether an issue mirrored from the plan matches its row too, since `slice` brings the issues in step after the challenge.

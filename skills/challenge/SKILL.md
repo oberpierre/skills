@@ -37,6 +37,8 @@ The argument decides what you attack.
 
 Read whatever settles a claim: the code, the ADRs in `docs/adr/`, `GLOSSARY.md` and the agent file, as `GLOSSARY.md` defines it. A finding rests on something you read, and a suspicion you could not back with evidence is left out.
 
+Before you report a finding, read what it rests on once more and score from 0 to 100 your confidence that it is real and that building or merging as it stands would be wrong. Report only a finding you score at 80 or above. A doubt that rests on something you read but that you cannot show matters stays below 80, and so does one about what might happen under conditions nothing in the artifact states, unless a check in `PLAN.md` or `CODE.md` names that gap as a finding.
+
 ## Report
 
 Each finding has a kind:
@@ -44,13 +46,20 @@ Each finding has a kind:
 - a **defect** is settled by a fact, such as the plan contradicting the code or an ADR, and its fix follows from that fact;
 - a **question** needs a decision from the user, because more than one answer is defensible.
 
+Each finding also has a rating:
+
+- **Critical**: built or merged as it stands, the feature fails or the artifact is unusable;
+- **Important**: it works, but wrongly enough to cost a rework or mislead whoever builds on it;
+- **Minor**: a flaw with a trivial fix that harms nothing until then, such as a wrong name or path.
+
 Report the findings most severe first, with no cap, numbered and in this form:
 
 ```
-**F1 – <short title>** (defect | question)
+**F1 – <short title>** (defect | question; Critical | Important | Minor)
 Where: <file:line, or the plan entry such as "Slice S2" or "Decision log, 3rd entry">
 Evidence: <what you read that shows it>
 Wrong: <what is wrong, and for a question, the decision it needs>
+Confidence: <80 to 100>
 ```
 
 When nothing survives, write "No findings." and list in one line each what you checked.

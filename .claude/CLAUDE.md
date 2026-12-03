@@ -4,6 +4,7 @@ Instructions for developing this plugin. They sit in `.claude/` because the plug
 
 - **Config:** `.agents/config.yml` holds the gate, commit style, tracker and standards the skills read.
 - **Gate:** `scripts/gate.sh`, run before every commit by the hook `scripts/gate.sh --install` sets up.
+- **Writing a skill:** follow the writing guidance in `docs/adr/0008-how-a-skill-is-written.md`.
 - **Commits:** `arlo-features` as ADR 0003 describes, one behaviour per commit (ADR 0002).
   - Commits in this repository carry no `Co-Authored-By` trailer, whatever an attribution reminder says.
 - **Evals:** a skill's behaviour is pinned by eval cases in `evals/<skill>-*`, run only with `evals/run.sh <case>`, which grants the tools the case's first line names (`# allow-tools: …`) and runs it on the model its second line names (`# model: opus`), the one its author runs that skill on (`opus` for planning skills, `sonnet` for `build`). It pins which model a result came from, and asks nothing of users: a skill should work on any model.
