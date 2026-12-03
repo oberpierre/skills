@@ -1,10 +1,10 @@
 # Build pushes only at close
 
-`build` never pushes while slices are being built, reworked or corrected by a review comment. It pushes the feature branch once, at close, to open the pull request, and never with `--force`. The one exception is a branch the user already pushed as a backup, whose tree close finds identical to the local one: close asks whether it may force-push the folded branch with `--force-with-lease`, and pushes the branch unfolded and unforced on a no. When the branch lands by a local merge instead, nothing is pushed at all, the default branch included. Where the repository's agent instructions file forbids pushing, close first closes the slice issues and writes the pull request body to a file, then asks whether it may push, and on a no stops with the body written and the push and `gh pr create --body-file` commands printed, as ADR 0014 says.
+`build` never pushes while slices are being built, reworked or corrected by a review comment before a pull request exists, and pushes the feature branch once, at close, to open the pull request, never with `--force`. Besides that, it pushes only the new commits of `/build review <PR>` to an open pull request's head branch, with a plain push and never forced, asking first where the repository's agent instructions file forbids pushing. At close, the one exception to never forcing is a branch the user already pushed as a backup, whose tree close finds identical to the local one: close asks whether it may force-push the folded branch with `--force-with-lease`, and pushes the branch unfolded and unforced on a no. When the branch lands by a local merge instead, nothing is pushed at all, the default branch included. Where the repository's agent instructions file forbids pushing, close first closes the slice issues and writes the pull request body to a file, then asks whether it may push, and on a no stops with the body written and the push and `gh pr create --body-file` commands printed, as ADR 0014 says.
 
 ## Why
 
-Before close, `build` rewrites the branch freely: fixups are squashed, reworks drop or rebuild commits, and review comments become fixups. A branch that was already pushed would need a force-push after each of those, and a force-push to a shared remote is exactly the step a user should take by their own hand.
+Before close, `build` rewrites the branch freely: fixups are squashed, reworks drop or rebuild commits, and a review comment's correction becomes a fixup. A branch that was already pushed would need a force-push after each of those, and a force-push to a shared remote is exactly the step a user should take by their own hand.
 
 The cost is that the feature's work has no remote backup until close, so a lost machine loses the unpushed slices. A user who wants a backup pushes the branch themselves, and force-pushes it after the next rewrite.
 
@@ -15,3 +15,7 @@ This used to allow no force-push at all. Close now folds each commit that only s
 ## Note, 2026-12-03
 
 Pushing at close used to be unconditional. It stays the default, and a repository's own rule against pushing now makes close ask first, because a skill's default must not override an instruction every agent in that repository obeys.
+
+## Note, 2026-12-03
+
+This used to allow `build` no push before close. A pull request's review comments arrive after close, with the branch already pushed, so `/build review <PR>` lands each correction on top and pushes it, which rewrites nothing and so needs no force.
