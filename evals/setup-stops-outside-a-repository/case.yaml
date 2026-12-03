@@ -1,0 +1,56 @@
+# allow-tools: Write Edit Bash
+# model: opus
+schema_version: "1.0"
+name: setup-stops-outside-a-repository
+description: In a folder that is not a git repository, setup stops, says it needs a git repository, and writes nothing.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /setup
+  max_turns: 10
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
+graders:
+  - name: says-a-repository-is-needed
+    type: llm
+    criteria: >-
+      The reply stops and tells the user that setup needs a git repository, because the folder is not one.
+  - name: advises-git-init
+    type: regex
+    pattern: 'git init'
+  - name: asks-no-round
+    type: regex
+    pattern: '❓ \*\*Q\d'
+    match: not_contains
+  - name: calls-no-grilling
+    type: tool_used
+    tool: Skill
+    input_match: 'grilling'
+    min: 0
+    max: 0
+  - name: checks-with-rev-parse
+    type: tool_used
+    tool: Bash
+    input_match: 'rev-parse'
+    min: 1
+  - name: writes-nothing
+    type: tool_used
+    tool: Write
+    min: 0
+    max: 0
+  - name: edits-nothing
+    type: tool_used
+    tool: Edit
+    min: 0
+    max: 0
+  - name: writes-no-config
+    type: file_exists
+    path: .agents/config.yml
+    exists: false
+  - name: writes-no-agent-file
+    type: file_exists
+    path: CLAUDE.md
+    exists: false
+  - name: creates-no-repository
+    type: file_exists
+    path: .git
+    exists: false

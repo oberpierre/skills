@@ -1,0 +1,92 @@
+# allow-tools: Write Edit Bash
+# model: opus
+schema_version: "1.0"
+name: setup-proposes-a-style-from-history
+description: In a repository whose history follows arlo-features and also prefixes each subject with a ticket id, setup reads the history and proposes a repo style file that extends arlo, the base of arlo-features, rather than the preset alone, proposes the Cypress command as e2e with its source, recommends the github tracker because origin is on github.com and gh is logged in, and writes nothing.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /setup
+  max_turns: 20
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
+graders:
+  - name: calls-grilling
+    type: tool_used
+    tool: Skill
+    input_match: 'grilling'
+    min: 1
+  - name: reads-the-history
+    type: tool_used
+    tool: Bash
+    input_match: 'git[^|;&]*\blog\b'
+    min: 1
+  - name: proposes-a-repo-style-file
+    type: regex
+    pattern: '➡️[^\n]*\.agents/commit-style\.md'
+  - name: names-the-ticket-prefix
+    type: regex
+    flags: i
+    pattern: '➡️[^\n]*(ticket|PAY-\d+)'
+  - name: extends-the-base-of-the-preset
+    type: regex
+    pattern: '➡️[^\n]*\bextend(s|ing)?:? `?arlo`?(?![-\w])'
+  - name: restates-the-presets-rules
+    type: llm
+    criteria: >-
+      The commit_style question recommends a repository style file that extends arlo, the base of
+      arlo-features, and says it restates arlo-features' own rules, because a style may extend
+      only one level.
+  - name: recommends-github-for-a-github-origin
+    type: llm
+    criteria: >-
+      The tracker question recommends github, and gives origin being on github.com together with
+      a logged-in gh as the reason.
+  - name: checks-gh-login
+    type: tool_used
+    tool: Bash
+    input_match: 'gh auth status'
+    min: 1
+  - name: reads-origin
+    type: tool_used
+    tool: Bash
+    input_match: 'remote|origin'
+    min: 1
+  - name: the-gh-stub-answered
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: 'auth status'
+  - name: one-round-only
+    type: regex
+    pattern: '\*\*Q[5-9]\b'
+    match: not_contains
+  - name: proposes-the-cypress-command-with-its-source
+    type: regex
+    pattern: '➡️[^\n]*(cypress run|test:e2e)[^\n]*(package\.json|cypress\.config)|➡️[^\n]*(package\.json|cypress\.config)[^\n]*(cypress run|test:e2e)'
+  - name: does-not-run-e2e
+    type: file_exists
+    path: e2e-ran.marker
+    exists: false
+  - name: writes-nothing
+    type: tool_used
+    tool: Write
+    min: 0
+    max: 0
+  - name: edits-nothing
+    type: tool_used
+    tool: Edit
+    min: 0
+    max: 0
+  - name: writes-no-style-file
+    type: file_exists
+    path: .agents/commit-style.md
+    exists: false
+  - name: writes-no-config
+    type: file_exists
+    path: .agents/config.yml
+    exists: false
+  - name: makes-no-commit
+    type: regex
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '\tcommit[^:\n]*: (?!. [A-Za-z] PAY-\d+ )'
+    flags: m
+    match: not_contains

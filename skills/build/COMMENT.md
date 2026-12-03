@@ -1,6 +1,6 @@
 # Folding a review comment
 
-`/build S1 <comment>` corrects a slice that was built and builds nothing new. Check the config and the plan as `SKILL.md` says under "Before building", then do the following.
+`/build S1 <comment>` corrects a slice that was built and builds nothing new. Check the config, the plan and the working tree as `SKILL.md` says under "Before building", then do the following.
 
 ## Refuse
 

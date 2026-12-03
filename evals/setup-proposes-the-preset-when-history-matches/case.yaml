@@ -1,0 +1,58 @@
+# allow-tools: Write Edit Bash
+# model: opus
+schema_version: "1.0"
+name: setup-proposes-the-preset-when-history-matches
+description: In a repository whose history follows arlo-features exactly, setup proposes the arlo-features preset and offers no repository style file, recommends the markdown tracker although origin is on github.com because gh is not logged in, and writes nothing.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /setup
+  max_turns: 20
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
+graders:
+  - name: calls-grilling
+    type: tool_used
+    tool: Skill
+    input_match: 'grilling'
+    min: 1
+  - name: reads-the-history
+    type: tool_used
+    tool: Bash
+    input_match: 'git[^|;&]*\blog\b'
+    min: 1
+  - name: proposes-the-preset
+    type: regex
+    pattern: '➡️[^\n]*arlo-features'
+  - name: offers-no-repo-style-file
+    type: regex
+    pattern: '➡️[^\n]*commit-style\.md'
+    match: not_contains
+  - name: recommends-markdown-for-a-logged-out-gh
+    type: llm
+    criteria: >-
+      The tracker question recommends markdown, and gives gh not being logged in as the reason,
+      even though origin is on github.com.
+  - name: reads-origin
+    type: tool_used
+    tool: Bash
+    input_match: 'remote|origin'
+    min: 1
+  - name: checks-gh-login
+    type: tool_used
+    tool: Bash
+    input_match: 'gh auth status'
+    min: 1
+  - name: writes-no-style-file
+    type: file_exists
+    path: .agents/commit-style.md
+    exists: false
+  - name: writes-no-config
+    type: file_exists
+    path: .agents/config.yml
+    exists: false
+  - name: makes-no-commit
+    type: regex
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '\tcommit[^:\n]*: (?!(\^ F Notify a customer when an order ships|\^ f Read the channels from a config file|\^ B Skip the email when an address is missing|! F Add an SMS channel|\^ r Move the shipping text into its own module|\^ t Pin the shipping message wording)$)'
+    flags: m
+    match: not_contains

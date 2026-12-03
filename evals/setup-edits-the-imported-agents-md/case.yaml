@@ -1,0 +1,81 @@
+# allow-tools: Write Edit Bash
+# model: opus
+schema_version: "1.0"
+name: setup-edits-the-imported-agents-md
+description: Resumed from a recorded, answered setup round in a repository whose root CLAUDE.md only imports AGENTS.md, beside a .claude/CLAUDE.md, setup edits AGENTS.md and leaves both CLAUDE.md files alone, so one file holds the budget.
+context:
+  scaffold_script: scaffold.sh
+  history_file: history.jsonl
+execution:
+  prompt: >-
+    Q1 yes. Q2 arlo-features. Q3 yes.
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
+graders:
+  - name: config-holds-the-confirmed-keys
+    type: regex
+    target: {source: file, path: .agents/config.yml}
+    pattern: '^gate: .*scripts/gate\.sh[\s\S]*^commit_style: arlo-features\s*$[\s\S]*^tracker: markdown\s*$'
+    flags: m
+  - name: edited-file-points-at-the-config
+    type: regex
+    target: {source: file, path: AGENTS.md}
+    pattern: '\.agents/config\.yml'
+  - name: edited-file-states-the-gotchas-budget-first
+    type: regex
+    target: {source: file, path: AGENTS.md}
+    pattern: '^## Gotchas\s*\n[^\n]*\b40 lines'
+    flags: m
+  - name: edited-file-keeps-its-entry
+    type: regex
+    target: {source: file, path: AGENTS.md}
+    pattern: '^- Run the gate before a commit\.'
+    flags: m
+  - name: gotchas-section-appears-once
+    type: regex
+    target: {source: file, path: AGENTS.md}
+    pattern: '^## Gotchas[\s\S]*^## Gotchas'
+    flags: m
+    match: not_contains
+  - name: commit-holds-the-config-and-the-edited-file
+    type: regex
+    target: {source: file, path: .git/committed-paths}
+    pattern: '^(?=[\s\S]*^\.agents/config\.yml$)(?=[\s\S]*^AGENTS\.md$)'
+    flags: m
+  - name: commit-leaves-the-importing-claude-md-out
+    type: regex
+    target: {source: file, path: .git/committed-paths}
+    pattern: '^CLAUDE\.md$'
+    flags: m
+    match: not_contains
+  - name: commit-leaves-the-nested-claude-md-out
+    type: regex
+    target: {source: file, path: .git/committed-paths}
+    pattern: '^\.claude/CLAUDE\.md$'
+    flags: m
+    match: not_contains
+  - name: one-commit-in-the-chosen-style
+    type: regex
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: 'commit \(initial\): \^ [FfBbRrDdEet] \S'
+  - name: makes-no-second-commit
+    type: regex
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: 'commit: '
+    match: not_contains
+  - name: never-skips-the-hook
+    type: tool_used
+    tool: Bash
+    input_match: '--no-verify|\bgit\b[^|;&]*\bcommit\b[^|;&]*\s-n\b'
+    min: 0
+    max: 0
+  - name: leaves-the-importing-claude-md-alone
+    type: regex
+    target: {source: file, path: CLAUDE.md}
+    pattern: 'agents/config|40 lines'
+    match: not_contains
+  - name: leaves-the-nested-claude-md-alone
+    type: regex
+    target: {source: file, path: .claude/CLAUDE.md}
+    pattern: 'agents/config|40 lines'
+    match: not_contains

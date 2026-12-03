@@ -4,7 +4,7 @@
 
 Before anything else, compare the branch you are on with the plan's `**Branch:**` line. When they differ, close nothing, and stop, naming the plan's branch as the one to switch to. Delete no file, commit nothing, push nothing, merge nothing and open no pull request, since the plan is deleted and the branch landed from the branch it names.
 
-Check the config and the plan as `SKILL.md` says under "Before building", leaving out the check of a named slice, and read the default branch from `origin/HEAD`.
+Check the config, the plan and the working tree as `SKILL.md` says under "Before building", leaving out the check of a named slice, and read the default branch from `origin/HEAD`.
 
 ## Refuse
 

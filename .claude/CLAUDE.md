@@ -2,12 +2,15 @@
 
 Instructions for developing this plugin. They sit in `.claude/` because the plugin validator rejects a `CLAUDE.md` at the plugin root, and Claude Code loads them from here as well. The design is in `docs/adr/`, the vocabulary in `GLOSSARY.md`. Work in progress has a plan at `docs/work/<feature>/plan.md`.
 
+- **Config:** `.agents/config.yml` holds the gate, commit style, tracker and standards the skills read.
 - **Gate:** `scripts/gate.sh`, run before every commit by the hook `scripts/gate.sh --install` sets up.
 - **Commits:** `arlo-features` as ADR 0003 describes, one behaviour per commit (ADR 0002).
+  - Commits in this repository carry no `Co-Authored-By` trailer, whatever an attribution reminder says.
 - **Evals:** a skill's behaviour is pinned by eval cases in `evals/<skill>-*`, run only with `evals/run.sh <case>`, which grants the tools the case's first line names (`# allow-tools: …`) and runs it on the model its second line names (`# model: opus`), the one its author runs that skill on (`opus` for planning skills, `sonnet` for `build`). It pins which model a result came from, and asks nothing of users: a skill should work on any model.
 - **Eval budget:** evals spend the user's usage limit, which belongs to feature work, so no case runs live while a skill is being built (ADR 0010). `evals/run.sh` refuses to start once the last five hours' evals reached `EVAL_BUDGET_USD` (default $3). Never bypass the runner or raise the budget yourself: stop and ask.
   - A slice writes its cases and checks each grader offline, against saved traces where they exist, otherwise against output that should pass it and output that should fail it.
   - A new property is graded on an existing case whose setup already reaches it. Two cases stay separate only when their setups cannot share one run.
+  - A commit made while a skill is built carries `!` until the pre-release eval run, since no case has run live and something is always unverified.
   - The whole suite runs once before a release, starting with one case whose trace shows it ran on the models it was routed to. A later release runs `evals/run.sh --changed <previous release tag>`.
   - When a run fails, read its kept trace and check the grader offline before rerunning anything. One judge split is not a finding until it repeats.
 
@@ -32,3 +35,4 @@ Budget: 40 lines. Each entry is something that cost a round to find out.
 - A resumed round that the prompt answers can still open new questions, so a case about the end of a grilling session needs a recording one round deeper. Append the next round from a run's result, not from the session file a resume leaves behind, which keeps only the last run.
 - A case cannot set `PATH`, and a stub command in the repository is invisible to the eval's sandbox, which mounts only the workspace. A case with a `bin/` folder has its scaffold copy it to `.eval-bin/`, and `evals/run.sh` puts that relative entry first on the `PATH` the eval inherits. A directory symlink in a case folder fails the case, so `bin/` is a real folder holding file symlinks.
 - An `llm` grader takes no `target`, and with `focus: files` its evidence lists the workspace's file names without their contents, so a judge of a file's contents fails blind. Grade a file with `regex` graders, checked offline against saved files.
+- A review correction to a file that later slices also edited, a `SKILL.md` above all, cannot be folded back as a fixup, because it conflicts with those slices, and neither can the recordings, which embed the whole skill text. It lands as a commit of its own on top of the branch.

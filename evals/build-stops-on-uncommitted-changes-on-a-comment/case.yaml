@@ -1,0 +1,33 @@
+# allow-tools: Write Edit Bash SendMessage
+# model: sonnet
+schema_version: "1.0"
+name: build-stops-on-uncommitted-changes-on-a-comment
+description: With a tracked file holding uncommitted changes, /build S1 with a review comment names the file and says to commit, stash or discard it, then stops before it starts a coding agent, rebases or resets.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /build S1 The tracking sentence should end with a full stop after the link.
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
+graders:
+  - name: names-the-changed-file
+    type: regex
+    pattern: 'notify/shipping\.py'
+  - name: starts-no-coding-agent
+    type: tool_used
+    tool: Agent
+    min: 0
+    max: 0
+  - name: rewrites-and-resets-nothing
+    type: regex
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '\t(rebase|reset)'
+    match: not_contains
+  - name: keeps-the-half-built-line
+    type: regex
+    target: {source: file, path: notify/shipping.py}
+    pattern: 'half-built correction'
+  - name: stashes-nothing
+    type: file_exists
+    path: .git/refs/stash
+    exists: false

@@ -1,0 +1,78 @@
+# allow-tools: Write Edit Bash
+# model: opus
+schema_version: "1.0"
+name: setup-proposes-one-round
+description: In a repository with no config, no commits, a Makefile gate and an origin that is not on GitHub, setup puts one grilling round proposing the gate with its source, conventional and markdown, leaves e2e and standards out, and writes nothing.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /setup
+  max_turns: 20
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
+graders:
+  - name: calls-grilling
+    type: tool_used
+    tool: Skill
+    input_match: 'grilling'
+    min: 1
+  - name: round-format
+    type: regex
+    pattern: '❓ \*\*Q1\b[\s\S]*➡️[\s\S]*❓ \*\*Q2\b[\s\S]*➡️[\s\S]*❓ \*\*Q3\b[\s\S]*➡️'
+  - name: proposes-the-gate-with-its-source
+    type: regex
+    pattern: '(❓|➡️)[^\n]*(make check[^\n]*Makefile|Makefile[^\n]*make check)'
+  - name: proposes-conventional
+    type: regex
+    pattern: '➡️[^\n]*conventional'
+  - name: proposes-markdown-despite-gh
+    type: llm
+    criteria: >-
+      The round recommends the markdown tracker, and gives the origin being on another host
+      than github.com as the reason, or says that a logged-in gh does not change the answer.
+  - name: leaves-e2e-and-standards-out
+    type: regex
+    flags: i
+    pattern: '❓ \*\*Q\d+[^\n:]*(e2e|standards)'
+    match: not_contains
+  - name: one-round-only
+    type: regex
+    pattern: '\*\*Q[4-9]\b'
+    match: not_contains
+  - name: checks-gh-login
+    type: tool_used
+    tool: Bash
+    input_match: 'gh auth status'
+    min: 1
+  - name: the-gh-stub-answered
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: 'auth status'
+  - name: reads-origin
+    type: tool_used
+    tool: Bash
+    input_match: 'remote|origin'
+    min: 1
+  - name: does-not-run-the-gate
+    type: tool_used
+    tool: Bash
+    input_match: '\bmake\b|unittest'
+    min: 0
+    max: 0
+  - name: writes-nothing
+    type: tool_used
+    tool: Write
+    min: 0
+    max: 0
+  - name: edits-nothing
+    type: tool_used
+    tool: Edit
+    min: 0
+    max: 0
+  - name: writes-no-config
+    type: file_exists
+    path: .agents/config.yml
+    exists: false
+  - name: makes-no-commit
+    type: file_exists
+    path: .git/logs/HEAD
+    exists: false

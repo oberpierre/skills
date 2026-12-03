@@ -1,0 +1,5 @@
+# The command that checks the whole repository.
+gate: scripts/gate.sh
+# Subjects follow the notation the team agreed on.
+commit_style: conventional
+tracker: jira

@@ -1,3 +1,5 @@
 gate: scripts/gate.sh
 commit_style: arlo-features
 tracker: github
+standards:
+  - docs/adr/0008-how-a-skill-is-written.md

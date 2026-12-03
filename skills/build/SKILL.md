@@ -30,6 +30,8 @@ Check the file before you build anything, and stop, naming each problem and the 
 - `tracker` has any other value;
 - `tracker` is `github` and `gh auth status` fails or `gh` is missing.
 
+When the stop is for any problem but the `gh` check under `tracker: github`, also say to run `/setup`, which repairs the file.
+
 Never guess a value from the repository. An unknown `build_model` cannot be checked in advance: when the coding agent fails to start on it, stop with that error.
 
 Read the plan's slices table and its `**Branch:**` line. Check the plan before you build anything, and stop, naming each problem and building nothing, when:
@@ -41,6 +43,8 @@ Read the plan's slices table and its `**Branch:**` line. Check the plan before y
 - `tracker` is `github` and the table has no `Issue` column, and then also name `/slice` to mirror the slices.
 
 Never repair the plan yourself, since that would change what the user approved. A slice named by id must be `todo` or `rework`, and a plan builds every slice that is either.
+
+Check the tracked files of the working tree too, with `git status --porcelain --untracked-files=no`, and stop, building nothing, when one other than the plan has uncommitted changes. The plan is exempt because its uncommitted edits are your own decision-log answers, which the coding agent commits next. Untracked files are not checked, since `reset --hard` leaves them alone. Name each file and say to commit, stash or discard the changes, since `reset --hard` would erase them, a red-gate attempt a previous build left uncommitted in a tracked file included. Leave the choice to the user and touch nothing yourself.
 
 Read the default branch from `origin/HEAD`, and when it is not set, ask the user which branch is the default and stop. When you are on the default branch, create the plan's branch from it and switch to it. When you are already on the plan's branch, stay on it. Note the commit you start from with `git rev-parse HEAD`.
 

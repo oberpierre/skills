@@ -1,0 +1,5 @@
+# The command that checks the whole repository.
+gate: [make check
+# Subjects follow the notation the team agreed on.
+commit_style: conventional
+tracker: markdown

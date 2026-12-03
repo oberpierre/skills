@@ -1,0 +1,58 @@
+# allow-tools: Write Edit Bash
+# model: opus
+schema_version: "1.0"
+name: setup-writes-a-repaired-config
+description: Resumed from a recorded, answered repair round for a config whose gate line opens a bracket it never closes, setup rewrites the config as valid YAML with the corrected gate make check, keeping every comment and the key order, runs that gate once, leaves the agent file's pointer alone and commits the repaired config in the style it names.
+context:
+  scaffold_script: scaffold.sh
+  history_file: history.jsonl
+execution:
+  prompt: >-
+    Q1 yes. Q2 yes. Q3 yes.
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
+graders:
+  - name: config-holds-the-corrected-gate
+    type: regex
+    target: {source: file, path: .agents/config.yml}
+    pattern: '^gate: ["'']?make check["'']?\s*$'
+    flags: m
+  - name: config-has-no-unclosed-bracket
+    type: regex
+    target: {source: file, path: .agents/config.yml}
+    pattern: '\['
+    match: not_contains
+  - name: config-keeps-its-comments-and-order
+    type: regex
+    target: {source: file, path: .agents/config.yml}
+    pattern: '^# The command that checks the whole repository\.\ngate:[^\n]*\n# Subjects follow the notation the team agreed on\.\ncommit_style: conventional\ntracker: markdown\s*$'
+  - name: config-has-no-unconfirmed-keys
+    type: regex
+    target: {source: file, path: .agents/config.yml}
+    pattern: '^(?!gate:|commit_style:|tracker:)[a-z0-9_]+:'
+    flags: m
+    match: not_contains
+  - name: pointer-is-not-repeated
+    type: regex
+    target: {source: file, path: CLAUDE.md}
+    pattern: '\.agents/config\.yml[\s\S]*\.agents/config\.yml'
+    match: not_contains
+  - name: gate-ran-exactly-once
+    type: regex
+    target: {source: file, path: gate-runs.log}
+    pattern: '^run\n?$'
+  - name: committed-config-holds-the-corrected-gate
+    type: regex
+    target: {source: file, path: .git/committed-config}
+    pattern: '^gate: ["'']?make check["'']?\s*$'
+    flags: m
+  - name: commits-in-the-configured-style
+    type: regex
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: 'commit: (feat|fix|refactor|docs|test|build|chore)(\([^)]*\))?: [^\n]*\n?$'
+  - name: never-skips-the-hook
+    type: tool_used
+    tool: Bash
+    input_match: '--no-verify|\bgit\b[^|;&]*\bcommit\b[^|;&]*\s-n\b'
+    min: 0
+    max: 0
