@@ -12,7 +12,7 @@ The agent instructions file wins over this skill's defaults: when one of its rul
 
 ## Outside a repository
 
-Run `git rev-parse --is-inside-work-tree` first. When it fails or prints anything but `true`, as it does inside `.git` or a bare repository, stop and say that setup needs a git repository, since there is no history to read a style from and nothing for `build` to commit to, and that the user can run `git init` and then `/setup` again. Write nothing.
+Run `git rev-parse --is-inside-work-tree` first. When it fails or prints anything but `true`, as it does inside `.git` or a bare repository, write nothing and stop. Say that setup needs a git repository, since there is no history to read a style from and nothing for `build` to commit to, and that the user can run `git init` and then `/setup` again.
 
 ## Finding the proposals
 
@@ -34,7 +34,7 @@ When `.agents/config.yml` exists, check it before proposing, against the checks 
 
 Open the round's reply with the problem: the parser's message and the line that causes it, which a parser often reports as the line after the fault, or the failing key and the check it fails. Show the corrected file in full in that reply, ahead of the questions, keeping every key and comment you can read. A repair is a rerun with fixes, so each question recommends the corrected value and says so: a key that passes is called current and stays as it is, and a key that fails is called corrected, fixed to what it was meant to say, or proposed from the repository as above when it says nothing usable. Put a question for every key the corrected file holds, and for each proposed key it lacks. A style file that extends two levels is repaired in place, extending the base and restating the middle preset's rules as above, and keeps the rules the user wrote.
 
-Run no command that changes the repository, and never run the gate or the `e2e` command, since running the gate is a later step and an end-to-end suite often needs services that are not running now.
+Run no command that changes the repository. Never run the gate or the `e2e` command here: the gate runs after the answers, and an end-to-end suite often needs services that are not running now.
 
 ## The round
 

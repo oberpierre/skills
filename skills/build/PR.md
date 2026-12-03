@@ -4,7 +4,7 @@
 
 ## Before correcting
 
-From "Before building" in `SKILL.md`, check only the config and the tracked files of the working tree, skipping the plan checks. Run `gh auth status` whatever the tracker is, since the threads come through `gh`, and stop when `gh` is missing or logged out. Read the pull request with `gh pr view <PR> --json headRefName,baseRefName,state`, and stop, correcting nothing, when `state` is not `OPEN`, naming it.
+From `CHECKS.md`, check only the config and the tracked files of the working tree, skipping the plan checks. Run `gh auth status` whatever the tracker is, since the threads come through `gh`, and stop when `gh` is missing or logged out. Read the pull request with `gh pr view <PR> --json headRefName,baseRefName,state`, and stop, correcting nothing, when `state` is not `OPEN`, naming it.
 
 Switch to `headRefName` with `git switch` unless you are on it, and stop when that fails. Run `git fetch origin <headRefName>` and stop, saying to pull first, when `git rev-list HEAD..origin/<headRefName>` lists a commit, since a push would be rejected and a force-push is never the answer. Read the default branch from `origin/HEAD`, and stop, saying so, when the pull request's head is that branch.
 

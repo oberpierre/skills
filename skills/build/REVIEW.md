@@ -4,7 +4,7 @@
 
 ## Before correcting
 
-From "Before building" in `SKILL.md`, check only the config and the tracked files of the working tree, and read the default branch from `origin/HEAD`. Skip the plan checks and the `gh` check, since review uses no tracker, and stay on the branch you are on. When you are on the default branch, stop, correct nothing and say to switch to the feature branch, since the corrections would otherwise be committed onto it.
+From `CHECKS.md`, check only the config and the tracked files of the working tree, and read the default branch from `origin/HEAD`. Skip the plan checks and the `gh` check, since review uses no tracker, and stay on the branch you are on. When you are on the default branch, stop, correct nothing and say to switch to the feature branch, since the corrections would otherwise be committed onto it.
 
 Take the findings from the latest report of either kind in this conversation. When there is none, stop and say to run `challenge` or `/code-review` first. Sort each finding by the rules below, whichever report it came from:
 

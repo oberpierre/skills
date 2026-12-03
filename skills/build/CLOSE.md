@@ -4,7 +4,7 @@
 
 Before anything else, compare the branch you are on with the plan's `**Branch:**` line. When they differ, close nothing, and stop, naming the plan's branch as the one to switch to. Delete no file, commit nothing, push nothing, merge nothing and open no pull request, since the plan is deleted and the branch landed from the branch it names.
 
-Check the config, the plan and the working tree as `SKILL.md` says under "Before building", leaving out the check of a named slice, and read the default branch from `origin/HEAD`.
+Check the config, the plan and the working tree as `CHECKS.md` says, leaving out the check of a named slice, and read the default branch from `origin/HEAD`.
 
 ## Refuse
 
@@ -22,8 +22,8 @@ A commit that only sets a slice's row to `done` marked the slice's range while i
 Do each step yourself with Bash, in this order, and start no coding agent. Steps 1 to 4 are the same whichever way the branch lands.
 
 1. Read the plan's decision log and judge each decision against three conditions: hard to reverse, would surprise a later reader, and the result of a real trade-off. Before proposing one, search `docs/adr/` and drop a decision that an existing ADR already records in substance. Suggest the ones that meet all three and remain, each with the reason, and put them to the user as one round, calling the Skill tool with `grilling`, then wait. When none meets them, there is nothing to ask, so go on.
-2. Write each decision the user picks as an ADR in `docs/adr/`, numbered after the last one and written the way the others are. When `git check-ignore -q <the ADR's path>` says the path is ignored, leave the ADR uncommitted and never force-add it. Otherwise commit the ADRs in the configured commit style, as a documentation change (intention `d` in arlo, `docs:` in conventional, a plain description in plain).
-3. When `git check-ignore -q <plan path>` says the plan is ignored, leave the plan where it is and commit nothing for it, since it never reaches the remote and holds the only copy of the log. Otherwise delete the plan with `git rm`, and commit the deletion as the final commit, in the configured commit style, as a documentation change (intention `d` in arlo, `docs:` in conventional, a plain description in plain), with the summary `Close the <feature> plan`. Run the gate first.
+2. Write each decision the user picks as an ADR in `docs/adr/`, numbered after the last one and written the way the others are. When `git check-ignore -q <the ADR's path>` says the path is ignored, leave the ADR uncommitted and never force-add it. Otherwise commit the ADRs in the configured commit style, as a documentation change: intention `d` in arlo, `docs:` in conventional, a plain description in plain.
+3. When `git check-ignore -q <plan path>` says the plan is ignored, leave the plan where it is and commit nothing for it, since it never reaches the remote and holds the only copy of the log. Otherwise delete the plan with `git rm`, run the gate, and commit the deletion as the final commit, as a documentation change in the same way, with the summary `Close the <feature> plan`.
 4. With an ignored plan, delete each local branch `slices/<feature>/S<n>` with `git branch -D`, after the branch's last commit and before any push or merge, since they only mark slices of a plan that is closed. `<feature>` is the plan's folder name.
 
 Then land the branch one of two ways. Take a pull request when `origin`'s URL host is `github.com`, in HTTPS or SSH form, and `gh auth status` succeeds. Otherwise, because `origin` is elsewhere, or `gh` is missing or not logged in, merge locally. A logged-out `gh` reaches this only under `tracker: markdown`, since `tracker: github` stops at the config check.
