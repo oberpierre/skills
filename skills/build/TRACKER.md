@@ -4,7 +4,7 @@ Only when `tracker` is `github`. `build` closes each issue once, at the stop `SK
 
 ## A slice that is done
 
-Once the stop's check shows the last commit of the slice's range sets its row to `done`, which is after the challenge's corrections are in, close its issue:
+Once the stop's check shows the slice marked `done`, which is after the challenge's corrections are in, close its issue:
 
 ```
 gh issue close <n> --reason completed

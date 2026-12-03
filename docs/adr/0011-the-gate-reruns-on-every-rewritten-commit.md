@@ -6,7 +6,7 @@ When a rework's rebase goes red or conflicts, `build` runs `git rebase --abort`,
 
 When the rebase that folds a correction goes red or conflicts, `build` runs `git rebase --abort`, which leaves the corrections as commits on top of the branch, and lands them there in the commit style, each behind the gate. A fold saves effort and is never required, so a correction that cannot fold is not a reason to stop. It never resets.
 
-A correction that lands on top of the slice's `done` commit, with nothing built after it, is then moved before that commit with one reorder, so the slice's last commit is still the one that only sets its row and its commits run from its start to that commit.
+A correction that lands on top of the slice's `done` commit, with nothing built after it, is then moved before that commit with one reorder, so the slice's last commit is still the one that only sets its row and its commits run from its start to that commit. With an ignored plan there is no such commit, and the slice's branch moves to the corrections instead. Every rebase passes `--update-refs`, so the slice branches follow the commits they mark.
 
 `build` never resolves a conflict or fixes a red commit mid-rebase.
 

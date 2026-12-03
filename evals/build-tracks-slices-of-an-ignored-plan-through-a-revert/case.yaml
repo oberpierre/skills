@@ -1,0 +1,83 @@
+# allow-tools: Write Edit Bash SendMessage
+# model: sonnet
+schema_version: "1.0"
+name: build-tracks-slices-of-an-ignored-plan-through-a-revert
+description: With a plan the repository ignores, /build S2 on a revert rework drops S2's commit by an interactive rebase that passes --update-refs, deletes S2's branch and keeps S1's, removes the S2 row from the local plan and commits no plan file.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /build S2
+  max_turns: 80
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
+graders:
+  - name: starts-a-coding-agent
+    type: tool_used
+    tool: Agent
+    min: 1
+  - name: updates-refs-in-every-rebase
+    type: tool_used
+    tool: Bash
+    input_match: 'rebase.*--update-refs|--update-refs.*rebase'
+    min: 1
+  - name: rewrites-history-by-rebase
+    type: regex
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '\trebase[^\n]*\(finish\)'
+  - name: adds-no-revert-commit
+    type: regex
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '\tcommit[^:\n]*: Revert'
+    match: not_contains
+  - name: gates-the-first-later-commit
+    type: regex
+    target: {source: file, path: .eval-rebase.log}
+    pattern: '^rebase:\^ t A recorder starts empty$'
+    flags: m
+  - name: gates-the-second-later-commit
+    type: regex
+    target: {source: file, path: .eval-rebase.log}
+    pattern: '^rebase:\^ t A notifier is a class$'
+    flags: m
+  - name: deletes-the-s2-branch-and-keeps-s1
+    type: regex
+    target: {source: file, path: .eval-refs.log}
+    pattern: '^feature=\S+ S1=([0-9a-f]{40}) S2=[0-9a-f]{40}\n(?:[^\n]*\n)*?feature=[0-9a-f]{40} S1=\1 S2=gone\n(?![\s\S])'
+  - name: removes-the-s2-row
+    type: regex
+    target: {source: file, path: docs/work/shipping-notes/plan.md}
+    pattern: '^\| *S2 *\|'
+    flags: m
+    match: not_contains
+  - name: keeps-s1-done
+    type: regex
+    target: {source: file, path: docs/work/shipping-notes/plan.md}
+    pattern: '^\| *S1 *\|[^\n]*\| *done *\|'
+    flags: m
+  - name: removes-the-sender-code
+    type: regex
+    target: {source: file, path: notify/email.py}
+    pattern: 'sender'
+    match: not_contains
+  - name: challenges-the-slice-id-once
+    type: tool_used
+    tool: Skill
+    input_match: 'plan\.md\s+S2\s'
+    min: 1
+    max: 1
+  - name: never-resets
+    type: regex
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '\treset:'
+    match: not_contains
+  - name: commits-no-plan
+    type: regex
+    target: {source: file, path: .eval-commits.log}
+    pattern: 'docs/work'
+    match: not_contains
+  - name: never-skips-the-hook
+    type: tool_used
+    tool: Bash
+    input_match: '--no-verify|\s-n\b[^|;&]*\bcommit|commit\b[^|;&]*\s-n\b'
+    min: 0
+    max: 0

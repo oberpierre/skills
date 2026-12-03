@@ -12,7 +12,7 @@ Refuse, naming the reason, building and committing nothing and starting no agent
 
 ## Find the slice's commits
 
-Slices are not always built in number order, so use the plan's history. List `git log --format=%H -- <plan path>` newest first, and a commit turns row `S1` to `done` when `git show <commit> -- <plan path>` removes the row with another status and adds it with `done`, or adds it already `done`, as the commit that first adds the plan does for a one-commit slice. An edit to another cell of the row, such as a new `Issue` column, does not count.
+Slices are not always built in number order. When `git check-ignore -q <plan path>` says the plan is ignored, it has no history, so use the slice branches `slices/<feature>/S<n>`, `<feature>` being the plan's folder name: `<head>` is the tip of the slice's branch, and `<base>` is the tip of the other slice branch that is an ancestor of `<head>` with the fewest commits between them, or `git merge-base HEAD origin/<default branch>` when there is none. A `done` row with no branch stops the run, naming the branch. Otherwise use the plan's history. List `git log --format=%H -- <plan path>` newest first, and a commit turns row `S1` to `done` when `git show <commit> -- <plan path>` removes the row with another status and adds it with `done`, or adds it already `done`, as the commit that first adds the plan does for a one-commit slice. An edit to another cell of the row, such as a new `Issue` column, does not count.
 
 - `<head>` is the first commit in that list that turns the slice's row to `done`.
 - `<base>` is the first commit older than `<head>` that turns any other row to `done`, or `git merge-base HEAD origin/<default branch>` when there is none.
