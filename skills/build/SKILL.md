@@ -11,6 +11,8 @@ Read `ARGUMENTS.md` in this skill's folder first and follow it: it says which pl
 
 You do not write the slice's code yourself. A coding agent builds it, and you hold its report and nothing else, so you stay small enough to run a whole feature.
 
+The agent instructions file wins over this skill's defaults: when one of its rules conflicts with a step that writes, commits, pushes or files an issue, follow the rule, and ask the user only when following it would leave the step undone.
+
 ## Before building
 
 Read `.agents/config.yml`:

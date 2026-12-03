@@ -16,6 +16,8 @@ Turn the decisions in a feature's plan into slices. The argument's first word is
 
 You change no code, and you write nothing until the user approves the slices.
 
+The agent instructions file wins over this skill's defaults: when one of its rules conflicts with a step that writes, commits, pushes or files an issue, follow the rule, and ask the user only when following it would leave the step undone.
+
 Read `.agents/config.yml` if it exists. Its `tracker` key is `markdown` or `github`, and a missing file or key means `markdown`. When the file is not valid YAML, or `tracker` is any other value, report it, say to run `/setup`, which repairs the file, and stop, proposing nothing. With `github`, run `gh auth status` first, and when `gh` is missing or not logged in, say so and stop, proposing nothing, rather than carrying on with the Markdown plan alone.
 
 ## Slices

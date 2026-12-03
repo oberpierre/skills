@@ -1,6 +1,6 @@
 # Build pushes only at close
 
-`build` never pushes while slices are being built, reworked or corrected by a review comment. It pushes the feature branch once, at close, to open the pull request, and never with `--force`. The one exception is a branch the user already pushed as a backup, whose tree close finds identical to the local one: close asks whether it may force-push the folded branch with `--force-with-lease`, and pushes the branch unfolded and unforced on a no. When the branch lands by a local merge instead, nothing is pushed at all, the default branch included.
+`build` never pushes while slices are being built, reworked or corrected by a review comment. It pushes the feature branch once, at close, to open the pull request, and never with `--force`. The one exception is a branch the user already pushed as a backup, whose tree close finds identical to the local one: close asks whether it may force-push the folded branch with `--force-with-lease`, and pushes the branch unfolded and unforced on a no. When the branch lands by a local merge instead, nothing is pushed at all, the default branch included. Where the repository's agent instructions file forbids pushing, close first closes the slice issues and writes the pull request body to a file, then asks whether it may push, and on a no stops with the body written and the push and `gh pr create --body-file` commands printed, as ADR 0014 says.
 
 ## Why
 
@@ -11,3 +11,7 @@ The cost is that the feature's work has no remote backup until close, so a lost 
 ## Note, 2026-12-03
 
 This used to allow no force-push at all. Close now folds each commit that only sets a row to `done` into the commit before it, so a backup the user pushed earlier makes close's plain push fail, and the user's consent to one `--force-with-lease` push, given for a tree that is identical, changes history and never content.
+
+## Note, 2026-12-03
+
+Pushing at close used to be unconditional. It stays the default, and a repository's own rule against pushing now makes close ask first, because a skill's default must not override an instruction every agent in that repository obeys.

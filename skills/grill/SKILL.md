@@ -14,6 +14,8 @@ metadata:
 
 Interview the user until every decision this idea raises is made. Call the Skill tool with `grilling`, with the idea as its argument, and ask every round as it says.
 
+The agent instructions file wins over this skill's defaults: when one of its rules conflicts with a step that writes, commits, pushes or files an issue, follow the rule, and ask the user only when following it would leave the step undone.
+
 You write no code during a grilling session: no code in your replies for the user to apply, and no file changes other than the records described under Recording and the plan described under Ending. Building comes after the session, in a separate step.
 
 ## Recording
