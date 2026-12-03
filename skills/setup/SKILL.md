@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up a repository for these skills by proposing its gate, commit style, tracker, e2e command and standards for you to confirm in one round, then writing the config, running the gate once and committing.
+description: Set up a repository for these skills by proposing its gate, commit style, tracker, e2e command and standards for you to confirm in one round, then writing the config, running the gate once and leaving the files uncommitted for you to review.
 disable-model-invocation: true
 ---
 
@@ -40,9 +40,9 @@ Call the Skill tool with `grilling`, with these proposals as its argument, and r
 
 ## After the answers
 
-When the user has answered the round and the answers change nothing in an existing config, because each one keeps the current value, none adds a key and the agent instructions file exists, say so, then write nothing, run no gate and commit nothing. Otherwise write and commit, in this order:
+When the user has answered the round and the answers change nothing in an existing config, because each one keeps the current value, none adds a key and the agent instructions file exists, say so, then write nothing and run no gate. Otherwise do these in order:
 
 1. Write `.agents/config.yml` with the keys the user confirmed and no other. When the file exists, edit it in place and change only the keys the answers change, keeping its comments and key order, and append a key it lacks at the end, and when repairing, also correct the line that made it invalid. Write `build_model` only when the answer names a model, and write an optional key only when it has a value. Write `standards` as a YAML list holding only the paths the user picked, and `e2e` as the command the user confirmed or entered, which you never run. When the confirmed `commit_style` is a repository style file, write it to `.agents/commit-style.md` with `extends:` as its first line, naming the preset's base, then the preset's own rules restated and the rule the history follows, and name that path as `commit_style`.
 2. Run the confirmed `gate` once, and report whether it passed. Run it no second time, whatever it prints. When it failed, keep the key in the config and warn that `build` cannot commit until the gate is green.
 3. Edit the agent instructions file the user confirmed, and no other, since a second would split the Gotchas budget. When none exists, create what the user chose, and for the pair write the pointer and the Gotchas section into `AGENTS.md` and make `CLAUDE.md` hold only `@AGENTS.md`. Give it one line pointing at `.agents/config.yml` unless it already mentions that path, and a `## Gotchas` section whose first line states a budget of 40 lines. When the file has a `## Gotchas` section, keep its entries, and keep a budget it already states. Add the budget line as the section's first line only when it states none.
-4. Read the chosen commit style, which is the repository style file or a preset in `../build/styles/` beside this skill, and the style it `extends:`, and commit exactly the files you wrote or edited, naming each path and leaving any other change alone, as one commit on the branch that is checked out. Use the style's notation with every field it requires, and its validated marker only when the style has one and the gate passed, since the marker would claim a green gate that did not happen. When a pre-commit hook rejects the commit, stop with the files staged, say the reason the hook printed, and make no second attempt. Never pass `--no-verify`.
+4. Leave every file you wrote or edited uncommitted and unstaged, since a person reviews configuration before it lands. End by reporting the gate's result and saying that the files, each named by path, are ready to review and commit.

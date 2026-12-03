@@ -10,5 +10,3 @@ printf '# Contributing\n\nEvery function takes type hints.\n' > CONTRIBUTING.md
 printf 'gate-runs.log\n' >> .git/info/exclude
 git remote add origin https://gitlab.example.invalid/eval/shopnotes.git
 git checkout -q -b feature/chosen
-printf '#!/bin/sh\ngit diff --cached --name-only > "$(git rev-parse --git-dir)/committed-paths"\n' > .git/hooks/pre-commit
-chmod +x .git/hooks/pre-commit

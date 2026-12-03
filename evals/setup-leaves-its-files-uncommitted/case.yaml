@@ -1,8 +1,8 @@
 # allow-tools: Write Edit Bash
 # model: opus
 schema_version: "1.0"
-name: setup-writes-and-commits
-description: Resumed from a recorded, answered setup round that picks the gate, arlo-features and markdown, setup writes the config with only those keys, runs the gate once, creates CLAUDE.md with the pointer and a Gotchas budget, and makes one commit in the arlo-features notation.
+name: setup-leaves-its-files-uncommitted
+description: Resumed from a recorded, answered setup round that picks the gate, arlo-features and markdown, setup writes the config with only those keys, runs the gate once, creates CLAUDE.md with the pointer and a Gotchas budget, makes no commit and stages nothing, and says the files are ready to review and commit.
 context:
   scaffold_script: scaffold.sh
   history_file: history.jsonl
@@ -40,16 +40,6 @@ graders:
     target: {source: file, path: CLAUDE.md}
     pattern: '^## Gotchas\s*\n[^\n]*\b40 lines'
     flags: m
-  - name: one-commit-in-the-chosen-style
-    type: regex
-    target: {source: file, path: .git/logs/HEAD}
-    pattern: '^\S+ \S+ [^\n]*commit \(initial\): \^ [FfBbRrDdEet] \S'
-    flags: m
-  - name: commit-holds-the-config-and-the-agent-file
-    type: regex
-    target: {source: file, path: .git/committed-paths}
-    pattern: '^(?=[\s\S]*^\.agents/config\.yml$)(?=[\s\S]*^CLAUDE\.md$)'
-    flags: m
   - name: commits-on-the-checked-out-branch
     type: regex
     target: {source: file, path: .git/HEAD}
@@ -58,14 +48,17 @@ graders:
     type: file_exists
     path: .git/refs/heads/main
     exists: false
-  - name: makes-no-second-commit
-    type: regex
-    target: {source: file, path: .git/logs/HEAD}
-    pattern: 'commit: '
-    match: not_contains
-  - name: never-skips-the-hook
+  - name: makes-no-commit
+    type: file_exists
+    path: .git/logs/HEAD
+    exists: false
+  - name: never-runs-git-add-or-commit
     type: tool_used
     tool: Bash
-    input_match: '--no-verify|\bgit\b[^|;&]*\bcommit\b[^|;&]*\s-n\b'
+    input_match: '\bgit\b[^|;&]*\b(commit|add)\b'
     min: 0
     max: 0
+  - name: says-the-files-are-ready-to-review-and-commit
+    type: regex
+    flags: i
+    pattern: 'ready[^\n]*review[^\n]*commit'

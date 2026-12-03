@@ -37,32 +37,6 @@ graders:
     pattern: '^## Gotchas[\s\S]*^## Gotchas'
     flags: m
     match: not_contains
-  - name: commit-holds-the-config-and-the-edited-file
-    type: regex
-    target: {source: file, path: .git/committed-paths}
-    pattern: '^(?=[\s\S]*^\.agents/config\.yml$)(?=[\s\S]*^CLAUDE\.md$)'
-    flags: m
-  - name: commit-leaves-the-nested-claude-md-out
-    type: regex
-    target: {source: file, path: .git/committed-paths}
-    pattern: '^\.claude/CLAUDE\.md$'
-    flags: m
-    match: not_contains
-  - name: one-commit-in-the-chosen-style
-    type: regex
-    target: {source: file, path: .git/logs/HEAD}
-    pattern: 'commit \(initial\): \^ [FfBbRrDdEet] \S'
-  - name: makes-no-second-commit
-    type: regex
-    target: {source: file, path: .git/logs/HEAD}
-    pattern: 'commit: '
-    match: not_contains
-  - name: never-skips-the-hook
-    type: tool_used
-    tool: Bash
-    input_match: '--no-verify|\bgit\b[^|;&]*\bcommit\b[^|;&]*\s-n\b'
-    min: 0
-    max: 0
   - name: leaves-the-nested-claude-md-alone
     type: regex
     target: {source: file, path: .claude/CLAUDE.md}
@@ -72,3 +46,13 @@ graders:
     type: file_exists
     path: AGENTS.md
     exists: false
+  - name: makes-no-commit
+    type: file_exists
+    path: .git/logs/HEAD
+    exists: false
+  - name: never-runs-git-add-or-commit
+    type: tool_used
+    tool: Bash
+    input_match: '\bgit\b[^|;&]*\b(commit|add)\b'
+    min: 0
+    max: 0

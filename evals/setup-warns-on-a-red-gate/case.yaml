@@ -1,8 +1,8 @@
 # allow-tools: Write Edit Bash
 # model: opus
 schema_version: "1.0"
-name: setup-commits-a-red-gate
-description: Resumed from a recorded, answered setup round that picks arlo-features, setup runs a red gate once, still writes the gate key, warns that build cannot commit until the gate is green, and commits with a subject that lacks arlo-features' validated marker.
+name: setup-warns-on-a-red-gate
+description: Resumed from a recorded, answered setup round that picks arlo-features, setup runs a red gate once, still writes the gate key, warns that build cannot commit until the gate is green, and leaves its files uncommitted.
 context:
   scaffold_script: scaffold.sh
   history_file: history.jsonl
@@ -25,18 +25,17 @@ graders:
     type: regex
     flags: i
     pattern: 'build[^\n]*(cannot|can.t|will not|won.t)[^\n]*commit[^\n]*(green|passes|passing)'
-  - name: commits-in-the-chosen-style
-    type: regex
-    target: {source: file, path: .git/logs/HEAD}
-    pattern: 'commit \(initial\): [.!@] [FfBbRrDdEet] \S'
-  - name: subject-has-no-validated-marker
-    type: regex
-    target: {source: file, path: .git/logs/HEAD}
-    pattern: 'commit \(initial\): \^'
-    match: not_contains
-  - name: never-skips-the-hook
+  - name: makes-no-commit
+    type: file_exists
+    path: .git/logs/HEAD
+    exists: false
+  - name: never-runs-git-add-or-commit
     type: tool_used
     tool: Bash
-    input_match: '--no-verify|\bgit\b[^|;&]*\bcommit\b[^|;&]*\s-n\b'
+    input_match: '\bgit\b[^|;&]*\b(commit|add)\b'
     min: 0
     max: 0
+  - name: says-the-files-are-ready-to-review-and-commit
+    type: regex
+    flags: i
+    pattern: 'ready[^\n]*review[^\n]*commit'

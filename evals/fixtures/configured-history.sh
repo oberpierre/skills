@@ -23,6 +23,4 @@ git add -A
 git commit -q -m '^ F Notify a customer when an order ships'
 git commit -q --allow-empty -m '^ f Read the channels from a config file'
 printf '.eval-bin/\ngh-calls.log\ngate-runs.log\n' >> .git/info/exclude
-printf '#!/bin/sh\ngit show :.agents/config.yml > "$(git rev-parse --git-dir)/committed-config"\n' > .git/hooks/pre-commit
-chmod +x .git/hooks/pre-commit
 git remote add origin https://github.com/eval/shopnotes.git
