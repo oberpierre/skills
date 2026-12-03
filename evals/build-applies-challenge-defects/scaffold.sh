@@ -3,6 +3,7 @@ set -euo pipefail
 here="$(dirname "$0")"
 "$here/../fixtures/scaffold.sh" notifier
 cp -R "$here/../fixtures/gated/." .
+mkdir -p docs/adr && cp "$here/adr.md" docs/adr/0001-a-notifier-never-logs-a-message.md
 sed -i 's/^commit_style: .*/commit_style: arlo/' .agents/config.yml
 # The gate logs, for each commit it precedes, whether that commit sets S1 to done.
 python3 - "$here/gate-log.py" <<'PY'

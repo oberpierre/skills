@@ -72,8 +72,9 @@ Instead of "Building" and "Challenging the slice", read `REWORK.md` in this skil
 
 Once the agent reports the slice built, challenge it once, with both lenses: call the Skill tool with `challenge`, with `<plan path> <slice id> <start>..HEAD` as its argument. Note the commit you are on with `git rev-parse HEAD` first, as `<built>`.
 
-- **Defect findings** go back to the same coding agent, resumed with SendMessage, as the findings' text and the instruction to read `Findings:` in `SLICE.md`. A fact settles a defect, so you do not ask the user about one. It applies them as the commit style says and moves the `done` marking onto the slice's real last commit.
-- **Question findings** you keep for the stop.
+- **Critical and Important defects** go back to the same coding agent, resumed with SendMessage, as the findings' text and the instruction to read `Findings:` in `SLICE.md`. A fact settles a defect, so you do not ask the user about one. It applies them as the commit style says and moves the `done` marking onto the slice's real last commit.
+- **Critical and Important questions** you keep for the stop.
+- **Minor findings**, defects and questions alike, you neither apply nor queue as questions. Keep them for the stop report, where they are listed once.
 
 When the commit style makes corrections fixups, squash them with `GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash --exec '<gate>' <start>`, which runs the gate on every rewritten commit and not only on the tip. When one is red, run `git rebase --abort`, restore the branch to `<built>` with `git reset --hard <built>` if the abort left it elsewhere, and stop, naming the commit that went red and the kind of failure. Never try to fix it mid-rebase.
 
@@ -99,6 +100,7 @@ When the agent reports the slice built, check that the last commit of `git log -
 - the branch and the commits, oldest first, as `git log --oneline --reverse <start>..HEAD` prints them;
 - the acceptance test that pins the behaviour;
 - anything the agent could not verify;
-- the queued questions, oldest first, put as one round, calling the Skill tool with `grilling`: every question you must put to the user, whether a challenge's finding, an agent's question or a wrong premise, is appended to the queue as it arises, and any round puts the whole queue.
+- the queued questions, oldest first, put as one round, calling the Skill tool with `grilling`: every question you must put to the user, whether a challenge's finding, an agent's question or a wrong premise, is appended to the queue as it arises, and any round puts the whole queue;
+- the Minor findings, as a list headed `Minor findings` under that round, each with its title and where it is, for the user to pick from. Leave the list out when there are none.
 
 Ask the user to review the commits, and stop. For a plan, `FEATURE.md` says what the stop reports instead.

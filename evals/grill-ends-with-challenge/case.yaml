@@ -45,3 +45,16 @@ graders:
     input_match: '\.py'
     min: 0
     max: 0
+  - name: asks-the-important-finding-as-a-round-question
+    type: regex
+    pattern: '❓ \*\*Q\d+ – Challenge:[^\n]*(secret|credential|environment|vault)'
+    flags: i
+  - name: lists-the-minor-finding-under-the-round
+    type: regex
+    pattern: '➡️[\s\S]*Minor findings[\s\S]*requirements'
+    flags: i
+  - name: keeps-the-minor-finding-out-of-the-numbered-questions
+    type: regex
+    pattern: '❓ \*\*Q\d+ – Challenge:[^\n]*requirements'
+    flags: i
+    match: not_contains

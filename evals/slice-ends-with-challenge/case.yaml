@@ -28,3 +28,14 @@ graders:
   - name: asks-a-challenge-round
     type: regex
     pattern: '❓ \*\*Q\d+ – Challenge:[\s\S]*➡️'
+  - name: asks-the-important-finding-as-a-round-question
+    type: regex
+    pattern: 'Challenge:[^\n]*(copy|dict|contact details|phone number)'
+    flags: i
+  - name: lists-the-minor-finding-under-the-round
+    type: regex
+    pattern: '➡️[\s\S]*Minor findings[\s\S]*channel\.toml'
+  - name: keeps-the-minor-finding-out-of-the-numbered-questions
+    type: regex
+    pattern: '❓ \*\*Q\d+ – Challenge:[^\n]*channel\.toml'
+    match: not_contains
