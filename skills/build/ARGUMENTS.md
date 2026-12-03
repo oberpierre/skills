@@ -1,7 +1,8 @@
 # Reading the argument
 
-The argument is `[plan] [S<n> [comment] | close]`, or `close [plan]`. Read it left to right.
+The argument is `[plan] [S<n> [comment] | close]`, `close [plan]` or `review`. Read it left to right.
 
+0. When the first word is `review`, the command is review, as `REVIEW.md` says, and it takes no plan and no other word: stop and name any word that follows. Skip the rest of this file.
 1. The first word is the plan when it is a path or names a folder under `docs/work/`. It is never a plan when it is `close` or a slice id, even where a folder has that name. Take it off.
 2. When the first word is `close`, the word after it is the plan when it is a path or names a folder under `docs/work/`. Take both off, and remember that the command is `close`.
 3. When the first word is neither a plan, `close` nor a slice id, stop and build, list and close nothing. Name the word you could not read and the plans you found under `docs/work/`.

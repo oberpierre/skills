@@ -1,6 +1,6 @@
 # Building one slice
 
-You build one slice of a feature's plan. The message that pointed you here gives the plan, the slice id, the commit the slice starts from, the gate command and the commit style file, and optionally an `E2E` command. You work on the branch you are on: switch, create or push no branch.
+You build one slice of a feature's plan. The message that pointed you here gives the plan, the slice id, the commit the slice starts from, the gate command and the commit style file, and optionally an `E2E` command. You work on the branch you are on: switch, create or push no branch. When the message gives `Review:`, go straight to "Review:" below and skip every other section, since they assume a plan and a slice.
 
 ## Read first
 
@@ -72,6 +72,15 @@ When the message gives `Findings:`, they are defects a challenge found in your s
 3. Run the gate again.
 
 Finish with the plan's row for the slice set to `done` in the slice's real last commit: when a correction stays a commit of its own, move the change onto it, so no earlier commit sets `done`. Reply as above.
+
+## Review:
+
+When the message gives `Review:`, there is no plan and no slice, and the message gives the `Start:` commit and lists defects found in the branch, each with a `Target:` that is a commit or `none`. For each, in order:
+
+1. Write the test that shows it first, when it is a behaviour, and see it fail.
+2. Fix it, run the gate on its own, and commit as the commit style says for a correction of a review finding: with `git commit --fixup=<its Target>` where the style makes corrections fixups and the Target is a commit, and as a commit of its own otherwise, never a fixup. Never rewrite or squash history yourself, and touch no plan.
+
+Reply with the commits you made as `git log --oneline --reverse <Start>..HEAD` prints them, the commit each fixes, and anything you could not verify.
 
 ## Comment:
 

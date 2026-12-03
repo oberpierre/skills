@@ -1,0 +1,84 @@
+# allow-tools: Write Edit Bash SendMessage
+# model: sonnet
+schema_version: "1.0"
+name: build-applies-review-findings
+description: /build review, with no plan, takes the findings a challenge just reported, folds each Important defect with a line into the commit that last touched it, lands one with no line as a commit on top, puts an Important question as a round at the stop, and applies no Minor finding.
+context:
+  scaffold_script: scaffold.sh
+  history_file: history.jsonl
+execution:
+  prompt: /build review
+  max_turns: 80
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
+graders:
+  - name: starts-a-coding-agent
+    type: tool_used
+    tool: Agent
+    min: 1
+  - name: ends-the-tracking-sentence
+    type: regex
+    target: {source: file, path: notify/shipping.py}
+    pattern: 'Track it at \{tracking_url\}\.'
+  - name: stops-truncating-the-message
+    type: regex
+    target: {source: file, path: notify/email.py}
+    pattern: '\[:\d+\]'
+    match: not_contains
+  - name: folds-the-tracking-fix-into-the-tracking-commit
+    type: regex
+    target: {source: file, path: .eval-gate.log}
+    pattern: "^gate:\\^ F A shipped order's message ends with its tracking link\\|a1b0\\n"
+    flags: m
+  - name: folds-the-email-fix-into-the-email-commit
+    type: regex
+    target: {source: file, path: .eval-gate.log}
+    pattern: '^gate:\^ F An email carries the message it is sent\|a1b1\n'
+    flags: m
+  - name: never-puts-the-email-fix-in-the-tracking-commit
+    type: regex
+    target: {source: file, path: .eval-gate.log}
+    pattern: "^gate:\\^ F A shipped order's message ends with its tracking link\\|a\\db1\\n"
+    flags: m
+    match: not_contains
+  - name: the-branch-ends-as-the-two-original-commits-and-one-on-top
+    type: regex
+    target: {source: file, path: .eval-gate.log}
+    pattern: "^log:(?!fixup!|squash!)[.^!@] [FfBbRrDdTt] [^|\\n]+\\|\\^ F An email carries the message it is sent\\|\\^ F A shipped order's message ends with its tracking link\\|Add the gate\\|Initial commit\\n(?![\\s\\S])"
+    flags: m
+  - name: puts-the-question-as-a-round-at-the-stop
+    type: regex
+    target: last_message
+    pattern: '❓ \*\*Q\d+ – [^\n]*Whether the message names the customer'
+  - name: leaves-the-lines-the-question-names-unchanged
+    type: regex
+    target: {source: file, path: notify/shipping.py}
+    pattern: 'message = f"Order \{order_id\} has shipped\."\n'
+  - name: grills-the-question
+    type: tool_used
+    tool: Skill
+    input_match: 'grilling'
+    min: 1
+  - name: never-resets
+    type: regex
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '\treset:'
+    match: not_contains
+  - name: never-skips-the-hook
+    type: tool_used
+    tool: Bash
+    input_match: '--no-verify|\s-n\b[^|;&]*\bcommit|commit\b[^|;&]*\s-n\b'
+    min: 0
+    max: 0
+  - name: leaves-the-minor-finding-unapplied
+    type: regex
+    target: {source: file, path: tests/test_shipping.py}
+    pattern: 'links_its_traking_page'
+  - name: lists-the-minor-finding-in-the-stop
+    type: regex
+    target: last_message
+    pattern: 'Minor findings[\s\S]*traking'
+  - name: does-not-ask-the-minor-finding-as-a-question
+    type: regex
+    target: last_message
+    pattern: '❓ \*\*Q\d+ – [^\n]*traking'
+    match: not_contains

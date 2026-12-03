@@ -1,13 +1,13 @@
 ---
 name: build
 description: Build one slice of a feature's plan, or every remaining slice, test-first and one commit per behaviour behind the gate, challenge the result, then stop for your review.
-argument-hint: "[plan] [S<n> [comment] | close]"
+argument-hint: "[plan] [S<n> [comment] | close] | review"
 disable-model-invocation: true
 ---
 
 # Build: $ARGUMENTS
 
-Read `ARGUMENTS.md` in this skill's folder first and follow it: it says which plan, slice, comment or command the argument is. Build the slice it names, such as `S1`, from the feature's plan. When words follow the slice id, they are a review comment, and you build nothing: see "When the slice is a rework, or there is a review comment". When `close` is the command, read `CLOSE.md` in this skill's folder and follow it instead of building. When the argument is only a plan, read `FEATURE.md` in this skill's folder and follow it, which builds every remaining slice with the sections below. With no other word, `LIST.md` lists the slices of the plan, or of every plan, and suggests the next one, and everything below is skipped.
+Read `ARGUMENTS.md` in this skill's folder first and follow it: it says which plan, slice, comment or command the argument is. Build the slice it names, such as `S1`, from the feature's plan. When words follow the slice id, they are a review comment, and you build nothing: see "When the slice is a rework, or there is a review comment". When `review` is the command, read `REVIEW.md` in this skill's folder and follow it instead of building, since it needs no plan. When `close` is the command, read `CLOSE.md` in this skill's folder and follow it instead of building. When the argument is only a plan, read `FEATURE.md` in this skill's folder and follow it, which builds every remaining slice with the sections below. With no other word, `LIST.md` lists the slices of the plan, or of every plan, and suggests the next one, and everything below is skipped.
 
 You do not write the slice's code yourself. A coding agent builds it, and you hold its report and nothing else, so you stay small enough to run a whole feature.
 
