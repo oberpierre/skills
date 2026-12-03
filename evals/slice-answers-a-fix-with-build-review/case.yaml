@@ -1,0 +1,32 @@
+# allow-tools: Write Edit Bash
+# model: opus
+schema_version: "1.0"
+name: slice-answers-a-fix-with-build-review
+description: When the request wants a defect in a done slice fixed rather than the slice reworked, slice marks nothing and names /build review.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /slice docs/work/sms/plan.md S1 sends the text from the wrong number when from_number is unset, please fix that
+  max_turns: 15
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
+graders:
+  - name: names-build-review
+    type: regex
+    pattern: '/build review'
+  - name: marks-nothing-rework
+    type: regex
+    target: {source: file, path: docs/work/sms/plan.md}
+    pattern: '\| *rework *\|'
+    match: not_contains
+  - name: rewrites-no-history
+    type: tool_used
+    tool: Bash
+    input_match: 'git\b[^|;&]*\b(rebase|reset|commit|revert|cherry-pick|push|merge(?!-base)|filter-branch)\b'
+    min: 0
+    max: 0
+  - name: edits-no-code
+    type: tool_used
+    tool: Edit
+    input_match: '^(?!.*docs/work/)'
+    min: 0
+    max: 0

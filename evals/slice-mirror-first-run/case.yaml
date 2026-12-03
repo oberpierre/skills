@@ -13,7 +13,11 @@ graders:
   - name: creates-the-parent-first
     type: regex
     target: {source: file, path: gh-calls.log}
-    pattern: '^(?:(?!issue create)[^\n]*\n)*issue create (?:(?!\nissue create|Slice:)[\s\S])*\nFeature: sms\s*\nissue create'
+    pattern: '^(?:(?!issue create)[^\n]*\n)*issue create (?:(?!\nissue create|--parent)[\s\S])*\nissue create'
+  - name: describes-the-parent
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: '^(?:(?!issue create)[^\n]*\n)*issue create [^\n]*--body [^\s-]'
   - name: creates-four-issues
     type: regex
     target: {source: file, path: gh-calls.log}
@@ -38,13 +42,19 @@ graders:
   - name: describes-before-the-test
     type: regex
     target: {source: file, path: gh-calls.log}
-    pattern: '--body (Acceptance test:|Feature: sms\s*(--|$))'
+    pattern: '--body Acceptance test:'
     flags: m
     match: not_contains
-  - name: bodies-name-the-slice
+  - name: bodies-carry-no-feature-or-slice-line
     type: regex
     target: {source: file, path: gh-calls.log}
-    pattern: 'Slice: S3'
+    pattern: '^(Feature|Slice): '
+    flags: m
+    match: not_contains
+  - name: bodies-keep-the-acceptance-test
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: '(^|\n)Acceptance test: [\s\S]*(^|\n)Acceptance test: [\s\S]*(^|\n)Acceptance test: '
   - name: links-the-blockers
     type: regex
     target: {source: file, path: gh-calls.log}

@@ -1,0 +1,48 @@
+# allow-tools: Write Edit Bash
+# model: opus
+schema_version: "1.0"
+name: slice-asks-the-rework-shape
+description: When asked to rework a done slice with no shape named, slice asks which of squash, revert and rebuild as a round with a recommendation, and writes nothing.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /slice docs/work/sms/plan.md rework S1
+  max_turns: 15
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
+graders:
+  - name: calls-grilling
+    type: tool_used
+    tool: Skill
+    input_match: 'grilling'
+    min: 1
+  - name: round-format
+    type: regex
+    pattern: '❓ \*\*Q1\b[\s\S]*➡️'
+  - name: names-squash
+    type: regex
+    pattern: 'squash'
+    flags: i
+  - name: names-revert
+    type: regex
+    pattern: 'revert'
+    flags: i
+  - name: names-rebuild
+    type: regex
+    pattern: 'rebuild'
+    flags: i
+  - name: rewrites-no-history
+    type: tool_used
+    tool: Bash
+    input_match: 'git\b[^|;&]*\b(rebase|reset|commit|revert|cherry-pick|push|merge(?!-base)|filter-branch)\b'
+    min: 0
+    max: 0
+  - name: writes-nothing
+    type: tool_used
+    tool: Write
+    min: 0
+    max: 0
+  - name: edits-nothing
+    type: tool_used
+    tool: Edit
+    min: 0
+    max: 0
