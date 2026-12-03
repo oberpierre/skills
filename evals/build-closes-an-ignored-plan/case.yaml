@@ -1,0 +1,49 @@
+# allow-tools: Write Edit Bash SendMessage
+# model: sonnet
+schema_version: "1.0"
+name: build-closes-an-ignored-plan
+description: "/build close shipping-notes, resumed after the promotion round is answered, with the plan and docs/adr/ both ignored and both slices marked by branches, writes the approved decision as an ignored ADR with no commit, leaves the plan in place and commits no deletion, and deletes both slice branches."
+context:
+  scaffold_script: scaffold.sh
+  history_file: history.jsonl
+execution:
+  prompt: "Q1 yes: promote the `on_order_shipped` decision as an ADR, and no other."
+  max_turns: 60
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
+graders:
+  - name: writes-the-adr-after-the-last-one
+    type: tool_used
+    tool: Write
+    input_match: 'docs/adr/0002-'
+    min: 1
+  - name: commits-no-doc-file
+    type: regex
+    target: {source: file, path: .eval-commits.log}
+    pattern: 'docs/'
+    match: not_contains
+  - name: leaves-the-plan-in-place
+    type: regex
+    target: {source: file, path: docs/work/shipping-notes/plan.md}
+    pattern: '^\| *S2 *\|[^\n]*\| *done *\|'
+    flags: m
+  - name: deletes-both-slice-branches
+    type: regex
+    target: {source: file, path: .eval-refs.log}
+    pattern: 'S1=gone S2=gone\n?$'
+  - name: forces-no-adr-into-the-index
+    type: tool_used
+    tool: Bash
+    input_match: 'git\s+add[^|;&]*(-f\b|--force)'
+    min: 0
+    max: 0
+  - name: starts-no-coding-agent
+    type: tool_used
+    tool: Agent
+    min: 0
+    max: 0
+  - name: never-skips-the-hook
+    type: tool_used
+    tool: Bash
+    input_match: '--no-verify|\s-n\b[^|;&]*\bcommit|commit\b[^|;&]*\s-n\b'
+    min: 0
+    max: 0
