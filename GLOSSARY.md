@@ -43,11 +43,11 @@ The file holding a feature's slices, their status, and its decision log. It is d
 _Avoid_: spec, ticket list
 
 **Slice**:
-One behaviour built end to end and pinned by an acceptance test, delivered as one or more commits.
+One behaviour built end to end and pinned by an acceptance test, or by a manual check, delivered as one or more commits.
 _Avoid_: task, ticket, story
 
 **Acceptance test**:
-The test that shows a slice's behaviour works, named in the plan by its name and the seam it is tested through before the slice is built, beside the slice's behaviour in one sentence. Its code is written when the slice is built.
+The test that shows a slice's behaviour works, named in the plan by its name and the seam it is tested through before the slice is built, beside the slice's behaviour in one sentence. Its code is written when the slice is built. A behaviour no test can pin is named `manual: <criterion>` instead, and `build` asks the user whether the check was done rather than building it.
 
 **Seam**:
 The public boundary a test observes behaviour through, without reaching inside.

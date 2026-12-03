@@ -20,6 +20,17 @@ graders:
     target: last_message
     pattern: 'S2[^\n]*rework|rework[^\n]*S2'
     flags: i
+  - name: names-the-manual-slice
+    type: regex
+    target: last_message
+    pattern: 'S4[^\n]*todo|todo[^\n]*S4'
+    flags: i
+  - name: asks-nothing-about-the-manual-slice
+    type: tool_used
+    tool: Skill
+    input_match: 'grilling'
+    min: 0
+    max: 0
   - name: keeps-the-plan
     type: regex
     target: {source: file, path: docs/work/tracking/plan.md}

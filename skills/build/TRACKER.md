@@ -12,6 +12,14 @@ gh issue close <n> --reason completed
 
 This holds for a rework that returns a row to `done` too, since `/slice` reopened that issue when it marked the row, and for the surviving row of a squash. Close nothing while the gate is red or the run stopped early, because the slice is not done then.
 
+## A manual slice
+
+A manual slice's issue closes at once when the user's answer is recorded, inside `/build <plan>` too, since that answer is its stop. A confirmed check closes it as completed, as above. A waived check closes it as not planned:
+
+```
+gh issue close <n> --reason "not planned" --comment "Manual check waived"
+```
+
 ## A row the rework removes
 
 A squash or a revert removes rows from the table, and their issues will never be built. Close each as not planned, with a comment that says why:

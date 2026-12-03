@@ -8,7 +8,7 @@ Check the config, the plan and the working tree as `SKILL.md` says under "Before
 
 ## Refuse
 
-Close nothing, and stop, naming every slice that is `todo` or `rework`, with its status, when any slice is. Delete no file, commit nothing, push nothing and open no pull request, since a slice that is still open, or reworked after review, needs its plan.
+Close nothing, and stop, naming every slice that is `todo` or `rework`, with its status, when any slice is. Delete no file, commit nothing, push nothing and open no pull request, since a slice that is still open, or reworked after review, needs its plan. When every open slice is a `todo` one whose Acceptance test starts with `manual:`, refuse nothing: ask about all of them in one round as `MANUAL.md` says, then carry on once every answer is recorded.
 
 ## Fold
 
@@ -30,7 +30,7 @@ Then land the branch one of two ways. Take a pull request when `origin`'s URL ho
 
 ## What the body and the merge message say
 
-Both open with a summary of one or two sentences saying what the feature does, taken from the plan's opening paragraph, and go on with `## Decisions`. Keep a decision there only when a reviewer reading the diff would ask whether it is intended, such as a choice of behaviour, an interface or a trade-off the code shows. Leave out the decisions about how the work was run, such as the order of slices, who built them, rework rounds and the shape of commits, since the diff shows none of them. Write a kept decision as the log wrote it, except that a link to a file the branch does not track becomes plain text with the link dropped, since the reader cannot open it. A decision promoted to an ADR is left out.
+Both open with a summary of one or two sentences saying what the feature does, taken from the plan's opening paragraph, and go on with `## Decisions`. Keep a decision there only when a reviewer reading the diff would ask whether it is intended, such as a choice of behaviour, an interface or a trade-off the code shows. Leave out the decisions about how the work was run, such as the order of slices, who built them, rework rounds and the shape of commits, since the diff shows none of them. Write a kept decision as the log wrote it, except that a link to a file the branch does not track becomes plain text with the link dropped, since the reader cannot open it. A decision promoted to an ADR is left out, and a decision that waives a manual check is always kept.
 
 ### A pull request
 

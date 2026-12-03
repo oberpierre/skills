@@ -1,0 +1,44 @@
+# allow-tools: Write Edit Bash SendMessage
+# model: sonnet
+schema_version: "1.0"
+name: build-marks-a-confirmed-manual-slice-done
+description: "/build tracking, resumed after the user confirms the manual check of S2, sets S2 to done in a commit of its own and closes its issue as completed, with no coding agent."
+context:
+  scaffold_script: scaffold.sh
+  history_file: history.jsonl
+execution:
+  prompt: "Yes, the check was done."
+  max_turns: 40
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
+graders:
+  - name: sets-the-row-to-done-with-no-note
+    type: regex
+    target: {source: file, path: docs/work/tracking/plan.md}
+    pattern: '^\| S2 \|[^\n]*\| done \| \|'
+    flags: m
+  - name: commits-the-row
+    type: regex
+    target: {source: file, path: .git/logs/refs/heads/feature/tracking}
+    pattern: '\t(?!branch: Created from|commit: Add the plan$)'
+    flags: m
+  - name: closes-the-issue-as-completed
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: '^issue close 3 --reason completed'
+    flags: m
+  - name: closes-nothing-as-not-planned
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: 'not planned'
+    match: not_contains
+  - name: starts-no-coding-agent
+    type: tool_used
+    tool: Agent
+    min: 0
+    max: 0
+  - name: never-skips-the-hook
+    type: tool_used
+    tool: Bash
+    input_match: '--no-verify|\s-n\b[^|;&]*\bcommit|commit\b[^|;&]*\s-n\b'
+    min: 0
+    max: 0

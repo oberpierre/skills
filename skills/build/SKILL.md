@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Build: $ARGUMENTS
 
-Read `ARGUMENTS.md` in this skill's folder first and follow it: it says which plan, slice, comment or command the argument is. Build the slice it names, such as `S1`, from the feature's plan. When words follow the slice id, they are a review comment, and you build nothing: see "When the slice is a rework, or there is a review comment". When `review` is the command, read `REVIEW.md` in this skill's folder and follow it instead of building, since it needs no plan. When `close` is the command, read `CLOSE.md` in this skill's folder and follow it instead of building. When the argument is only a plan, read `FEATURE.md` in this skill's folder and follow it, which builds every remaining slice with the sections below. With no other word, `LIST.md` lists the slices of the plan, or of every plan, and suggests the next one, and everything below is skipped.
+Read `ARGUMENTS.md` in this skill's folder first and follow it: it says which plan, slice, comment or command the argument is. Build the slice it names, such as `S1`, from the feature's plan. When words follow the slice id, they are a review comment, and you build nothing: see "When the slice is a rework, or there is a review comment". When `review` is the command, read `REVIEW.md` in this skill's folder and follow it instead of building, since it needs no plan. When `close` is the command, read `CLOSE.md` in this skill's folder and follow it instead of building. When the argument is only a plan, read `FEATURE.md` in this skill's folder and follow it, which builds every remaining slice with the sections below. A slice whose Acceptance test cell starts with `manual:` is never built: read `MANUAL.md` in this skill's folder and follow it for that slice, wherever it comes up. With no other word, `LIST.md` lists the slices of the plan, or of every plan, and suggests the next one, and everything below is skipped.
 
 You do not write the slice's code yourself. A coding agent builds it, and you hold its report and nothing else, so you stay small enough to run a whole feature.
 
@@ -37,7 +37,7 @@ Never guess a value from the repository. An unknown `build_model` cannot be chec
 Read the plan's slices table and its `**Branch:**` line. Check the plan before you build anything, and stop, naming each problem and building nothing, when:
 
 - the plan has no `**Branch:**` line or no slices table;
-- the table breaks the rules `slice` sets for it: a missing column, a status other than `todo`, `done` or `rework`, an id used twice, or a `Blocked by` that names a slice that is not in the table;
+- the table breaks the rules `slice` sets for it, and a `manual:` Acceptance test cell is not a break: a missing column, a status other than `todo`, `done` or `rework`, an id used twice, or a `Blocked by` that names a slice that is not in the table;
 - a `rework` row has an empty note;
 - the slice named is not in the table;
 - `tracker` is `github` and the table has no `Issue` column, and then also name `/slice` to mirror the slices.

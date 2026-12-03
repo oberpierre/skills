@@ -31,7 +31,7 @@ Each slice is one row of this table:
 ```
 
 - **Slice** is the id, `S1`, `S2`… in build order.
-- **Acceptance test** names the test and the seam, the public boundary it observes the behaviour through. Its code is written when the slice is built.
+- **Acceptance test** names the test and the seam, the public boundary it observes the behaviour through. Its code is written when the slice is built. When no test can pin the behaviour, such as a live run, write `manual: <the criterion to check by hand>` instead, and `build` asks the user whether it was done.
 - **Blocked by** lists slice ids, or `none`.
 - **Status** is `todo`, `done` or `rework`. A new slice is `todo`, and its Note stays empty.
 
