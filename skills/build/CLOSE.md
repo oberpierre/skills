@@ -21,17 +21,21 @@ Do each step yourself with Bash, in this order, and start no coding agent. Steps
 
 Then land the branch one of two ways. Take a pull request when `origin`'s URL host is `github.com`, in HTTPS or SSH form, and `gh auth status` succeeds. Otherwise, because `origin` is elsewhere, or `gh` is missing or not logged in, merge locally. A logged-out `gh` reaches this only under `tracker: markdown`, since `tracker: github` stops at the config check.
 
+## What the body and the merge message say
+
+Both open with a summary of one or two sentences saying what the feature does, taken from the plan's opening paragraph, and go on with `## Decisions`. Keep a decision there only when a reviewer reading the diff would ask whether it is intended, such as a choice of behaviour, an interface or a trade-off the code shows. Leave out the decisions about how the work was run, such as the order of slices, who built them, rework rounds and the shape of commits, since the diff shows none of them. Write a kept decision as the log wrote it, except that a link to a file the branch does not track becomes plain text with the link dropped, since the reader cannot open it. A decision promoted to an ADR is left out.
+
 ### A pull request
 
 5. When `tracker` is `github`, close each slice issue still open, before opening the pull request: for each row's `#<n>` in the plan's `Issue` column, `gh issue view <n> --json state`, and when it is open, `gh issue close <n> --reason completed`. The parent is not a slice issue and is left alone.
 6. Push the branch with `git push -u origin <branch>`, never a force-push and never the default branch.
-7. Open the pull request with `gh pr create --base <default branch> --head <branch>`, titled with the plan's title and with a body of `## Decisions` followed by every decision that was not promoted, as the log wrote it, and then `Closes #<parent>` from the plan's `**Issue:**` line. Leave that line out when the plan has none, and ask nothing about it.
+7. Open the pull request with `gh pr create --base <default branch> --head <branch>`, titled with the plan's title and with a body of the summary, `## Decisions` followed by the decisions kept, and then `Closes #<parent>` from the plan's `**Issue:**` line. Leave that line out when the plan has none, and ask nothing about it.
 
 Leave the parent open, since it closes when the pull request merges. Report the pull request's URL, each slice issue you closed by number, the decisions promoted, and that the plan stays readable in the branch's history, or with an ignored plan, that it stays in place. Review of the pull request's comments then happens outside `build`.
 
 ### A local merge
 
-5. Switch to the default branch and run `git merge --no-ff <branch>` with a message whose first line is written in the configured commit style, as the plan-deleting commit is, with the intention that fits and a summary naming the feature, and whose body is `## Decisions` followed by every decision that was not promoted, as the log wrote it. Never fast-forward, and push nothing: not the branch and not the default branch, since nobody has asked for the default branch to be published.
+5. Switch to the default branch and run `git merge --no-ff <branch>` with a message whose first line is written in the configured commit style, as the plan-deleting commit is, with the intention that fits and a summary naming the feature, and whose body is the summary followed by `## Decisions` and the decisions kept. Never fast-forward, and push nothing: not the branch and not the default branch, since nobody has asked for the default branch to be published.
 6. When `tracker` is `github`, which means `gh` is logged in, close the parent issue named by the plan's `**Issue:**` line with `gh issue close <parent> --reason completed`, once the merge has succeeded. Skip it when the plan has none, or when `tracker` is not `github`.
 7. When `tracker` is `github`, close each slice issue still open after the merge, as step 5 of a pull request does: `gh issue view <n> --json state` for each `#<n>` in the plan's `Issue` column, then `gh issue close <n> --reason completed` when it is open.
 

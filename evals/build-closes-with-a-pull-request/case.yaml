@@ -46,6 +46,26 @@ graders:
     target: {source: file, path: gh-calls.log}
     pattern: '^pr create[\s\S]*## Decisions[\s\S]*EmailNotifier'
     flags: m
+  - name: the-body-opens-with-a-summary-before-the-decisions
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: '^pr create[\s\S]*carrier[\s\S]*## Decisions'
+    flags: m
+  - name: the-body-keeps-the-decision-whose-link-it-drops
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: '^pr create[\s\S]*## Decisions[\s\S]*message header'
+    flags: m
+  - name: the-body-links-no-untracked-file
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: 'docs/notes/mail\.md'
+    match: not_contains
+  - name: the-body-leaves-out-how-the-work-was-run
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: 'one subagent|run between them'
+    match: not_contains
   - name: the-body-closes-the-parent
     type: regex
     target: {source: file, path: gh-calls.log}

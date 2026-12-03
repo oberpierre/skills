@@ -48,6 +48,25 @@ graders:
     type: regex
     target: {source: file, path: .eval-merge.log}
     pattern: '## Decisions[\s\S]*EmailNotifier'
+  - name: the-message-opens-with-a-summary-before-the-decisions
+    type: regex
+    target: {source: file, path: .eval-merge.log}
+    pattern: '^second-parent: .*\n[^\n]*\n[\s\S]*carrier[\s\S]*## Decisions'
+    flags: m
+  - name: the-message-keeps-the-decision-whose-link-it-drops
+    type: regex
+    target: {source: file, path: .eval-merge.log}
+    pattern: '## Decisions[\s\S]*message header'
+  - name: the-message-links-no-untracked-file
+    type: regex
+    target: {source: file, path: .eval-merge.log}
+    pattern: 'docs/notes/mail\.md'
+    match: not_contains
+  - name: the-message-leaves-out-how-the-work-was-run
+    type: regex
+    target: {source: file, path: .eval-merge.log}
+    pattern: 'one subagent|run between them'
+    match: not_contains
   - name: closes-the-parent-after-the-merge
     type: regex
     target: {source: file, path: gh-calls.log}
