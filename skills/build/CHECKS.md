@@ -28,7 +28,7 @@ For any problem but the `gh` check, also say to run `/setup`, which repairs the 
 Read the plan's slices table and its `**Branch:**` line. Stop, naming each problem and building nothing, when:
 
 - the plan has no `**Branch:**` line or no slices table;
-- the table breaks the rules `slice` sets for it, and a `manual:` Acceptance test cell is not a break: a missing column, a status other than `todo`, `done` or `rework`, an id used twice, or a `Blocked by` that names a slice that is not in the table;
+- the table breaks the rules `slice` sets for it, which are a missing column, a status other than `todo`, `done` or `rework`, an id used twice, or a `Blocked by` that names a slice that is not in the table. A `manual:` Acceptance test cell is no break;
 - a `rework` row has an empty note;
 - the slice named is not in the table;
 - `tracker` is `github` and the table has no `Issue` column, and then also name `/slice` to mirror the slices.
