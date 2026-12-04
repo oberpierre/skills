@@ -4,7 +4,7 @@ Every command of `build` runs the checks it needs from this file and builds noth
 
 ## The config
 
-Read `.agents/config.yml`:
+Call the Skill tool with `is-config-sane`. Stop, naming each problem it reports with its line, when it reports any, and say to run `/setup`, which repairs the file. Then read the keys:
 
 - `gate` is the command that checks the whole repository. A commit is made only when it passes.
 - `commit_style` names a preset, `arlo`, `arlo-features`, `conventional` or `plain`, which is the file of that name in the `styles` folder beside this skill, or a path to a style file in the repository.
@@ -12,16 +12,7 @@ Read `.agents/config.yml`:
 - `e2e`, when present, is a command like `gate`.
 - `tracker` is `markdown` or `github`, `markdown` when the key is missing.
 
-Stop, naming each problem and the line to add or change, when:
-
-- the file is not valid YAML, or `gate` or `commit_style` is missing;
-- `gate` or `e2e` is empty or not a string;
-- `commit_style` names neither a preset nor an existing file;
-- the style file, or the preset, `extends:` a style that itself extends another;
-- `tracker` has any other value;
-- `tracker` is `github` and `gh auth status` fails or `gh` is missing.
-
-For any problem but the `gh` check, also say to run `/setup`, which repairs the file. Never guess a value from the repository. An unknown `build_model` cannot be checked in advance, so when the coding agent fails to start on it, stop with that error.
+Stop, naming the problem, when `tracker` is `github` and `gh auth status` fails or `gh` is missing. This concerns the environment, so `/setup` cannot repair it. An unknown `build_model` cannot be checked in advance, so when the coding agent fails to start on it, stop with that error.
 
 ## The plan
 
