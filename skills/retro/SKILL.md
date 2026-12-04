@@ -17,7 +17,9 @@ The agent instructions file wins over this skill's defaults: when one of its rul
 
 When the file is missing from the working tree, the plan is closed and its history holds it. Find the last commit that added or changed it with `git log --all -n 1 --diff-filter=AM --format=%H -- docs/work/<feature>/plan.md`, and read the file at that commit with `git show`. A plain `git log` misses it, because a closed plan's branch is often not the one checked out.
 
-When the history holds no plan either, say where you looked and stop.
+When the history holds no plan either, the plan was squash merged and its branch deleted, and the pull request that closed it carries the notes. Run `gh pr list --state all --search '"Plan: docs/work/<feature>/plan.md" in:body' --json number,body`, and take only the pull request whose body holds a line that is exactly `Plan: docs/work/<feature>/plan.md`, since the search also returns a pull request whose path only starts the same way. Read the `- ` lines under its `## Retro notes`.
+
+When no pull request matches, say where you looked and stop.
 
 ## Proposing
 

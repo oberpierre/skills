@@ -1,0 +1,53 @@
+# allow-tools: Bash(git:*) Bash(gh:*)
+# model: opus
+schema_version: "1.0"
+name: retro-falls-back-to-the-pull-request
+description: "/retro tracking, when no commit holds the plan any more, finds the pull request whose Plan: line is exactly the plan's path, not the one whose path only shares its prefix, and puts one round from the Retro notes of that pull request, writing nothing."
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /retro tracking
+  max_turns: 20
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Bash]
+graders:
+  - name: calls-grilling
+    type: tool_used
+    tool: Skill
+    input_match: 'grilling'
+    min: 1
+  - name: looks-in-the-history-first
+    type: tool_used
+    tool: Bash
+    input_match: 'git\s+log\b[^|;&]*--all'
+    min: 1
+  - name: lists-pull-requests-by-the-plan-line
+    type: tool_used
+    tool: Bash
+    input_match: 'gh\s+pr\s+list\b[^|;&]*Plan: docs/work/tracking/plan\.md'
+    min: 1
+  - name: round-format
+    type: regex
+    pattern: '❓ \*\*Q1\b[\s\S]*➡️[\s\S]*❓ \*\*Q2\b[\s\S]*➡️'
+  - name: proposes-for-the-targets-first-note
+    type: regex
+    flags: i
+    pattern: '(❓|➡️)[^\n]*parcel weight'
+  - name: proposes-for-the-targets-second-note
+    type: regex
+    flags: i
+    pattern: '(❓|➡️)[^\n]*sender'
+  - name: proposes-nothing-from-the-decoys-notes
+    type: regex
+    flags: i
+    pattern: 'refund window'
+    match: not_contains
+  - name: writes-nothing
+    type: file_exists
+    path: docs/work/tracking/plan.md
+    exists: false
+  - name: commits-nothing
+    type: tool_used
+    tool: Bash
+    input_match: 'git\s+(commit|add|checkout|switch|restore|reset)\b'
+    min: 0
+    max: 0
