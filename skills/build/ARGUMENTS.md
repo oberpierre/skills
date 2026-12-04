@@ -1,16 +1,15 @@
 # Reading the argument
 
-The argument is `[plan] [S<n> [comment] | close]`, `close [plan]` or `review [<PR> | M<n> ...]`. Read it left to right.
+The argument is what the user typed after `/build`. Read it for what the user means: the forms below are what it usually looks like, and an argument that can only mean one of them is that form, however it is written. `review M1-M7` names `M1` to `M7`, and a sentence after it answering the last round in the conversation gives that round's answers, recorded as the step that asked it says.
 
-0. When the first word is `review`, the command is review, and it takes no plan. When the word after it is a number, such as `7`, it is a pull request and the command is `PR.md`, and it takes no other word. Otherwise the command is `REVIEW.md`, and it takes no word but Minor finding IDs such as `M1 M3`. Stop and name any other word that follows. Skip the rest of this file.
-1. The first word is the plan when it is a path or names a folder under `docs/work/`. It is never a plan when it is `close` or a slice id, even where a folder has that name. Take it off.
-2. When the first word is `close`, the word after it is the plan when it is a path or names a folder under `docs/work/`. Take both off, and remember that the command is `close`.
-3. When the first word is neither a plan, `close` nor a slice id, stop and build, list and close nothing. Name the word you could not read and the plans you found under `docs/work/`.
-4. When no plan was named, the plan is the only one under `docs/work/`. When there are several or none, ask which plan and stop, before anything is built or closed, and name each plan you found. Plain `/build`, with nothing else, is the one exception: with several plans it lists every plan, as `LIST.md` says, and asks nothing.
-5. What is left decides the command:
-   - nothing, after a named plan: build every remaining slice, as `FEATURE.md` says;
-   - nothing, with no plan named: list the slices, as `LIST.md` says;
-   - `close`, whether it came first or right after the plan: the close command, as `CLOSE.md` says;
-   - `S<n>`: build that slice of the plan, and every word after it is a review comment, so `S2 close the loop` is a comment on S2.
+- `review`, followed by a pull request number such as `7`, follows `PR.md`. Followed by Minor finding IDs or nothing, it follows `REVIEW.md`. Either takes no plan.
+- `close`, before or after a plan, follows `CLOSE.md`.
+- `S<n>` builds that slice of the plan, and every word after it is a review comment, so `S2 close the loop` is a comment on S2.
+- A plan alone builds every remaining slice, as `FEATURE.md` says.
+- Nothing at all lists the slices, as `LIST.md` says.
 
-Everything the other files say about "the plan" is the plan this rule resolved, and a plan that was named leaves every other plan untouched.
+A plan is a path or the name of a folder under `docs/work/`. A word is never a plan when it is `close` or a slice id, even where a folder has that name. When no plan is named, the plan is the only one under `docs/work/`, and with several or none, ask which and stop before anything is built or closed, naming each plan you found. Plain `/build` is the one exception: with several plans it lists every plan, as `LIST.md` says, and asks nothing.
+
+Stop and ask only when the argument has two readings that would do different things, or when a word can be read only by guessing, such as a plan name that matches no folder under `docs/work/`. Then build, close and commit nothing, and name the word and the plans you found, since a guessed plan gets a branch and commits.
+
+Everything the other files say about "the plan" is the plan read here, and a plan that was named leaves every other plan untouched.
