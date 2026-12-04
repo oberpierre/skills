@@ -50,7 +50,8 @@ mkcase grilling-one opus
 mkcase x-one sonnet grill
 mkcase a-three opus "grill, a"
 mkcase y-one opus other
-for s in a b c grill grilling other nocase; do mkdir -p "skills/$s"; echo 0 > "skills/$s/SKILL.md"; done
+mkcase z-one sonnet solo
+for s in a b c grill grilling other nocase solo; do mkdir -p "skills/$s"; echo 0 > "skills/$s/SKILL.md"; done
 git add -A && git commit -q -m base
 git branch -q start
 
@@ -58,6 +59,7 @@ git checkout -q -b work
 echo 1 > skills/a/SKILL.md
 echo 1 > skills/grill/SKILL.md
 echo 1 > skills/nocase/SKILL.md
+echo 1 > skills/solo/SKILL.md
 echo 1 > skills/README.md
 git commit -qam change
 
@@ -80,12 +82,14 @@ check() {
 
 evals/run.sh --changed start >/dev/null 2>"$work/err" || echo "exited $?" >> "$out"
 check "a changed skill with no case is reported, a file under skills/ is not a skill" "$(grep 'has no eval case' "$work/err")" "run.sh: skills/nocase changed and has no eval case"
+check "a changed skill whose only case is reached by # also-covers: is not reported as having none" "$(grep -c 'skills/solo' "$work/err" || true)" "0"
 check "changed skills' cases only, by name or # also-covers:, one run each, routing per case" "$(sort "$out")" \
 "a-one runs=1 opus=claude-sonnet-5-5
 a-three runs=1 opus=UNSET
 a-two runs=1 opus=UNSET
 grill-one runs=1 opus=UNSET
-x-one runs=1 opus=claude-sonnet-5-5"
+x-one runs=1 opus=claude-sonnet-5-5
+z-one runs=1 opus=claude-sonnet-5-5"
 
 rm -f "$out"
 mkdir -p evals/results
@@ -104,7 +108,8 @@ check "a case exiting 2 does not skip the remaining cases" "$(sort "$out")" \
 a-three runs=1 opus=UNSET
 a-two runs=1 opus=UNSET
 grill-one runs=1 opus=UNSET
-x-one runs=1 opus=claude-sonnet-5-5"
+x-one runs=1 opus=claude-sonnet-5-5
+z-one runs=1 opus=claude-sonnet-5-5"
 check "a case exiting 2 is a failure, not the budget stop" "$rc" "1"
 
 rm -f "$out"
