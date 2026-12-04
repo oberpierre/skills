@@ -2,7 +2,7 @@
 
 A slice whose Acceptance test cell starts with `manual:` is pinned by a check no test can run, such as a live run, and the criterion follows the colon. Build nothing for it: start no coding agent and write no test.
 
-Ask about it when its turn comes. Put one round, calling the Skill tool with `grilling`, with one question for every manual `todo` slice that is due, quoting its criterion and recommending the answer the plan's history suggests, and add any queued questions. A slice is due when every slice it is blocked by is `done`. Then stop, since the user alone can say. The next message is the answer.
+Ask about it when its turn comes. Put one round, calling the Skill tool with `grilling`, with one question for every manual `todo` slice that is due, quoting its criterion and recommending the answer the plan's history suggests, and add any queued questions. A slice is due when every slice it is blocked by is `done`, except under `/build close`, which asks about every manual `todo` slice whatever it is blocked by, since nothing later would reach it. Then stop, since the user alone can say. The next message is the answer.
 
 ## A confirmed check
 

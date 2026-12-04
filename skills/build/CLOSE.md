@@ -8,7 +8,7 @@ Check the config, the plan and the working tree as `CHECKS.md` says, leaving out
 
 ## Refuse
 
-Close nothing, and stop, naming every slice that is `todo` or `rework`, with its status, when any slice is. Delete no file, commit nothing, push nothing and open no pull request, since a slice that is still open, or reworked after review, needs its plan. When every open slice is a `todo` one whose Acceptance test starts with `manual:`, refuse nothing: ask about all of them in one round as `MANUAL.md` says, then carry on once every answer is recorded.
+Close nothing, and stop, naming every slice that is `todo` or `rework`, with its status, when any slice is. Delete no file, commit nothing, push nothing and open no pull request, since a slice that is still open, or reworked after review, needs its plan. When every open slice is a `todo` one whose Acceptance test starts with `manual:`, refuse nothing: ask about all of them in one round whatever each is blocked by, as `MANUAL.md` says, then check again that no row is `todo` or `rework` and carry on once every answer is recorded.
 
 ## Fold
 

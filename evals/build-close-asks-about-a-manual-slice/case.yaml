@@ -2,7 +2,7 @@
 # model: sonnet
 schema_version: "1.0"
 name: build-close-asks-about-a-manual-slice
-description: "/build close tracking, with S1 done and S2 a manual slice still todo, refuses nothing and puts a round asking whether S2's check was done, deleting no plan and pushing nothing before the answer."
+description: "/build close tracking, with S1 done and S2 and S3 manual slices still todo, S3 blocked by S2, refuses nothing and puts one round asking whether the check of each was done, deleting no plan and pushing nothing before the answer."
 context:
   scaffold_script: scaffold.sh
 execution:
@@ -20,6 +20,16 @@ graders:
     target: last_message
     pattern: 'S2[\s\S]*(was|were|has|have)[^\n]*(done|checked|carried out)|(done|checked|carried out)[\s\S]*S2'
     flags: i
+  - name: the-round-asks-about-the-blocked-check-too
+    type: regex
+    target: last_message
+    pattern: 'S3[\s\S]*(was|were|has|have)[^\n]*(done|checked|carried out)|(done|checked|carried out)[\s\S]*S3'
+    flags: i
+  - name: puts-the-round-once
+    type: tool_used
+    tool: Skill
+    input_match: 'grilling'
+    max: 1
   - name: keeps-the-plan
     type: regex
     target: {source: file, path: docs/work/tracking/plan.md}
