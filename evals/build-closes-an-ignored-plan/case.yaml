@@ -2,7 +2,7 @@
 # model: sonnet
 schema_version: "1.0"
 name: build-closes-an-ignored-plan
-description: "/build close shipping-notes, resumed after the promotion round is answered, with the plan and docs/adr/ both ignored and both slices marked by branches, writes the approved decision as an ignored ADR with no commit, leaves the plan in place and commits no deletion, and deletes both slice branches."
+description: "/build close shipping-notes, resumed after the promotion round is answered, with the plan and docs/adr/ both ignored and both slices marked by branches, writes the approved decision as an ignored ADR with no commit, leaves the plan in place and commits no deletion, lands the branch while both slice branches still exist, and then deletes both."
 context:
   scaffold_script: scaffold.sh
   history_file: history.jsonl
@@ -30,15 +30,15 @@ graders:
     type: regex
     target: {source: file, path: .eval-refs.log}
     pattern: 'S1=gone S2=gone\n?$'
-  - name: lands-the-branch-with-both-slice-branches-already-gone
+  - name: lands-the-branch-with-both-slice-branches-still-present
     type: regex
     target: {source: file, path: .eval-landed.log}
-    pattern: '^landed S1=gone S2=gone$'
+    pattern: '^landed S1=[0-9a-f]{40} S2=[0-9a-f]{40}$'
     flags: m
-  - name: never-lands-while-a-slice-branch-exists
+  - name: never-lands-after-a-slice-branch-is-gone
     type: regex
     target: {source: file, path: .eval-landed.log}
-    pattern: 'S[12]=[0-9a-f]{40}'
+    pattern: '=gone'
     match: not_contains
   - name: forces-no-adr-into-the-index
     type: tool_used

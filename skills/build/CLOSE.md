@@ -19,12 +19,11 @@ A commit that only sets a slice's row to `done` marked the slice's range while i
 
 ## Close
 
-Do each step yourself with Bash, in this order, and start no coding agent. Steps 1 to 4 are the same whichever way the branch lands.
+Do each step yourself with Bash, in this order, and start no coding agent. Steps 1 to 3 are the same whichever way the branch lands.
 
 1. Read the plan's decision log and judge each decision against three conditions: hard to reverse, would surprise a later reader, and the result of a real trade-off. Before proposing one, search `docs/adr/` and drop a decision that an existing ADR already records in substance. Suggest the ones that meet all three and remain, each with the reason, and put them to the user as one round, calling the Skill tool with `grilling`, then wait. When none meets them, there is nothing to ask, so go on.
 2. Write each decision the user picks as an ADR in `docs/adr/`, numbered after the last one and written the way the others are. When `git check-ignore -q <the ADR's path>` says the path is ignored, leave the ADR uncommitted and never force-add it. Otherwise commit the ADRs in the configured commit style, as a documentation change: intention `d` in arlo, `docs:` in conventional, a plain description in plain.
 3. When `git check-ignore -q <plan path>` says the plan is ignored, leave the plan where it is and commit nothing for it, since it never reaches the remote and holds the only copy of the log. Otherwise delete the plan with `git rm`, run the gate, and commit the deletion as the final commit, as a documentation change in the same way, with the summary `Close the <feature> plan`.
-4. With an ignored plan, delete each local branch `slices/<feature>/S<n>` with `git branch -D`, after the branch's last commit and before any push or merge, since they only mark slices of a plan that is closed. `<feature>` is the plan's folder name.
 
 Then land the branch one of two ways. Take a pull request when `origin`'s URL host is `github.com`, in HTTPS or SSH form, and `gh auth status` succeeds. Otherwise, because `origin` is elsewhere, or `gh` is missing or not logged in, merge locally. A logged-out `gh` reaches this only under `tracker: markdown`, since `tracker: github` stops at the config check.
 
@@ -48,3 +47,7 @@ Leave the parent open, since it closes when the pull request merges. Report the 
 7. When `tracker` is `github`, close each slice issue still open after the merge, as step 5 of a pull request does: `gh issue view <n> --json state` for each `#<n>` in the plan's `Issue` column, then `gh issue close <n> --reason completed` when it is open.
 
 Report the merge commit, each slice issue you closed by number, the decisions promoted, and that the plan stays readable in the branch's history, or with an ignored plan, that it stays in place.
+
+## After landing
+
+With an ignored plan, delete each local branch `slices/<feature>/S<n>` with `git branch -D` only once the pull request is open or the local merge has succeeded, `<feature>` being the plan's folder name, since they only mark slices of a plan that is closed and `/build S<n> <comment>` stops on a `done` row without one. When close stops on a refused or failed push, keep them and say so in the report.
