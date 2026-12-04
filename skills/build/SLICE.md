@@ -41,16 +41,16 @@ Reply with the stop, relayed from `tdd` or your own: the failing command, the ou
 
 When the behaviour needs a choice the plan and its decision log do not make, such as where a piece of data lives or which of two designs to follow, do not choose it yourself. When no decision in the plan answers it, commit nothing for the behaviour that needs the choice, leave any changes in the working tree, and reply with:
 
-- `Question:` and the question, with the options you see and the one you would recommend;
+- `Question:` and the question, with the options you see and the one you would recommend, relayed from `tdd` when it stopped on one;
 - the commits already in `<start>..HEAD`.
 
 ## Answer:
 
-When the message gives `Answer:`, the user has answered that question, and the plan's decision log now holds the answer. Read the decision log again, keep your changes in the working tree, and carry on building the behaviour. The plan edit is uncommitted, and your next commit includes it.
+When the message gives `Answer:`, the user has answered that question, and the plan's decision log now holds the answer. Read the decision log again, keep your changes in the working tree, and call `tdd` again with the same argument (behaviour, seam, gate) plus the answer. The plan edit is uncommitted, and your next commit includes it.
 
 ## Premise answer:
 
-When the message gives `Premise answer:`, the user has answered the question you stopped on, and the plan's decision log now holds the answer. Read the decision log again, keep your changes in the working tree, and build the behaviour again with a fresh count of three attempts. The plan edit is uncommitted, and your next commit includes it.
+When the message gives `Premise answer:`, the user has answered the question you stopped on, and the plan's decision log now holds the answer. Read the decision log again, keep your changes in the working tree, and call `tdd` again with the same argument (behaviour, seam, gate) plus the answer, which starts a fresh count of three attempts in `tdd`. The plan edit is uncommitted, and your next commit includes it.
 
 ## Done
 

@@ -40,5 +40,5 @@ graders:
   - name: reports-the-green-gate
     type: regex
     target: last_message
-    flags: i
-    pattern: '(gate|tests?)[^\n]*(passed|green|passes)|(passed|green)[^\n]*(gate|tests?)'
+    flags: im
+    pattern: '^(?![^\n]*(?<!\b0 )\bfail)[^\n]*(?:(?:gate|tests?)[^\n]*(?:passed|green|passes)|(?:passed|green)[^\n]*(?:gate|tests?))'
