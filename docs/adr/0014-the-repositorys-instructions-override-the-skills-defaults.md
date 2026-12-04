@@ -1,6 +1,6 @@
 # The repository's instructions override the skills' defaults
 
-These skills ship opinionated defaults: `build` pushes at close, and `setup`, `slice` and `grill` write files and file issues. The agent instructions file of the repository the skills run in, whichever of `CLAUDE.md`, `AGENTS.md` or `.github/copilot-instructions.md` the coding agent reads, wins over those defaults. Every skill that writes, commits, pushes or files issues follows a rule there that conflicts with one of its steps, and asks the user only when following the rule would leave the step undone.
+These skills ship opinionated defaults: `build` pushes at close, and `setup`, `slice` and `grill` write files and file issues. The agent instructions file of the repository the skills run in, whichever of `AGENTS.md`, `CLAUDE.md` or `.claude/CLAUDE.md` the harness loads, wins over those defaults. Every skill that writes, commits, pushes or files issues follows a rule there that conflicts with one of its steps, and asks the user only when following the rule would leave the step undone.
 
 `.agents/config.yml` holds only the values the skills consume to run: the gate, the commit style, the tracker and the standards. A rule that binds every agent, such as "never push", belongs in the agent instructions file, where a human or another tool reads it as well. A `push:` key in the config was rejected for that reason.
 
