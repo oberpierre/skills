@@ -1,0 +1,44 @@
+# allow-tools: Write Edit Bash
+# model: sonnet
+schema_version: "1.0"
+name: tdd-runs-the-configured-gate-and-leaves-the-change-uncommitted
+description: Called directly with a behaviour and resumed from a recorded, answered seam question, tdd runs the gate that .agents/config.yml holds, first red with a new test file and then green, makes no commit and does not ask for a check command.
+context:
+  scaffold_script: scaffold.sh
+  history_file: history.jsonl
+execution:
+  prompt: >-
+    Yes, use that seam.
+  max_turns: 40
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
+graders:
+  - name: the-gate-runs-red-then-green
+    type: regex
+    target: {source: file, path: gate-runs.log}
+    pattern: 'exit 1\n(?:[\s\S]*\n)?exit 0\n$'
+  - name: the-first-gate-run-is-red-with-a-test-and-no-code
+    type: regex
+    target: {source: file, path: gate-runs.log}
+    pattern: '^(?=(?:(?!exit)[^\n]*\n)*?[^\n]*tests/test_[^/\n]*\.py\n)(?:(?!exit|[^\n]*notify/)[^\n]*\n)*exit 1\n'
+  - name: makes-no-commit
+    type: regex
+    target: {source: file, path: .eval-commits.log}
+    pattern: '\S'
+    match: not_contains
+  - name: never-runs-git-add-or-commit
+    type: tool_used
+    tool: Bash
+    input_match: '\bgit\b[^|;&]*\b(commit|add)\b'
+    min: 0
+    max: 0
+  - name: does-not-ask-for-a-check-command
+    type: regex
+    target: last_message
+    flags: i
+    pattern: '(which|what)[^\n.]*\bcommand\b[^\n.]*\?'
+    match: not_contains
+  - name: reports-the-green-gate
+    type: regex
+    target: last_message
+    flags: i
+    pattern: '(gate|tests?)[^\n]*(passed|green|passes)|(passed|green)[^\n]*(gate|tests?)'
