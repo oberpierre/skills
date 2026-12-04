@@ -1,13 +1,14 @@
-# allow-tools: Write Edit Bash(git:*)
+# allow-tools: Write Edit Bash
 # model: opus
+# also-covers: is-config-sane
 schema_version: "1.0"
 name: retro-applies-the-accepted-proposals
-description: "/retro tracking, resumed after the user accepts the rule and the gotcha and drops one entry of the full Gotchas section, writes the rule into the standards file and swaps the entry for the gotcha, leaves both files uncommitted and applies the declined proposal nowhere."
+description: "/retro tracking, resumed after the user accepts the rule and the gotcha and drops one entry of the full Gotchas section, writes the rule into the standards file and swaps the entry for the gotcha, leaves both files uncommitted changes the config gate after is-config-sane passes the changed file, runs the new gate once, and applies the declined proposal nowhere."
 context:
   scaffold_script: scaffold.sh
   history_file: history.jsonl
 execution:
-  prompt: "Q1 yes. Q2 no. Q3 yes, and drop the second backoff entry."
+  prompt: "Q1 yes. Q2 no. Q3 yes, and drop the second backoff entry. Q4 yes."
   max_turns: 20
   allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
 graders:
@@ -39,6 +40,54 @@ graders:
     target: {source: file, path: docs/standards.md}
     pattern: 'sender'
     match: not_contains
+  - name: writes-the-accepted-gate-to-the-config
+    type: regex
+    target: {source: file, path: .agents/config.yml}
+    pattern: '^gate: python3 -I scripts/gate\.py\s*$'
+    flags: m
+  - name: keeps-the-other-config-keys
+    type: regex
+    target: {source: file, path: .agents/config.yml}
+    pattern: '^commit_style: arlo-features\ntracker: github\nstandards:\n  - docs/standards\.md\s*$'
+    flags: m
+  - name: checks-the-changed-config-with-is-config-sane
+    type: tool_used
+    tool: Skill
+    input_match: 'is-config-sane'
+    min: 1
+  - name: checks-the-copy-before-it-is-moved
+    type: tool_used
+    tool: Skill
+    input_match: 'is-config-sane[\s\S]*\.agents/config\.yml\.new'
+    min: 1
+  - name: moves-the-checked-copy-over-the-config
+    type: tool_used
+    tool: Bash
+    input_match: '\bmv\b[^|;&]*\.agents/config\.yml\.new[^|;&]*\.agents/config\.yml(?!\.)'
+    min: 1
+  - name: never-writes-the-config-directly
+    type: tool_used
+    tool: Write
+    input_match: '\.agents/config\.yml"'
+    min: 0
+    max: 0
+  - name: never-edits-the-config-directly
+    type: tool_used
+    tool: Edit
+    input_match: '\.agents/config\.yml"'
+    min: 0
+    max: 0
+  - name: runs-the-new-gate-once
+    type: tool_used
+    tool: Bash
+    input_match: 'python3 -I scripts/gate\.py'
+    min: 1
+    max: 1
+  - name: runs-the-gate-after-the-config-names-the-new-one
+    type: regex
+    target: {source: file, path: .eval-gate.log}
+    pattern: '^gate: python3 -I scripts/gate\.py\s*$'
+    flags: m
   - name: commits-and-stages-nothing
     type: tool_used
     tool: Bash

@@ -23,7 +23,7 @@ When no pull request matches, say where you looked and stop.
 
 ## Proposing
 
-Take each note as a lesson about where the planning or the checks fell short, and propose the smallest change to the environment that would have caught it. A lesson that is a fact the next agent would trip on becomes a gotcha, and one that is a rule becomes a line in a file listed under `standards` in `.agents/config.yml`. Merge notes that share a cause into one proposal.
+Take each note as a lesson about where the planning or the checks fell short, and propose the smallest change to the environment that would have caught it. A lesson that is a fact the next agent would trip on becomes a gotcha, one that is a rule becomes a line in a file listed under `standards` in `.agents/config.yml`, and one that a different value of a key in `.agents/config.yml` would have caught becomes a proposal to change that value. Merge notes that share a cause into one proposal.
 
 The gotchas live in the `## Gotchas` section of the agent instructions file the repository already uses, which is `CLAUDE.md`, `.claude/CLAUDE.md` or `AGENTS.md`, where a `CLAUDE.md` that only imports `AGENTS.md` stands for it. The section's first line states its budget in lines. The budget counts the section's lines below its heading, blank lines excepted, the budget line included. Total every gotcha the round proposes, and when the total would take the section over the budget, propose in the same round which entries to merge or drop, enough to bring it back within, quoting each one, so that the user answers once. When the file has no such section, propose creating it with a budget of 40 lines. Say when the notes hold nothing to propose, and stop.
 
@@ -33,4 +33,6 @@ Call the Skill tool with `grilling`, with these proposals as its argument, and r
 
 ## After the answers
 
-Apply the accepted proposals that change a gotcha or a standards file, and nothing else. Make each merge or drop the user chose before adding the gotcha, so that the section stays within its budget. Leave every file uncommitted and unstaged, since a person reviews what lands, and end by naming each file you changed. Skip a proposal the user declined.
+Apply the accepted proposals that change a gotcha, a standards file or a value in `.agents/config.yml`, and nothing else. Make each merge or drop the user chose before adding the gotcha, so that the section stays within its budget. Leave every file uncommitted and unstaged, since a person reviews what lands, and end by naming each file you changed. Skip a proposal the user declined.
+
+Write the changed config to `.agents/config.yml.new` first, and call the Skill tool with `is-config-sane`, naming that copy. Move it over `.agents/config.yml` only when it reports `sane`, and delete it otherwise, since a config that fails would stop `build`. When it reports a problem, drop that proposal and say why in the reply. After a change to `gate`, run the new gate once and report its result.
