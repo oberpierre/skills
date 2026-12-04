@@ -1,5 +1,6 @@
 # allow-tools: Write Edit Bash SendMessage
 # model: sonnet
+# also-covers: tdd
 schema_version: "1.0"
 name: build-lands-a-conflicting-correction-on-top
 description: When a later slice rewrote the line a review comment concerns, so one autosquash rebase would conflict, /build S1 with the comment lands the correction on top as a commit in the style, behind the gate, with no fixup subject, no reset and both rows done.
@@ -10,6 +11,16 @@ execution:
   max_turns: 80
   allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
 graders:
+  - name: corrects-the-tracking-line-through-tdd
+    type: tool_used
+    tool: Skill
+    input_match: '"skill":\s*"(?:[^"]*:)?tdd"[\s\S]*on_order_shipped'
+    min: 1
+  - name: hands-tdd-the-gate-on-a-correction
+    type: tool_used
+    tool: Skill
+    input_match: '"skill":\s*"(?:[^"]*:)?tdd"[\s\S]*scripts/gate\.py'
+    min: 1
   - name: starts-a-coding-agent
     type: tool_used
     tool: Agent

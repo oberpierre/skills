@@ -119,6 +119,10 @@ for case_yaml in "$root"/evals/*/case.yaml; do
   done
 done
 
+if ! "$root/evals/check-also-covers.sh" "$root"; then
+  fail "a case's '# also-covers:' line is misplaced or names an unknown skill"
+fi
+
 if ! python3 -I "$root/evals/refresh-history.py" --check; then
   fail "an eval history is stale or broken"
 fi

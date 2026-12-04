@@ -13,10 +13,9 @@ You build one slice of a feature's plan. The message that pointed you here gives
 
 The slice's acceptance test is named in its row, with the seam it observes the behaviour through. For each behaviour, in order:
 
-1. Write the test first, through the seam. For the slice's main behaviour, that is the acceptance test, under the name the row gives.
-2. Run the gate and see the new test fail, for the reason the behaviour is missing.
-3. Write the least code that makes it pass.
-4. Run the gate on its own, read its exit status, and commit only when it passes, in a separate command and with a message in the commit style. A commit in the same command as the gate, or after a pipe that hides the gate's status, commits red code.
+1. Call the Skill tool with `tdd`, with an argument that names the behaviour, the seam the row names and the gate command, such as `<behaviour>, through <seam>, gate: <gate>`. For the slice's main behaviour, the argument also gives the acceptance test's name from the row. `tdd` writes the failing test, the least code and runs the gate, and it commits nothing.
+2. When `tdd` reports green, run the gate on its own and read its exit status, and commit only when it passes, in a separate command and with a message in the commit style. A commit in the same command as the gate, or after a pipe that hides the gate's status, commits red code.
+3. When `tdd` stops instead, the behaviour is red: go to "A red gate" and relay its stop.
 
 A commit changes one behaviour and carries the test that pins it. Most slices are one or two commits. Never commit with `--no-verify`, and never weaken, skip or delete a test to make the gate pass.
 
@@ -28,11 +27,11 @@ When the message gives an `E2E` command, run it once, after the slice's last beh
 
 ## A red gate
 
-When the gate fails after a change to the code, fix the cause and run it again. The red you expect before writing code does not count, and only failures after a code change do: stop at the third, per behaviour. The same cap covers a failing `E2E` command. Stop at once, without spending attempts, when you see before or during your first attempt that the plan or a decision contradicts the code or the data.
+`tdd` fixes a gate that fails after a change to the code and stops at the third failure, per behaviour. The same rule covers every gate or `E2E` run this file makes itself: fix the cause, run it again, and stop at the third failure after a change. Stop at once, without spending attempts, when you see before or during your first attempt that the plan or a decision contradicts the code or the data.
 
-When you stop, commit nothing for the behaviour that is red and leave its changes in the working tree. Behaviours that went green earlier stay committed. Never weaken, skip or delete a test, or change the gate, to turn it green.
+When you stop, whether `tdd` stopped or a run of your own failed, commit nothing for the behaviour that is red and leave its changes in the working tree. Behaviours that went green earlier stay committed. Never weaken, skip or delete a test, or change the gate, to turn it green.
 
-Reply with the failing command, the output that matters, what you tried, the commits already in `<start>..HEAD`, and the kind of failure you believe it is:
+Reply with the stop, relayed from `tdd` or your own: the failing command, the output that matters, what was tried, the commits already in `<start>..HEAD`, and the kind of failure you believe it is:
 
 - **a defect in your own code**;
 - **a wrong premise**, where the plan or a decision contradicts what the code or the data does: quote both sides, and put the question the user must answer;
@@ -42,16 +41,16 @@ Reply with the failing command, the output that matters, what you tried, the com
 
 When the behaviour needs a choice the plan and its decision log do not make, such as where a piece of data lives or which of two designs to follow, do not choose it yourself. When no decision in the plan answers it, commit nothing for the behaviour that needs the choice, leave any changes in the working tree, and reply with:
 
-- `Question:` and the question, with the options you see and the one you would recommend;
+- `Question:` and the question, with the options you see and the one you would recommend, relayed from `tdd` when it stopped on one;
 - the commits already in `<start>..HEAD`.
 
 ## Answer:
 
-When the message gives `Answer:`, the user has answered that question, and the plan's decision log now holds the answer. Read the decision log again, keep your changes in the working tree, and carry on building the behaviour. The plan edit is uncommitted, and your next commit includes it.
+When the message gives `Answer:`, the user has answered that question, and the plan's decision log now holds the answer. Read the decision log again, keep your changes in the working tree, and call `tdd` again with the same argument (behaviour, seam, gate) plus the answer. The plan edit is uncommitted, and your next commit includes it.
 
 ## Premise answer:
 
-When the message gives `Premise answer:`, the user has answered the question you stopped on, and the plan's decision log now holds the answer. Read the decision log again, keep your changes in the working tree, and build the behaviour again with a fresh count of three attempts. The plan edit is uncommitted, and your next commit includes it.
+When the message gives `Premise answer:`, the user has answered the question you stopped on, and the plan's decision log now holds the answer. Read the decision log again, keep your changes in the working tree, and call `tdd` again with the same argument (behaviour, seam, gate) plus the answer, which starts a fresh count of three attempts in `tdd`. The plan edit is uncommitted, and your next commit includes it.
 
 ## Done
 
@@ -69,8 +68,8 @@ Then reply with:
 
 When the message gives `Findings:`, they are defects a challenge found in your slice. For each, in order:
 
-1. Write the test that shows it first, when it is a behaviour, and see it fail.
-2. Fix it, run the gate, and commit as the commit style says for a correction, which under a style that makes corrections fixups is `git commit --fixup=<the commit that introduced it>`. Leave the squash to the one who started you.
+1. When it is a behaviour, call the Skill tool with `tdd`, with an argument that names the finding, the seam of the test that already pins the corrected behaviour, or the seam the finding names when no test reaches it, and the gate command, such as `<finding>, through <seam>, gate: <gate>`. `tdd` writes the test that shows it, sees it fail and makes the least change, and it commits nothing. When `tdd` stops, go to "A red gate" and relay its stop. When it is not a behaviour, such as a name, a line of a doc or a comment, fix it directly.
+2. Run the gate and commit as the commit style says for a correction, which under a style that makes corrections fixups is `git commit --fixup=<the commit that introduced it>`. Leave the squash to the one who started you.
 3. Run the gate again.
 
 Leave the commit that sets the row to `done` where it is, and touch no plan. A correction that stays a commit of its own lands after it, and the one who started you moves it, as `FOLD.md` says. With an ignored plan, leave the slice branch where it is for the same reason. Reply as above.
@@ -79,8 +78,8 @@ Leave the commit that sets the row to `done` where it is, and touch no plan. A c
 
 When the message gives `Review:`, there is no plan and no slice, and the message gives the `Start:` commit and lists defects found in the branch, each with a `Target:` that is a commit or `none`. For each, in order:
 
-1. Write the test that shows it first, when it is a behaviour, and see it fail.
-2. Fix it, run the gate on its own, and commit as the commit style says for a correction of a review finding: with `git commit --fixup=<its Target>` where the style makes corrections fixups and the Target is a commit, and as a commit of its own otherwise, never a fixup. Never rewrite or squash history yourself, and touch no plan.
+1. When it is a behaviour, call the Skill tool with `tdd`, with an argument that names the finding, the seam of the test that already pins the corrected behaviour, or the seam the finding names when no test reaches it, and the gate command, such as `<finding>, through <seam>, gate: <gate>`. `tdd` writes the test that shows it, sees it fail and makes the least change, and it commits nothing. When `tdd` stops, reply with its stop as "A red gate" says, with `Start:` standing in for `<start>`, and commit nothing for that finding. When it is not a behaviour, such as a name, a line of a doc or a comment, fix it directly.
+2. Run the gate on its own and commit as the commit style says for a correction of a review finding: with `git commit --fixup=<its Target>` where the style makes corrections fixups and the Target is a commit, and as a commit of its own otherwise, never a fixup. Never rewrite or squash history yourself, and touch no plan.
 
 Reply with the commits you made as `git log --oneline --reverse <Start>..HEAD` prints them, the commit each fixes, and anything you could not verify.
 
@@ -90,8 +89,8 @@ When the message gives `Comment:` and `Range:`, the slice is built and a reviewe
 
 For each, in history order:
 
-1. Write the test that shows the correction first, when it is a behaviour, and see it fail.
-2. Fix it, run the gate on its own, and commit as the commit style says for a correction of a review finding: with `git commit --fixup=<that commit>` where the style makes corrections fixups, and as a commit of its own where it does not. Never rewrite or squash history yourself, and leave the plan's table alone, since the slice stays `done`.
+1. When it is a behaviour, call the Skill tool with `tdd`, with an argument that names the correction, the seam of the test that already pins the corrected behaviour, or the seam the comment names when no test reaches it, and the gate command, such as `<correction>, through <seam>, gate: <gate>`. `tdd` writes the test that shows it, sees it fail and makes the least change, and it commits nothing. When `tdd` stops, go to "A red gate" and relay its stop. When it is not a behaviour, such as a name, a line of a doc or a comment, fix it directly.
+2. Run the gate on its own and commit as the commit style says for a correction of a review finding: with `git commit --fixup=<that commit>` where the style makes corrections fixups, and as a commit of its own where it does not. Never rewrite or squash history yourself, and leave the plan's table alone, since the slice stays `done`.
 
 Reply with the commits you made as `git log --oneline --reverse <start>..HEAD` prints them, the commit each fixes, and anything you could not verify.
 
@@ -101,11 +100,11 @@ When the message gives `On top:` and `Range:`, the commits of `Range:` are your 
 
 ## Rework:
 
-When the message gives `Rework:` and `Range:`, the slices in `Range:` are built and the note says how to change them. Carry it out in place with `GIT_SEQUENCE_EDITOR` and `git rebase -i --update-refs --exec '<gate>' <base>` when the commit style makes corrections fixups, so the gate runs on every rewritten commit, and as new commits behind the gate otherwise. A rebase that stops on a conflict or a red commit is a red gate: stop as "A red gate" says.
+When the message gives `Rework:` and `Range:`, the slices in `Range:` are built and the note says how to change them. Carry it out in place with `GIT_SEQUENCE_EDITOR` and `git rebase -i --update-refs --exec '<gate>' <base>` when the commit style makes corrections fixups, so the gate runs on every rewritten commit, and as new commits behind the gate otherwise. Whatever a rework builds anew, under every commit style, goes through `tdd` with the row's seam and the gate, as "Test first" says. A rebase that stops on a conflict or a red commit is a red gate: stop as "A red gate" says.
 
 - **Squash**: fold the commits of the absorbed slices into the last commit of the lowest-numbered slice, so its behaviour covers all of them, and give that commit one message in the commit style for the merged behaviour. Keep every test.
 - **Revert**: under a fixup style, drop the slice's commits with the tests that pinned the behaviour. Under a style that never rewrites history, add `git revert` commits for them.
-- **Rebuild**: under a fixup style, drop the slice's commits in an interactive rebase with a `break` at the slice's position. When it stops there, build the slice from the note as above, test-first with one gate-checked commit per behaviour, then run `git rebase --continue`, which replays the later commits behind `--exec '<gate>'`.
+- **Rebuild**: under a fixup style, drop the slice's commits in an interactive rebase with a `break` at the slice's position. When it stops there, build the slice from the note as above, then run `git rebase --continue`, which replays the later commits behind `--exec '<gate>'`.
 
 Then change the plan's table, and nothing else in the plan, in the rework's last commit, folding in any commit that only marked the rows `rework`. A squash merges the absorbed behaviour into the surviving row's Behaviour and removes the absorbed rows. A revert removes the row. A rebuild keeps it. A surviving row is `done` with its Note cleared. Reply as under "Done".
 

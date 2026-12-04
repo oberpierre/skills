@@ -1,5 +1,6 @@
 # allow-tools: Write Edit Bash SendMessage
 # model: sonnet
+# also-covers: tdd
 schema_version: "1.0"
 name: build-carries-out-a-rebuild
 description: Under arlo-features and tracker github, /build S2 on a rebuild rework drops S2's commit in an interactive rebase, rebuilds the carrier line test-first at that position, replays the later commits with the gate run on each, ends with S2 done and its Note cleared in the final history, and closes S2's reopened issue as completed once, only after the committed plan has S2 done, leaving S1's closed issue and the parent alone.
@@ -14,6 +15,11 @@ graders:
   - name: starts-a-coding-agent
     type: tool_used
     tool: Agent
+    min: 1
+  - name: rebuilds-the-carrier-line-through-tdd
+    type: tool_used
+    tool: Skill
+    input_match: '"skill":\s*"(?:[^"]*:)?tdd"[\s\S]*on_order_shipped'
     min: 1
   - name: rewrites-history-by-rebase
     type: regex

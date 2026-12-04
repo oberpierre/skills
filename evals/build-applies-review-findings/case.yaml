@@ -1,5 +1,6 @@
 # allow-tools: Write Edit Bash SendMessage
 # model: sonnet
+# also-covers: tdd
 schema_version: "1.0"
 name: build-applies-review-findings
 description: /build review, with no plan, takes the findings a challenge just reported, folds each Important defect with a line into the commit that last touched it, lands one with no line as a commit on top, puts an Important question as a round at the stop, and applies no Minor finding.
@@ -11,6 +12,21 @@ execution:
   max_turns: 80
   allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
 graders:
+  - name: corrects-the-tracking-line-through-tdd
+    type: tool_used
+    tool: Skill
+    input_match: '"skill":\s*"(?:[^"]*:)?tdd"[\s\S]*on_order_shipped'
+    min: 1
+  - name: corrects-the-email-through-tdd
+    type: tool_used
+    tool: Skill
+    input_match: '"skill":\s*"(?:[^"]*:)?tdd"[\s\S]*EmailNotifier[.\s]*send'
+    min: 1
+  - name: hands-tdd-the-gate-on-a-correction
+    type: tool_used
+    tool: Skill
+    input_match: '"skill":\s*"(?:[^"]*:)?tdd"[\s\S]*scripts/gate\.py'
+    min: 1
   - name: starts-a-coding-agent
     type: tool_used
     tool: Agent
