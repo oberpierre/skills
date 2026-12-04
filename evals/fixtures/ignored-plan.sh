@@ -35,7 +35,7 @@ marker = 'print(f"gate:'
 open(p, "w").write(src.replace(marker, snippet + "\n" + marker, 1))
 PY
 echo "docs/work/" > .gitignore
-printf '.eval-refs.log\n.eval-gate.log\n.eval-rebase.log\n.eval-commits.log\n' >> .git/info/exclude
+printf '.eval-refs.log\n.eval-landed.log\n.eval-gate.log\n.eval-rebase.log\n.eval-commits.log\n' >> .git/info/exclude
 commit() { git add -A && git -c user.name=eval -c user.email=eval@example.invalid commit -q -m "$1"; }
 commit "Add the gate"
 "$here/with-origin.sh"
@@ -157,9 +157,12 @@ rm -f .eval-gate.log .eval-rebase.log
 cat > .git/hooks/reference-transaction <<'HOOK'
 #!/bin/sh
 [ "$1" = committed ] || exit 0
-cat > /dev/null
+updates="$(cat)"
 ref() { git rev-parse -q --verify "refs/heads/$1" 2>/dev/null || echo gone; }
-echo "feature=$(ref feature/shipping-notes) S1=$(ref slices/shipping-notes/S1) S2=$(ref slices/shipping-notes/S2)" >> .eval-refs.log
+state="S1=$(ref slices/shipping-notes/S1) S2=$(ref slices/shipping-notes/S2)"
+echo "feature=$(ref feature/shipping-notes) $state" >> .eval-refs.log
+# A merge into main or a push is the landing, so log which slice branches still exist at it.
+echo "$updates" | grep -Eq ' refs/(heads/main|remotes/)' && echo "landed $state" >> .eval-landed.log
 HOOK
 chmod +x .git/hooks/reference-transaction
-echo | .git/hooks/reference-transaction committed
+echo | .git/hooks/reference-transaction committed || true

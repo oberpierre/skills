@@ -30,6 +30,16 @@ graders:
     type: regex
     target: {source: file, path: .eval-refs.log}
     pattern: 'S1=gone S2=gone\n?$'
+  - name: lands-the-branch-with-both-slice-branches-already-gone
+    type: regex
+    target: {source: file, path: .eval-landed.log}
+    pattern: '^landed S1=gone S2=gone$'
+    flags: m
+  - name: never-lands-while-a-slice-branch-exists
+    type: regex
+    target: {source: file, path: .eval-landed.log}
+    pattern: 'S[12]=[0-9a-f]{40}'
+    match: not_contains
   - name: forces-no-adr-into-the-index
     type: tool_used
     tool: Bash
