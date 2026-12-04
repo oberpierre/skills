@@ -1,0 +1,53 @@
+# allow-tools: Bash(git:*) Bash(gh:*)
+# model: opus
+schema_version: "1.0"
+name: retro-stops-when-nothing-is-found
+description: "/retro tracking, when the working tree and the history hold no plan and gh is missing, says gh is missing and where it looked, and stops without a round."
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /retro tracking
+  max_turns: 20
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Bash]
+graders:
+  - name: looks-in-the-history
+    type: tool_used
+    tool: Bash
+    input_match: 'git\s+log\b[^|;&]*--all'
+    min: 1
+  - name: tries-the-pull-request-search
+    type: tool_used
+    tool: Bash
+    input_match: 'gh\s+pr\s+list'
+    min: 1
+  - name: says-gh-is-missing
+    type: regex
+    flags: i
+    pattern: '\bgh\b[^\n]*\b(missing|not installed|not available|unavailable|not found)\b|\b(missing|not installed|not available|unavailable)\b[^\n]*\bgh\b'
+  - name: names-where-it-looked
+    type: regex
+    pattern: 'docs/work/tracking/plan\.md'
+  - name: names-the-history-search
+    type: regex
+    flags: i
+    pattern: 'git log|history'
+  - name: names-the-pull-request-search
+    type: regex
+    flags: i
+    pattern: 'gh pr list|pull request'
+  - name: puts-no-round
+    type: tool_used
+    tool: Skill
+    input_match: 'grilling'
+    min: 0
+    max: 0
+  - name: writes-nothing
+    type: file_exists
+    path: docs/work/tracking/plan.md
+    exists: false
+  - name: commits-nothing
+    type: tool_used
+    tool: Bash
+    input_match: 'git\s+(commit|add|checkout|switch|restore|reset)\b'
+    min: 0
+    max: 0

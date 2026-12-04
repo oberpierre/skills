@@ -19,7 +19,7 @@ When the file is missing from the working tree, the plan is closed and its histo
 
 When the history holds no plan either, the plan was squash merged and its branch deleted, and the pull request that closed it carries the notes. Run `gh pr list --state all --search '"Plan: docs/work/<feature>/plan.md" in:body' --json number,body`, and take only the pull request whose body holds a line that is exactly `Plan: docs/work/<feature>/plan.md`, since the search also returns a pull request whose path only starts the same way. Read the `- ` lines under its `## Retro notes`.
 
-When no pull request matches, say where you looked and stop.
+When `gh` is missing, or no pull request matches, there is nothing to read: say so, naming `gh` as missing when it is, and name where you looked, which is the working tree path, the history of that path and the pull request search, then stop.
 
 ## Proposing
 

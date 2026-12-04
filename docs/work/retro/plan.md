@@ -17,7 +17,7 @@
 | S8 | `retro` proposes which gotchas to merge or drop when an accepted one would exceed the budget, and applies the accepted gotcha or standards file uncommitted | graders on `retro-proposes-one-round` and `retro-applies-the-accepted-proposals`, through `evals/run.sh` | S6 | done | | #99 |
 | S9 | `retro` writes an accepted config value only once `is-config-sane` passes the changed file, and runs the gate after changing `gate` | graders on `retro-proposes-one-round` and `retro-applies-the-accepted-proposals`, through `evals/run.sh` | S1, S6 | done | | #100 |
 | S10 | `retro` writes a check that needs code as a proposal naming `/grill`, and prints a drafted `oberpierre/skills` issue, with title and body, for an accepted change to the skills | graders on `retro-proposes-one-round` and `retro-applies-the-accepted-proposals`, through `evals/run.sh` | S6 | done | | #101 |
-| S11 | Without `gh` and without the plan's history, `retro` says `gh` is missing and stops, naming where it looked | `retro-stops-when-nothing-is-found`, through `evals/run.sh` | S7 | todo | | #102 |
+| S11 | Without `gh` and without the plan's history, `retro` says `gh` is missing and stops, naming where it looked | `retro-stops-when-nothing-is-found`, through `evals/run.sh` | S7 | done | | #102 |
 
 ## Decision log
 
