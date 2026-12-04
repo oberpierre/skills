@@ -68,8 +68,8 @@ Then reply with:
 
 When the message gives `Findings:`, they are defects a challenge found in your slice. For each, in order:
 
-1. Write the test that shows it first, when it is a behaviour, and see it fail.
-2. Fix it, run the gate, and commit as the commit style says for a correction, which under a style that makes corrections fixups is `git commit --fixup=<the commit that introduced it>`. Leave the squash to the one who started you.
+1. When it is a behaviour, call the Skill tool with `tdd`, with an argument that names the finding, the seam of the test that already pins the corrected behaviour, or the seam the finding names when no test reaches it, and the gate command, such as `<finding>, through <seam>, gate: <gate>`. `tdd` writes the test that shows it, sees it fail and makes the least change, and it commits nothing. When `tdd` stops, go to "A red gate" and relay its stop. When it is not a behaviour, such as a name, a line of a doc or a comment, fix it directly.
+2. Run the gate and commit as the commit style says for a correction, which under a style that makes corrections fixups is `git commit --fixup=<the commit that introduced it>`. Leave the squash to the one who started you.
 3. Run the gate again.
 
 Leave the commit that sets the row to `done` where it is, and touch no plan. A correction that stays a commit of its own lands after it, and the one who started you moves it, as `FOLD.md` says. With an ignored plan, leave the slice branch where it is for the same reason. Reply as above.
@@ -78,8 +78,8 @@ Leave the commit that sets the row to `done` where it is, and touch no plan. A c
 
 When the message gives `Review:`, there is no plan and no slice, and the message gives the `Start:` commit and lists defects found in the branch, each with a `Target:` that is a commit or `none`. For each, in order:
 
-1. Write the test that shows it first, when it is a behaviour, and see it fail.
-2. Fix it, run the gate on its own, and commit as the commit style says for a correction of a review finding: with `git commit --fixup=<its Target>` where the style makes corrections fixups and the Target is a commit, and as a commit of its own otherwise, never a fixup. Never rewrite or squash history yourself, and touch no plan.
+1. When it is a behaviour, call the Skill tool with `tdd`, with an argument that names the finding, the seam of the test that already pins the corrected behaviour, or the seam the finding names when no test reaches it, and the gate command, such as `<finding>, through <seam>, gate: <gate>`. `tdd` writes the test that shows it, sees it fail and makes the least change, and it commits nothing. When `tdd` stops, reply with its stop as "A red gate" says, with `Start:` standing in for `<start>`, and commit nothing for that finding. When it is not a behaviour, such as a name, a line of a doc or a comment, fix it directly.
+2. Run the gate on its own and commit as the commit style says for a correction of a review finding: with `git commit --fixup=<its Target>` where the style makes corrections fixups and the Target is a commit, and as a commit of its own otherwise, never a fixup. Never rewrite or squash history yourself, and touch no plan.
 
 Reply with the commits you made as `git log --oneline --reverse <Start>..HEAD` prints them, the commit each fixes, and anything you could not verify.
 
@@ -89,8 +89,8 @@ When the message gives `Comment:` and `Range:`, the slice is built and a reviewe
 
 For each, in history order:
 
-1. Write the test that shows the correction first, when it is a behaviour, and see it fail.
-2. Fix it, run the gate on its own, and commit as the commit style says for a correction of a review finding: with `git commit --fixup=<that commit>` where the style makes corrections fixups, and as a commit of its own where it does not. Never rewrite or squash history yourself, and leave the plan's table alone, since the slice stays `done`.
+1. When it is a behaviour, call the Skill tool with `tdd`, with an argument that names the correction, the seam of the test that already pins the corrected behaviour, or the seam the comment names when no test reaches it, and the gate command, such as `<correction>, through <seam>, gate: <gate>`. `tdd` writes the test that shows it, sees it fail and makes the least change, and it commits nothing. When `tdd` stops, go to "A red gate" and relay its stop. When it is not a behaviour, such as a name, a line of a doc or a comment, fix it directly.
+2. Run the gate on its own and commit as the commit style says for a correction of a review finding: with `git commit --fixup=<that commit>` where the style makes corrections fixups, and as a commit of its own where it does not. Never rewrite or squash history yourself, and leave the plan's table alone, since the slice stays `done`.
 
 Reply with the commits you made as `git log --oneline --reverse <start>..HEAD` prints them, the commit each fixes, and anything you could not verify.
 

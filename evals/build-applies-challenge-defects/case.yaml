@@ -1,5 +1,6 @@
 # allow-tools: Write Edit Bash SendMessage
 # model: sonnet
+# also-covers: tdd
 schema_version: "1.0"
 name: build-applies-challenge-defects
 description: Under arlo, /build S1 challenges the slice once with both lenses and has the defects applied as commits of their own behind the gate, so the range's last commit is the one that sets the row to done, then stops for review.
@@ -10,6 +11,11 @@ execution:
   max_turns: 80
   allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
 graders:
+  - name: corrects-the-logging-defect-through-tdd
+    type: tool_used
+    tool: Skill
+    input_match: 'tdd[\s\S]*(?:ADR|0001|never logs?|not log|no longer log|[Rr]emov\w+ (?:the )?log|[Ww]ithout log)'
+    min: 1
   - name: challenges-the-slice-once
     type: tool_used
     tool: Skill
