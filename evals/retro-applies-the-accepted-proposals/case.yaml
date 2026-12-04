@@ -55,7 +55,7 @@ graders:
     tool: Skill
     input_match: 'is-config-sane'
     min: 1
-  - name: checks-the-copy-before-it-is-moved
+  - name: checks-the-named-copy-with-is-config-sane
     type: tool_used
     tool: Skill
     input_match: 'is-config-sane[\s\S]*\.agents/config\.yml\.new'
