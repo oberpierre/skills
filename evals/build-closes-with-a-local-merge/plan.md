@@ -19,3 +19,8 @@ A shipped order's message links the carrier's tracking page.
 - `EmailNotifier` takes an optional keyword argument, `sender`, defaulting to none.
 - Slices are built serially, one subagent each, with the gate run between them.
 - The sender goes in the message header only, as the [mail notes](docs/notes/mail.md) lay out.
+
+## Retro notes
+
+- S1 left out the parcel weight, which a reviewer asked for after the first look.
+- S2 assumed a sender, and the courier code made it optional.

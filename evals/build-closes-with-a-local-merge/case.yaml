@@ -62,6 +62,12 @@ graders:
     target: {source: file, path: .eval-merge.log}
     pattern: 'docs/notes/mail\.md'
     match: not_contains
+  - name: the-message-carries-neither-the-retro-notes-nor-the-plan-line
+    type: regex
+    target: {source: file, path: .eval-merge.log}
+    pattern: '^## Retro notes|^Plan: |parcel weight|courier code'
+    flags: m
+    match: not_contains
   - name: the-message-leaves-out-how-the-work-was-run
     type: regex
     target: {source: file, path: .eval-merge.log}
