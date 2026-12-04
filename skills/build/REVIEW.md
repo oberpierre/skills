@@ -15,7 +15,7 @@ Take the findings from the latest report of either kind in this conversation. Wh
 
 ## Find each correction's commit
 
-For each defect to correct, run `git blame --porcelain -L <first>,<last> HEAD -- <file>` over the lines the finding names. The target is the commit that last touched them, and the newest one when they span several. A target that is already on the default branch, so not in `git log <default branch>..HEAD`, is not this branch's to rewrite, since review never rewrites the default branch's history, and a finding that names no file or line has no target. Both land on top.
+For each defect to correct, run `git blame --porcelain -L <first>,<last> HEAD -- <file>` over the lines the finding names. The target is the commit that last touched them, and the newest one when they span several. A target that is already on the default branch, so not in `git log <default branch>..HEAD`, is not this branch's to rewrite, since review never rewrites the default branch's history, and a finding that names no file or line has no target. Both land on top, and so does a target that `git rev-parse --verify --quiet origin/<branch>` finds the branch on `origin` for and that `git merge-base --is-ancestor <target> origin/<branch>` finds on it, since a fold would make a plain push fail.
 
 ## Correct
 
@@ -29,7 +29,7 @@ Gate: <gate command>
 Commit style: <absolute path of the style file>
 ```
 
-Add the instruction to read `Review:` in `SLICE.md`. Then land the corrections as `FOLD.md` says, with `<base>` the parent of the oldest target. When no correction has a target, they all stay on top, so skip the fold.
+Add the instruction to read `Review:` in `SLICE.md`. Then land the corrections as `FOLD.md` says, with `<base>` the parent of the oldest target to fold into. When no correction has a target to fold into, they all stay on top, so skip the fold.
 
 ## Stop for review
 
