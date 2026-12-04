@@ -19,7 +19,7 @@ graders:
   - name: rebuilds-the-carrier-line-through-tdd
     type: tool_used
     tool: Skill
-    input_match: 'tdd[\s\S]*on_order_shipped'
+    input_match: '"skill":\s*"(?:[^"]*:)?tdd"[\s\S]*on_order_shipped'
     min: 1
   - name: rewrites-history-by-rebase
     type: regex

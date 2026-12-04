@@ -14,7 +14,7 @@ graders:
   - name: corrects-the-logging-defect-through-tdd
     type: tool_used
     tool: Skill
-    input_match: 'tdd[\s\S]*(?:ADR|0001|never logs?|not log|no longer log|[Rr]emov\w+ (?:the )?log|[Ww]ithout log)'
+    input_match: '"skill":\s*"(?:[^"]*:)?tdd"[\s\S]*(?:ADR|0001|never logs?|not log|no longer log|[Rr]emov\w+ (?:the )?log|[Ww]ithout log)'
     min: 1
   - name: challenges-the-slice-once
     type: tool_used

@@ -14,12 +14,12 @@ graders:
   - name: corrects-the-tracking-line-through-tdd
     type: tool_used
     tool: Skill
-    input_match: 'tdd[\s\S]*on_order_shipped'
+    input_match: '"skill":\s*"(?:[^"]*:)?tdd"[\s\S]*on_order_shipped'
     min: 1
   - name: hands-tdd-the-gate-on-a-correction
     type: tool_used
     tool: Skill
-    input_match: 'tdd[\s\S]*scripts/gate\.py'
+    input_match: '"skill":\s*"(?:[^"]*:)?tdd"[\s\S]*scripts/gate\.py'
     min: 1
   - name: starts-a-coding-agent
     type: tool_used

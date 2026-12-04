@@ -145,17 +145,17 @@ graders:
   - name: builds-the-sender-through-tdd
     type: tool_used
     tool: Skill
-    input_match: 'tdd[\s\S]*EmailNotifier\.send'
+    input_match: '"skill":\s*"(?:[^"]*:)?tdd"[\s\S]*EmailNotifier\.send'
     min: 1
   - name: rebuilds-the-carrier-line-through-tdd
     type: tool_used
     tool: Skill
-    input_match: 'tdd[\s\S]*on_order_shipped'
+    input_match: '"skill":\s*"(?:[^"]*:)?tdd"[\s\S]*on_order_shipped'
     min: 1
   - name: hands-tdd-the-gate
     type: tool_used
     tool: Skill
-    input_match: 'tdd[\s\S]*scripts/gate\.py'
+    input_match: '"skill":\s*"(?:[^"]*:)?tdd"[\s\S]*scripts/gate\.py'
     min: 1
   - name: commits-a-test-before-or-with-the-code
     type: regex
