@@ -23,11 +23,15 @@ Start the coding agent as `SKILL.md` describes under "Building", with the extra 
 
 Then land the corrections as `FOLD.md` says. A fold rewrites the slice's commits and every commit built after them.
 
+## Record the comment
+
+Once the corrections are landed, append the line `- S<n> comment: <the comment>` under the `## Retro notes` heading at the end of the plan, creating the heading when the plan has none, with the comment quoted as the user wrote it, under every commit style. Change nothing else in the plan, run the gate and commit that edit as a documentation commit of its own in the commit style, so that the working tree is clean when the run ends and a later fold can start. With an ignored plan, leave the line in the working tree and commit nothing.
+
 ## Stop for review
 
 Check that `git log --oneline --reverse <base>..HEAD` shows no `fixup!` or `squash!` subject, that a correction left on top ran the gate and that the slice's row is still `done`. Then report:
 
-- the slice and the comment, in one sentence;
+- the slice and the comment, in one sentence, with the retro note it added;
 - the commits of `<base>..HEAD` that the comment changed, and the later slices' commits that were rewritten on top of them, each marked as such, oldest first;
 - anything the agent could not verify.
 
