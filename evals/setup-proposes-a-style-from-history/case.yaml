@@ -57,7 +57,7 @@ graders:
     pattern: 'auth status'
   - name: one-round-only
     type: regex
-    pattern: '\*\*Q[5-9]\b'
+    pattern: '\*\*Q[6-9]\b'
     match: not_contains
   - name: proposes-the-cypress-command-with-its-source
     type: regex

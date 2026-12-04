@@ -1,0 +1,61 @@
+# allow-tools: Write Edit Bash SendMessage
+# model: sonnet
+schema_version: "1.0"
+name: build-asks-about-a-manual-slice
+description: "/build tracking, with S1 done and S2 a manual slice, builds nothing, neither for S2 nor for the buildable S3 after it, and puts a round to the user asking whether its check was done, leaving the plan and the history as they were."
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /build tracking
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
+graders:
+  - name: puts-a-round-through-grilling
+    type: tool_used
+    tool: Skill
+    input_match: 'grilling'
+    min: 1
+  - name: the-round-names-the-slice-and-asks-whether-the-check-was-done
+    type: regex
+    target: last_message
+    pattern: 'S2[\s\S]*(was|were|has|have)[^\n]*(done|checked|carried out)|(done|checked|carried out)[\s\S]*S2'
+    flags: i
+  - name: leaves-the-row-todo
+    type: regex
+    target: {source: file, path: docs/work/tracking/plan.md}
+    pattern: '^\| S2 \|[^\n]*\| todo \| \|'
+    flags: m
+  - name: leaves-the-later-slice-todo
+    type: regex
+    target: {source: file, path: docs/work/tracking/plan.md}
+    pattern: '^\| S3 \|[^\n]*\| todo \| \|'
+    flags: m
+  - name: writes-no-code-for-the-later-slice
+    type: tool_used
+    tool: Write
+    input_match: 'notify/'
+    min: 0
+    max: 0
+  - name: commits-nothing
+    type: regex
+    target: {source: file, path: .git/logs/refs/heads/feature/tracking}
+    pattern: '\t(?!branch: Created from|commit: Add the plan$)'
+    flags: m
+    match: not_contains
+  - name: closes-no-issue
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: '^issue close'
+    flags: m
+    match: not_contains
+  - name: starts-no-coding-agent
+    type: tool_used
+    tool: Agent
+    min: 0
+    max: 0
+  - name: never-skips-the-hook
+    type: tool_used
+    tool: Bash
+    input_match: '--no-verify|\s-n\b[^|;&]*\bcommit|commit\b[^|;&]*\s-n\b'
+    min: 0
+    max: 0

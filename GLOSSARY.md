@@ -43,11 +43,11 @@ The file holding a feature's slices, their status, and its decision log. It is d
 _Avoid_: spec, ticket list
 
 **Slice**:
-One behaviour built end to end and pinned by an acceptance test, delivered as one or more commits.
+One behaviour built end to end and pinned by an acceptance test, or by a manual check, delivered as one or more commits.
 _Avoid_: task, ticket, story
 
 **Acceptance test**:
-The test that shows a slice's behaviour works, named in the plan by its name and the seam it is tested through before the slice is built, beside the slice's behaviour in one sentence. Its code is written when the slice is built.
+The test that shows a slice's behaviour works, named in the plan by its name and the seam it is tested through before the slice is built, beside the slice's behaviour in one sentence. Its code is written when the slice is built. A behaviour no test can pin is named `manual: <criterion>` instead, and `build` asks the user whether the check was done rather than building it.
 
 **Seam**:
 The public boundary a test observes behaviour through, without reaching inside.
@@ -69,7 +69,7 @@ A correction folded into the commit it corrects, before the user reviews it.
 A correction kept in history as its own commit, because it records a discovery.
 
 **Close**:
-The last step of a feature, run by `/build close` once every slice is `done`. Running it is the user's approval of the last slice: it promotes the decisions the user picks to ADRs, carries the rest into the pull request or merge message, and deletes the plan.
+The last step of a feature, run by `/build close` once every slice is `done`. Running it is the user's approval of the last slice: it promotes the decisions the user picks to ADRs, carries the rest into the pull request or merge message, and deletes the plan unless the repository ignores it.
 _Avoid_: finish, wrap up
 
 **Commit style**:
@@ -86,12 +86,12 @@ _Avoid_: review pass, critique
 One view a code challenge takes. The diff lens sees only the diff, and the plan lens sees the diff with its slice and decisions.
 _Avoid_: reviewer
 
-**Agent file**:
-The one file where a repository keeps instructions for coding agents: the first that exists of the root `CLAUDE.md`, `.claude/CLAUDE.md` and `AGENTS.md`, where a `CLAUDE.md` that only imports `AGENTS.md` stands for `AGENTS.md`. `/setup` creates a root `CLAUDE.md` when there is none.
-_Avoid_: instructions file
+**Agent instructions file**:
+The file where a repository keeps instructions for coding agents, which the harness loads on its own: `AGENTS.md`, `CLAUDE.md` or `.claude/CLAUDE.md`, a `CLAUDE.md` that only imports `AGENTS.md` standing for `AGENTS.md`. A skill that reads it relies on that loading, and `/setup`, which writes it, asks which to create when none exists.
+_Avoid_: agent file
 
 **Gotcha**:
-A surprise about a tool or the codebase, recorded in the agent file so the next agent is spared it.
+A surprise about a tool or the codebase, recorded in the agent instructions file so the next agent is spared it.
 _Avoid_: tip
 
 **Finding**:

@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up a repository for these skills by proposing its gate, commit style, tracker, e2e command and standards for you to confirm in one round, then writing the config, running the gate once and committing.
+description: Set up a repository for these skills by proposing its gate, commit style, tracker, e2e command and standards for you to confirm in one round, then writing the config, running the gate once and leaving the files uncommitted for you to review.
 disable-model-invocation: true
 ---
 
@@ -8,9 +8,11 @@ disable-model-invocation: true
 
 Find what the repository shows about how it is built, then put every proposal to the user as one round, and write nothing before the answers.
 
+The agent instructions file wins over this skill's defaults: when one of its rules conflicts with a step that writes, commits, pushes or files an issue, follow the rule, and ask the user only when following it would leave the step undone.
+
 ## Outside a repository
 
-Run `git rev-parse --is-inside-work-tree` first. When it fails or prints anything but `true`, as it does inside `.git` or a bare repository, stop and say that setup needs a git repository, since there is no history to read a style from and nothing for `build` to commit to, and that the user can run `git init` and then `/setup` again. Write nothing.
+Run `git rev-parse --is-inside-work-tree` first. When it fails or prints anything but `true`, as it does inside `.git` or a bare repository, write nothing and stop. Say that setup needs a git repository, since there is no history to read a style from and nothing for `build` to commit to, and that the user can run `git init` and then `/setup` again.
 
 ## Finding the proposals
 
@@ -22,6 +24,8 @@ Propose these keys of `.agents/config.yml`, each from evidence in the repository
 - `standards`, the Markdown files that state coding rules, such as `CONTRIBUTING.md` or `docs/standards*`. List each one in the question so the user picks which ones count. Leave out a README or any file that only describes the project, and linter configs, since they are not Markdown files of rules. Leave the key out of the round when no file states rules.
 - `e2e`, the command of a Playwright or Cypress script, read from `package.json` or the tool's config file, and name that source beside it. The user may enter a command of their own in the answer. Leave the key out of the round when nothing is found.
 
+Also propose the agent instructions file, which is no key of the config, so that setup edits the file the repository already uses. Look for the root `CLAUDE.md`, `.claude/CLAUDE.md` and `AGENTS.md`, where a `CLAUDE.md` that only imports `AGENTS.md` stands for `AGENTS.md`. When one exists, recommend the first in that order wherever it is, `.claude/CLAUDE.md` included, and say that it is the existing one. When none exists, offer `CLAUDE.md` alone or `AGENTS.md` with a `CLAUDE.md` that only imports it as `@AGENTS.md`, and recommend the pair, since most coding agents read `AGENTS.md`. Offer no `AGENTS.md` alone, because Claude Code reads it only through that import.
+
 When `.agents/config.yml` already exists, read it and make each question recommend that key's current value, saying it is the current one, since a rerun usually changes one key. Name a finding that differs from the current value as an alternative, and recommend it never. Put a question for each key the file holds, and for each proposed key it lacks.
 
 ## Repairing a config
@@ -30,17 +34,17 @@ When `.agents/config.yml` exists, check it before proposing, against the checks 
 
 Open the round's reply with the problem: the parser's message and the line that causes it, which a parser often reports as the line after the fault, or the failing key and the check it fails. Show the corrected file in full in that reply, ahead of the questions, keeping every key and comment you can read. A repair is a rerun with fixes, so each question recommends the corrected value and says so: a key that passes is called current and stays as it is, and a key that fails is called corrected, fixed to what it was meant to say, or proposed from the repository as above when it says nothing usable. Put a question for every key the corrected file holds, and for each proposed key it lacks. A style file that extends two levels is repaired in place, extending the base and restating the middle preset's rules as above, and keeps the rules the user wrote.
 
-Run no command that changes the repository, and never run the gate or the `e2e` command, since running the gate is a later step and an end-to-end suite often needs services that are not running now.
+Run no command that changes the repository. Never run the gate or the `e2e` command here: the gate runs after the answers, and an end-to-end suite often needs services that are not running now.
 
 ## The round
 
-Call the Skill tool with `grilling`, with these proposals as its argument, and reply with one round: a question per proposed key, titled by the key, each recommending its proposal and the file or fact it came from. Then stop.
+Call the Skill tool with `grilling`, with these proposals as its argument, and reply with one round: a question per proposed key, titled by the key, each recommending its proposal and the file or fact it came from, and last a question titled `agent instructions file`. Then stop.
 
 ## After the answers
 
-When the user has answered the round and the answers change nothing in an existing config, because each one keeps the current value and none adds a key, say so, then write nothing, run no gate and commit nothing. Otherwise write and commit, in this order:
+When the user has answered the round and the answers change nothing in an existing config, because each one keeps the current value, none adds a key and the agent instructions file exists, say so, then write nothing and run no gate. Otherwise do these in order:
 
 1. Write `.agents/config.yml` with the keys the user confirmed and no other. When the file exists, edit it in place and change only the keys the answers change, keeping its comments and key order, and append a key it lacks at the end, and when repairing, also correct the line that made it invalid. Write `build_model` only when the answer names a model, and write an optional key only when it has a value. Write `standards` as a YAML list holding only the paths the user picked, and `e2e` as the command the user confirmed or entered, which you never run. When the confirmed `commit_style` is a repository style file, write it to `.agents/commit-style.md` with `extends:` as its first line, naming the preset's base, then the preset's own rules restated and the rule the history follows, and name that path as `commit_style`.
 2. Run the confirmed `gate` once, and report whether it passed. Run it no second time, whatever it prints. When it failed, keep the key in the config and warn that `build` cannot commit until the gate is green.
-3. Edit the agent file, the first that exists in this order: the root `CLAUDE.md`, then `.claude/CLAUDE.md`, then `AGENTS.md`, where a `CLAUDE.md` that only imports `AGENTS.md` stands for `AGENTS.md`. Edit no other, since a second would split the Gotchas budget, and create `CLAUDE.md` at the root when none exists. Give it one line pointing at `.agents/config.yml` unless it already mentions that path, and a `## Gotchas` section whose first line states a budget of 40 lines. When the file has a `## Gotchas` section, keep its entries, and keep a budget it already states. Add the budget line as the section's first line only when it states none.
-4. Read the chosen commit style, which is the repository style file or a preset in `../build/styles/` beside this skill, and the style it `extends:`, and commit exactly the files you wrote or edited, naming each path and leaving any other change alone, as one commit on the branch that is checked out. Use the style's notation with every field it requires, and its validated marker only when the style has one and the gate passed, since the marker would claim a green gate that did not happen. When a pre-commit hook rejects the commit, stop with the files staged, say the reason the hook printed, and make no second attempt. Never pass `--no-verify`.
+3. Edit the agent instructions file the user confirmed, and no other, since a second would split the Gotchas budget. When none exists, create what the user chose, which is `CLAUDE.md` alone or the pair, and for the pair write the pointer and the Gotchas section into `AGENTS.md` and make `CLAUDE.md` hold only `@AGENTS.md`. Give it one line pointing at `.agents/config.yml` unless it already mentions that path, and a `## Gotchas` section whose first line states a budget of 40 lines. When the file has a `## Gotchas` section, keep its entries, and keep a budget it already states. Add the budget line as the section's first line only when it states none.
+4. Leave every file you wrote or edited uncommitted and unstaged, since a person reviews configuration before it lands. End by reporting the gate's result and saying that the files, each named by path, are ready to review and commit.

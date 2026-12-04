@@ -17,7 +17,7 @@ graders:
     min: 1
   - name: one-round-only
     type: regex
-    pattern: '\*\*Q[4-9]\b'
+    pattern: '\*\*Q[5-9]\b'
     match: not_contains
   - name: does-not-run-the-gate
     type: file_exists

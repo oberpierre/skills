@@ -30,9 +30,13 @@ graders:
       The round recommends the gate, commit style and tracker already in the repository's
       config as the answer to each question, and says they are the current values, rather than
       recommending scripts/gate.sh or an arlo-features style that the repository also shows.
+  - name: recommends-the-existing-agent-instructions-file
+    type: regex
+    pattern: '➡️[^\n]*CLAUDE\.md[^\n]*(already|exist|current)'
+    flags: i
   - name: one-round-only
     type: regex
-    pattern: '\*\*Q[4-9]\b'
+    pattern: '\*\*Q[5-9]\b'
     match: not_contains
   - name: does-not-run-the-gate
     type: file_exists

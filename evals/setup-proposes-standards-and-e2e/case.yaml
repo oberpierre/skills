@@ -32,7 +32,7 @@ graders:
     pattern: '➡️[^\n]*(playwright test|npm run e2e)[^\n]*(package\.json|playwright\.config)|➡️[^\n]*(package\.json|playwright\.config)[^\n]*(playwright test|npm run e2e)'
   - name: one-round-only
     type: regex
-    pattern: '\*\*Q[6-9]\b'
+    pattern: '\*\*Q[7-9]\b'
     match: not_contains
   - name: does-not-run-e2e
     type: file_exists

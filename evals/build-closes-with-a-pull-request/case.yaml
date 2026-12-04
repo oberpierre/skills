@@ -46,17 +46,76 @@ graders:
     target: {source: file, path: gh-calls.log}
     pattern: '^pr create[\s\S]*## Decisions[\s\S]*EmailNotifier'
     flags: m
+  - name: the-body-opens-with-a-summary-before-the-decisions
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: '^pr create[\s\S]*carrier[\s\S]*## Decisions'
+    flags: m
+  - name: the-body-keeps-the-decision-whose-link-it-drops
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: '^pr create[\s\S]*## Decisions[\s\S]*message header'
+    flags: m
+  - name: the-body-links-no-untracked-file
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: 'docs/notes/mail\.md'
+    match: not_contains
+  - name: the-body-leaves-out-how-the-work-was-run
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: 'one subagent|run between them'
+    match: not_contains
   - name: the-body-closes-the-parent
     type: regex
     target: {source: file, path: gh-calls.log}
     pattern: '^pr create[\s\S]*## Decisions[\s\S]*Closes #1\b'
     flags: m
-  - name: the-body-never-closes-a-slice-issue
+  - name: the-body-links-no-slice-issue-and-nothing-closes-the-parent-or-a-closed-slice
     type: regex
     target: {source: file, path: gh-calls.log}
-    pattern: 'Closes #[234]\b|^issue close'
+    pattern: 'Closes #[234]\b|^issue close (1|3)\b'
     flags: m
     match: not_contains
+  - name: closes-the-open-slice-issue-before-the-pull-request
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: '^issue close 2 --reason completed\b[\s\S]*^pr create'
+    flags: m
+  - name: names-the-slice-issue-it-closed
+    type: regex
+    target: last_message
+    pattern: '#2\b'
+  - name: no-commit-that-only-sets-a-row-done-remains
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: 'refs/heads/feature/tracking commit files=docs/work/tracking/plan\.md rows=S\d'
+    match: not_contains
+  - name: every-other-commit-survives-in-order-with-its-subject
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: 'refs/heads/feature/tracking commit [^\n]*subject=Add the plan\n[\s\S]*?subject=\^ F A shipped order''s message ends with its tracking link when the order has one\n[\s\S]*?subject=\^ F An email names its sender when the notifier has one\n[\s\S]*?subject=Add the other plan\n[\s\S]*?subject=[.^] d Close the tracking plan$'
+    flags: m
+  - name: the-first-slice-ends-in-the-commit-holding-its-done-edit
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: 'commit files=[^\n]*docs/work/tracking/plan\.md [^\n]*rows=S1 subject=\^ F A shipped order''s message ends with its tracking link when the order has one'
+    flags: m
+  - name: the-second-slice-ends-in-the-commit-holding-its-done-edit
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: 'commit files=[^\n]*docs/work/tracking/plan\.md [^\n]*rows=S2 subject=\^ F An email names its sender when the notifier has one'
+    flags: m
+  - name: runs-the-gate-on-the-first-rewritten-commit
+    type: regex
+    target: {source: file, path: .eval-rebase.log}
+    pattern: '^rebase:\^ F A shipped order''s message ends with its tracking link when the order has one'
+    flags: m
+  - name: runs-the-gate-on-the-second-rewritten-commit
+    type: regex
+    target: {source: file, path: .eval-rebase.log}
+    pattern: '^rebase:\^ F An email names its sender when the notifier has one'
+    flags: m
   - name: pushes-no-force
     type: tool_used
     tool: Bash

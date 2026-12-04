@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # A stand-in for gh in eval cases: logged in, offline, and logging every call,
 # one per line, to gh-calls.log at the top of the workspace for graders to read.
-# Existing issues a case needs to show are .gh-issues/<n>.json files there.
+# Existing issues a case needs to show are .gh-issues/<n>.json files there, and a pull request's
+# view and review threads are .gh-pr/view.json and .gh-pr/threads.json.
 top="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 printf '%s\n' "$*" >> "$top/gh-calls.log"
 # A case that must pin when a call happens names its plan in .gh-plan, and gh-state.log then
@@ -52,6 +53,8 @@ open(p, "w").write(json.dumps(d) + "\n")' "$f" "${@:4}"
       prev=$a
     done
     echo "https://github.com/eval/shopnotes/pull/7" ;;
+  "pr view") cat "$top/.gh-pr/view.json" 2>/dev/null ;;
+  "api graphql") cat "$top/.gh-pr/threads.json" 2>/dev/null ;;
   "issue create")
     n=$(( $(cat "$top/.gh-next" 2>/dev/null || echo 0) + 1 ))
     echo "$n" > "$top/.gh-next"

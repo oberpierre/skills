@@ -17,3 +17,5 @@ A shipped order's message links the carrier's tracking page.
 - `on_order_shipped` takes the tracking link as an optional keyword argument, `tracking_url`, defaulting to none, so existing callers keep working.
 - The link follows the existing sentence as ` Track it at <url>.`, and a message without a tracking link stays exactly as it is.
 - `EmailNotifier` takes an optional keyword argument, `sender`, defaulting to none.
+- Slices are built serially, one subagent each, with the gate run between them.
+- The sender goes in the message header only, as the [mail notes](docs/notes/mail.md) lay out.

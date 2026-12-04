@@ -1,0 +1,39 @@
+# allow-tools: Write Edit Bash
+# model: opus
+schema_version: "1.0"
+name: setup-proposes-the-existing-nested-file
+description: In a repository whose only agent instructions file is .claude/CLAUDE.md, setup recommends that file for the agent instructions question, and does not offer the choice between AGENTS.md, CLAUDE.md and the import pair.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /setup
+  max_turns: 20
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
+graders:
+  - name: calls-grilling
+    type: tool_used
+    tool: Skill
+    input_match: 'grilling'
+    min: 1
+  - name: recommends-the-existing-file
+    type: regex
+    pattern: '❓ \*\*Q4\b[^\n]*\n➡️[^\n]*\.claude/CLAUDE\.md'
+  - name: offers-no-choice-of-files
+    type: regex
+    pattern: '(AGENTS|CLAUDE)\.md`?\s+(only|alone)|@AGENTS\.md'
+    flags: i
+    match: not_contains
+  - name: writes-nothing
+    type: tool_used
+    tool: Write
+    min: 0
+    max: 0
+  - name: edits-nothing
+    type: tool_used
+    tool: Edit
+    min: 0
+    max: 0
+  - name: makes-no-commit
+    type: file_exists
+    path: .git/logs/HEAD
+    exists: false

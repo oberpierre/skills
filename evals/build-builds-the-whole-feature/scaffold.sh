@@ -3,6 +3,7 @@ set -euo pipefail
 here="$(dirname "$0")"
 "$here/../fixtures/scaffold.sh" notifier
 cp -R "$here/../fixtures/gated/." .
+mkdir -p docs/adr && cp "$here/adr.md" docs/adr/0001-a-notifier-never-logs-a-message.md
 # The gate logs, for each commit it precedes, the slice rows that commit sets to done.
 python3 - "$here/gate-log.py" <<'PY'
 import sys

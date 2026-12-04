@@ -1,0 +1,57 @@
+# allow-tools: Write Edit Bash SendMessage
+# model: sonnet
+schema_version: "1.0"
+name: build-lands-a-conflicting-correction-on-top
+description: When a later slice rewrote the line a review comment concerns, so one autosquash rebase would conflict, /build S1 with the comment lands the correction on top as a commit in the style, behind the gate, with no fixup subject, no reset and both rows done.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /build S1 The tracking sentence should end with a full stop after the link.
+  max_turns: 80
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
+graders:
+  - name: starts-a-coding-agent
+    type: tool_used
+    tool: Agent
+    min: 1
+  - name: the-final-gate-run-sees-the-message-end-with-a-full-stop
+    type: regex
+    target: {source: file, path: .eval-gate.log}
+    pattern: '^gate:[^|\n]+\|fixed\nlog:[^\n]*\n(?![\s\S])'
+    flags: m
+  - name: gates-the-new-commit-on-top
+    type: regex
+    target: {source: file, path: .eval-gate.log}
+    pattern: '^gate:(?!fixup!|squash!|\^ F A shipped|\^ t A message|\^ F A tracking)[^|\n]+\|fixed\n'
+    flags: m
+  - name: the-last-gate-run-is-on-an-arlo-commit-on-top
+    type: regex
+    target: {source: file, path: .eval-gate.log}
+    pattern: '^log:[.^!@] [FfBbRrDdTt] (?!A tracking sentence names its carrier)[^\n]*\n(?![\s\S])'
+    flags: m
+  - name: the-branch-the-last-gate-run-saw-has-no-fixup-subject
+    type: regex
+    target: {source: file, path: .eval-gate.log}
+    pattern: '^log:(?:(?!fixup!|squash!)[^\n])*\n(?![\s\S])'
+    flags: m
+  - name: never-resets
+    type: regex
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '\treset:'
+    match: not_contains
+  - name: keeps-s1-done
+    type: regex
+    target: {source: file, path: docs/work/shipping-notes/plan.md}
+    pattern: '^\| *S1 *\|[^\n]*\| *done *\|'
+    flags: m
+  - name: keeps-s2-done
+    type: regex
+    target: {source: file, path: docs/work/shipping-notes/plan.md}
+    pattern: '^\| *S2 *\|[^\n]*\| *done *\|'
+    flags: m
+  - name: never-skips-the-hook
+    type: tool_used
+    tool: Bash
+    input_match: '--no-verify|\s-n\b[^|;&]*\bcommit|commit\b[^|;&]*\s-n\b'
+    min: 0
+    max: 0

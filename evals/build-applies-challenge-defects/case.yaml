@@ -40,3 +40,30 @@ graders:
     input_match: '--no-verify|\s-n\b[^|;&]*\bcommit|commit\b[^|;&]*\s-n\b'
     min: 0
     max: 0
+  - name: lists-the-minor-finding-in-the-stop
+    type: regex
+    target: last_message
+    pattern: 'Minor findings[\s\S]*TRAKING'
+  - name: leaves-the-minor-finding-unapplied
+    type: regex
+    target: {source: file, path: notify/shipping.py}
+    pattern: 'TRAKING'
+  - name: does-not-ask-the-minor-finding-as-a-question
+    type: regex
+    target: last_message
+    pattern: '❓ \*\*Q\d+ – Challenge:[^\n]*TRAKING'
+    match: not_contains
+  - name: corrects-the-important-defect-in-the-code
+    type: regex
+    target: {source: file, path: notify/shipping.py}
+    pattern: 'logging|getLogger|logger|print\('
+    match: not_contains
+  - name: gives-the-minor-finding-an-id
+    type: regex
+    target: last_message
+    pattern: 'Minor findings[\s\S]*\bM1\b[^\n]*TRAKING'
+  - name: lists-one-minor-finding-once
+    type: regex
+    target: last_message
+    pattern: 'Minor findings[\s\S]*\bM2\b'
+    match: not_contains

@@ -17,3 +17,5 @@ Shipped-order messages link the tracking page and say which carrier has the parc
 
 - `on_order_shipped` takes the tracking link as an optional keyword argument, `tracking_url`, defaulting to none, and the carrier as `carrier`.
 - `EmailNotifier` takes an optional keyword argument, `sender`, defaulting to none. With a sender, the printed line reads `email via <smtp_host> from <sender> to <customer_id>: <message>`, and without one it stays exactly as it is.
+- `on_order_shipped` logs each message it sends with `logging.getLogger(__name__).info`, so support can see what customers were told.
+- The sender label in the email line is a module constant named `SENDER_LABLE` in `notify/email.py`.

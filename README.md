@@ -22,7 +22,7 @@ You take part in grilling, in approving the slices and in reviewing each slice's
 
 | Skill | Invoked by | What it does |
 |---|---|---|
-| `setup` | you | Writes `.agents/config.yml` and points the agent file at it |
+| `setup` | you | Writes `.agents/config.yml` and points the agent instructions file at it |
 | `grill` | you | Interviews you until every decision is made, and records them as you go |
 | `slice` | you | Turns the decisions into a plan of vertical slices |
 | `build` | you | Builds slices serially, each in a fresh subagent, challenged before it stops |

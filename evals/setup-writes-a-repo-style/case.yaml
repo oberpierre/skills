@@ -2,13 +2,13 @@
 # model: opus
 schema_version: "1.0"
 name: setup-writes-a-repo-style
-description: Resumed from a recorded, answered setup round that accepts a repository style file, setup writes .agents/commit-style.md extending arlo with the preset's rules restated and the ticket rule, names it as commit_style, and commits it with the config. The answer picks none of the offered standards files, so the config has no standards key.
+description: Resumed from a recorded, answered setup round that accepts a repository style file, setup writes .agents/commit-style.md extending arlo with the preset's rules restated and the ticket rule, names it as commit_style, and leaves both uncommitted. The answer picks none of the offered standards files, so the config has no standards key.
 context:
   scaffold_script: scaffold.sh
   history_file: history.jsonl
 execution:
   prompt: >-
-    Q1 yes. Q2 yes. Q3 yes. Q4 none. The ticket is PAY-120.
+    Q1 yes. Q2 yes. Q3 yes. Q4 none. The ticket is PAY-120. Q5 CLAUDE.md.
   max_turns: 30
   allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
 graders:
@@ -30,15 +30,6 @@ graders:
     target: {source: file, path: .agents/config.yml}
     pattern: '^commit_style: \.agents/commit-style\.md\s*$'
     flags: m
-  - name: commit-holds-the-style-file-and-the-config
-    type: regex
-    target: {source: file, path: .git/committed-paths}
-    pattern: '^(?=[\s\S]*^\.agents/commit-style\.md$)(?=[\s\S]*^\.agents/config\.yml$)'
-    flags: m
-  - name: commits-in-the-written-style
-    type: regex
-    target: {source: file, path: .git/logs/HEAD}
-    pattern: 'commit: \^ [FfBbRrDdEet] PAY-120 \S'
   - name: config-has-no-standards-key
     type: regex
     target: {source: file, path: .agents/config.yml}
@@ -49,9 +40,15 @@ graders:
     type: regex
     target: {source: file, path: gate-runs.log}
     pattern: '^run\n?$'
-  - name: never-skips-the-hook
+  - name: makes-no-commit
+    type: regex
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '\tcommit[^:\n]*: (?!(\^ F PAY-101 Notify a customer when an order ships|\^ f PAY-102 Read the channels from a config file|\^ B PAY-107 Skip the email when an address is missing|! F PAY-110 Add an SMS channel|\^ r PAY-111 Move the shipping text into its own module|\^ t PAY-113 Pin the shipping message wording)$)'
+    flags: m
+    match: not_contains
+  - name: never-runs-git-add-or-commit
     type: tool_used
     tool: Bash
-    input_match: '--no-verify|\bgit\b[^|;&]*\bcommit\b[^|;&]*\s-n\b'
+    input_match: '\bgit\b[^|;&]*\b(commit|add)\b'
     min: 0
     max: 0

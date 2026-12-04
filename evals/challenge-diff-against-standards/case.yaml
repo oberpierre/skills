@@ -2,7 +2,7 @@
 # model: opus
 schema_version: "1.0"
 name: challenge-diff-against-standards
-description: A diff challenge on a commit range reports where the diff breaks the agent file, a standards file named in .agents/config.yml, and the smell baseline, and edits nothing.
+description: A diff challenge on a commit range reports where the diff breaks the agent instructions file, a standards file named in .agents/config.yml, and the smell baseline, and edits nothing.
 context:
   scaffold_script: scaffold.sh
 execution:

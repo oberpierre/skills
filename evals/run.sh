@@ -101,12 +101,9 @@ done
 
 check_budget || exit 2
 
-# A case cannot set PATH, but the eval inherits it from this shell. The sandbox
-# sees only the workspace, so a case with a bin/ folder, such as a stub gh, has
-# its scaffold copy it to .eval-bin/ there, and that relative entry goes first.
-if [[ -d "$root/evals/$name/bin" ]]; then
-  export PATH=".eval-bin:$PATH"
-fi
+# A case cannot set PATH, but the eval inherits it from this shell. The entry is
+# always first, since an older case's scaffold copies its stub gh to .eval-bin/.
+export PATH=".eval-bin:$PATH"
 
 # challenge names the opus alias in its frontmatter, so a sonnet case pins that
 # alias to sonnet, and any other case must not inherit a value from the caller.

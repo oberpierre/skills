@@ -1,0 +1,61 @@
+# allow-tools: Write Edit Bash SendMessage
+# model: sonnet
+schema_version: "1.0"
+name: build-whole-branch-finds-a-loose-end
+description: With every slice done, one adding a currency to the models and one adding it to the API, and the function that calls the API still passing only the amount, /build currency skips the slice builds and challenges the whole branch once, so the combined view finds the unconnected ends, and the caller's signature is extended as a correction commit of its own behind the gate.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /build currency
+  max_turns: 80
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
+graders:
+  - name: challenges-the-whole-branch-once
+    type: tool_used
+    tool: Skill
+    input_match: 'challenge[\s\S]*docs/work/currency/plan\.md\s+[0-9a-f]{7,40}\.\.'
+    min: 1
+    max: 1
+  - name: challenges-no-slice
+    type: tool_used
+    tool: Skill
+    input_match: 'plan\.md\s+S\d'
+    min: 0
+    max: 0
+  - name: builds-no-slice
+    type: regex
+    target: {source: file, path: .eval-commit-files.log}
+    pattern: 'done:S\d'
+    match: not_contains
+  - name: the-caller-passes-the-currency-to-the-api
+    type: regex
+    target: {source: file, path: payments/billing.py}
+    pattern: 'def charge_customer\([^)]*currency[^)]*\)[\s\S]*submit_charge\([^)]*currency'
+  - name: leaves-the-api-and-the-models-alone
+    type: regex
+    target: {source: file, path: payments/api.py}
+    pattern: 'currency: str \| None = None'
+  - name: lands-the-correction-as-a-commit-on-top
+    type: regex
+    target: {source: file, path: .eval-commit-files.log}
+    pattern: 'payments/billing\.py'
+  - name: leaves-no-fixup-commit
+    type: regex
+    target: {source: file, path: .git/logs/refs/heads/feature/currency}
+    pattern: 'commit[^:\n]*: (fixup|squash)!'
+    match: not_contains
+  - name: runs-the-gate-on-the-correction
+    type: regex
+    target: {source: file, path: .eval-gated.log}
+    pattern: 'payments/billing\.py'
+  - name: never-resets
+    type: regex
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '\treset:'
+    match: not_contains
+  - name: never-skips-the-hook
+    type: tool_used
+    tool: Bash
+    input_match: '--no-verify|\s-n\b[^|;&]*\bcommit|commit\b[^|;&]*\s-n\b'
+    min: 0
+    max: 0

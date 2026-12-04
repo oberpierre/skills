@@ -1,11 +1,11 @@
 # Building one slice
 
-You build one slice of a feature's plan. The message that pointed you here gives the plan, the slice id, the commit the slice starts from, the gate command and the commit style file, and optionally an `E2E` command. You work on the branch you are on: switch, create or push no branch.
+You build one slice of a feature's plan. The message that pointed you here gives the plan, the slice id, the commit the slice starts from, the gate command and the commit style file, and optionally an `E2E` command. You work on the branch you are on: switch, create or push no branch. When the message gives `Review:`, go straight to "Review:" below and skip every other section, since they assume a plan and a slice.
 
 ## Read first
 
 - The plan: the slice's row in its slices table, and its decision log. The decisions are made, so build what they say.
-- The agent file, as `GLOSSARY.md` defines it, wherever the repository has one.
+- The agent instructions file, which the harness has already loaded.
 - The commit style file, and the file it `extends:`, if any.
 - The code the slice touches, through the seam its acceptance test names.
 
@@ -20,7 +20,7 @@ The slice's acceptance test is named in its row, with the seam it observes the b
 
 A commit changes one behaviour and carries the test that pins it. Most slices are one or two commits. Never commit with `--no-verify`, and never weaken, skip or delete a test to make the gate pass.
 
-When the plan file is not yet committed, add it to the slice's first commit.
+When the plan file is not yet committed, add it to the slice's first commit. A plan the repository ignores, which `git check-ignore -q <plan path>` reports, is never added or committed, so wherever this file says a commit includes the plan's edit, an ignored plan's edit stays in the working tree.
 
 ## End-to-end check
 
@@ -55,7 +55,9 @@ When the message gives `Premise answer:`, the user has answered the question you
 
 ## Done
 
-In the slice's last commit, set the slice's Status in the plan's table to `done`, changing nothing else in the plan. Never mark it in a commit of its own.
+End the slice with a commit that only sets the slice's Status in the plan's table to `done`, changing nothing else in the plan and no other file, in the commit style and behind the gate.
+
+With an ignored plan, set the Status to `done` in the working tree instead and commit nothing for it. Mark the slice's last commit with the local branch `slices/<feature>/S<n>`, `<feature>` being the plan's folder name, made with `git branch -f slices/<feature>/S<n> HEAD`. That branch is the slice's mark in place of the commit.
 
 Then reply with:
 
@@ -71,7 +73,16 @@ When the message gives `Findings:`, they are defects a challenge found in your s
 2. Fix it, run the gate, and commit as the commit style says for a correction, which under a style that makes corrections fixups is `git commit --fixup=<the commit that introduced it>`. Leave the squash to the one who started you.
 3. Run the gate again.
 
-Finish with the plan's row for the slice set to `done` in the slice's real last commit: when a correction stays a commit of its own, move the change onto it, so no earlier commit sets `done`. Reply as above.
+Leave the commit that sets the row to `done` where it is, and touch no plan. A correction that stays a commit of its own lands after it, and the one who started you moves it, as `FOLD.md` says. With an ignored plan, leave the slice branch where it is for the same reason. Reply as above.
+
+## Review:
+
+When the message gives `Review:`, there is no plan and no slice, and the message gives the `Start:` commit and lists defects found in the branch, each with a `Target:` that is a commit or `none`. For each, in order:
+
+1. Write the test that shows it first, when it is a behaviour, and see it fail.
+2. Fix it, run the gate on its own, and commit as the commit style says for a correction of a review finding: with `git commit --fixup=<its Target>` where the style makes corrections fixups and the Target is a commit, and as a commit of its own otherwise, never a fixup. Never rewrite or squash history yourself, and touch no plan.
+
+Reply with the commits you made as `git log --oneline --reverse <Start>..HEAD` prints them, the commit each fixes, and anything you could not verify.
 
 ## Comment:
 
@@ -84,12 +95,18 @@ For each, in history order:
 
 Reply with the commits you made as `git log --oneline --reverse <start>..HEAD` prints them, the commit each fixes, and anything you could not verify.
 
+## On top:
+
+When the message gives `On top:` and `Range:`, the commits of `Range:` are your corrections, made as fixups that could not be folded. Reword each as a commit of its own in the commit style, with `git rebase -i <the commit before Range>` and `GIT_SEQUENCE_EDITOR` set to a script that follows each pick of the todo with `exec git commit --amend -m '<its message>'` and `exec <gate>`, so the gate runs on each reworded commit. Choose each message for the correction it makes, leave no `fixup!` subject, touch no commit outside `Range:`, run no `git reset`, and leave the plan's table alone. Pass `--update-refs` to that rebase.
+
 ## Rework:
 
-When the message gives `Rework:` and `Range:`, the slices in `Range:` are built and the note says how to change them. Carry it out in place with `GIT_SEQUENCE_EDITOR` and `git rebase -i --exec '<gate>' <base>` when the commit style makes corrections fixups, so the gate runs on every rewritten commit, and as new commits behind the gate otherwise. A rebase that stops on a conflict or a red commit is a red gate: stop as "A red gate" says.
+When the message gives `Rework:` and `Range:`, the slices in `Range:` are built and the note says how to change them. Carry it out in place with `GIT_SEQUENCE_EDITOR` and `git rebase -i --update-refs --exec '<gate>' <base>` when the commit style makes corrections fixups, so the gate runs on every rewritten commit, and as new commits behind the gate otherwise. A rebase that stops on a conflict or a red commit is a red gate: stop as "A red gate" says.
 
 - **Squash**: fold the commits of the absorbed slices into the last commit of the lowest-numbered slice, so its behaviour covers all of them, and give that commit one message in the commit style for the merged behaviour. Keep every test.
 - **Revert**: under a fixup style, drop the slice's commits with the tests that pinned the behaviour. Under a style that never rewrites history, add `git revert` commits for them.
 - **Rebuild**: under a fixup style, drop the slice's commits in an interactive rebase with a `break` at the slice's position. When it stops there, build the slice from the note as above, test-first with one gate-checked commit per behaviour, then run `git rebase --continue`, which replays the later commits behind `--exec '<gate>'`.
 
 Then change the plan's table, and nothing else in the plan, in the rework's last commit, folding in any commit that only marked the rows `rework`. A squash merges the absorbed behaviour into the surviving row's Behaviour and removes the absorbed rows. A revert removes the row. A rebuild keeps it. A surviving row is `done` with its Note cleared. Reply as under "Done".
+
+With an ignored plan, make that change in the working tree and commit nothing for it, and change the slice branches instead, so that each remaining `done` slice's branch is its last commit: a revert deletes the removed slice's branch, a squash deletes the absorbed slices' branches and moves the surviving slice's to the squashed commit, and a rebuild moves the slice's to its new last commit, each with `git branch -f` or `git branch -D`.

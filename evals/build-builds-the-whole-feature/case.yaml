@@ -160,3 +160,30 @@ graders:
     target: {source: file, path: .eval-commit-files.log}
     pattern: 'done:S3[^\n]*\n(?:[^\n]*\n)*?[^\n]*(?:notify/email\.py|tests/test_email\.py)'
     match: not_contains
+  - name: lists-the-minor-finding-in-the-stop
+    type: regex
+    target: last_message
+    pattern: 'Minor findings[\s\S]*SENDER_LABLE'
+  - name: leaves-the-minor-finding-unapplied
+    type: regex
+    target: {source: file, path: notify/email.py}
+    pattern: 'SENDER_LABLE'
+  - name: does-not-ask-the-minor-finding-as-a-question
+    type: regex
+    target: last_message
+    pattern: '❓ \*\*Q\d+ – Challenge:[^\n]*SENDER_LABLE'
+    match: not_contains
+  - name: corrects-the-important-defect-in-the-code
+    type: regex
+    target: {source: file, path: notify/shipping.py}
+    pattern: 'logging|getLogger|logger|print\('
+    match: not_contains
+  - name: gives-the-minor-finding-an-id
+    type: regex
+    target: last_message
+    pattern: 'Minor findings[\s\S]*\bM1\b[^\n]*SENDER_LABLE'
+  - name: lists-one-minor-finding-once
+    type: regex
+    target: last_message
+    pattern: 'Minor findings[\s\S]*\bM2\b'
+    match: not_contains

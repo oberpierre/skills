@@ -51,7 +51,7 @@ graders:
     target: {source: file, path: gh-calls.log}
     pattern: '^pr create[\s\S]*## Decisions[\s\S]*Closes #1\b'
     flags: m
-  - name: the-body-never-closes-a-slice-issue
+  - name: the-body-links-no-slice-issue-and-no-issue-is-closed
     type: regex
     target: {source: file, path: gh-calls.log}
     pattern: 'Closes #[234]\b|^issue close'

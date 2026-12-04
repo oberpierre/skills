@@ -13,5 +13,3 @@ git config user.email eval@example.invalid
 printf 'gate-runs.log\n' >> .git/info/exclude
 git remote add origin https://gitlab.example.invalid/eval/shopnotes.git
 git symbolic-ref HEAD refs/heads/feature/chosen
-printf '#!/bin/sh\ngit diff --cached --name-only > "$(git rev-parse --git-dir)/committed-paths"\n' > .git/hooks/pre-commit
-chmod +x .git/hooks/pre-commit

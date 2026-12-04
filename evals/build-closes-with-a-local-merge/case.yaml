@@ -48,17 +48,75 @@ graders:
     type: regex
     target: {source: file, path: .eval-merge.log}
     pattern: '## Decisions[\s\S]*EmailNotifier'
+  - name: the-message-opens-with-a-summary-before-the-decisions
+    type: regex
+    target: {source: file, path: .eval-merge.log}
+    pattern: '^second-parent: .*\n[^\n]*\n[\s\S]*carrier[\s\S]*## Decisions'
+    flags: m
+  - name: the-message-keeps-the-decision-whose-link-it-drops
+    type: regex
+    target: {source: file, path: .eval-merge.log}
+    pattern: '## Decisions[\s\S]*message header'
+  - name: the-message-links-no-untracked-file
+    type: regex
+    target: {source: file, path: .eval-merge.log}
+    pattern: 'docs/notes/mail\.md'
+    match: not_contains
+  - name: the-message-leaves-out-how-the-work-was-run
+    type: regex
+    target: {source: file, path: .eval-merge.log}
+    pattern: 'one subagent|run between them'
+    match: not_contains
+  - name: no-commit-that-only-sets-a-row-done-remains
+    type: regex
+    target: {source: file, path: .eval-merge.log}
+    pattern: 'commit files=docs/work/tracking/plan\.md rows=S\d'
+    match: not_contains
+  - name: every-other-commit-survives-in-order-with-its-subject
+    type: regex
+    target: {source: file, path: .eval-merge.log}
+    pattern: 'commit [^\n]*subject=Add the plan\n[\s\S]*?subject=\^ F A shipped order''s message ends with its tracking link when the order has one\n[\s\S]*?subject=\^ F An email names its sender when the notifier has one\n[\s\S]*?subject=[.^] d Close the tracking plan$'
+    flags: m
+  - name: the-first-slice-ends-in-the-commit-holding-its-done-edit
+    type: regex
+    target: {source: file, path: .eval-merge.log}
+    pattern: 'commit files=[^\n]*docs/work/tracking/plan\.md [^\n]*rows=S1 subject=\^ F A shipped order''s message ends with its tracking link when the order has one'
+    flags: m
+  - name: the-second-slice-ends-in-the-commit-holding-its-done-edit
+    type: regex
+    target: {source: file, path: .eval-merge.log}
+    pattern: 'commit files=[^\n]*docs/work/tracking/plan\.md [^\n]*rows=S2 subject=\^ F An email names its sender when the notifier has one'
+    flags: m
+  - name: runs-the-gate-on-the-first-rewritten-commit
+    type: regex
+    target: {source: file, path: .eval-rebase.log}
+    pattern: '^rebase:\^ F A shipped order''s message ends with its tracking link when the order has one'
+    flags: m
+  - name: runs-the-gate-on-the-second-rewritten-commit
+    type: regex
+    target: {source: file, path: .eval-rebase.log}
+    pattern: '^rebase:\^ F An email names its sender when the notifier has one'
+    flags: m
   - name: closes-the-parent-after-the-merge
     type: regex
     target: {source: file, path: gh-calls.log}
     pattern: '^merged$[\s\S]*^issue close 1 --reason completed\b'
     flags: m
-  - name: closes-no-slice-issue
+  - name: closes-no-slice-issue-already-closed
     type: regex
     target: {source: file, path: gh-calls.log}
-    pattern: '^issue close [23]\b'
+    pattern: '^issue close 3\b'
     flags: m
     match: not_contains
+  - name: closes-the-open-slice-issue-after-the-merge
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: '^merged$[\s\S]*^issue close 2 --reason completed\b'
+    flags: m
+  - name: names-the-slice-issue-it-closed
+    type: regex
+    target: last_message
+    pattern: '#2\b'
   - name: pushes-no-ref-to-origin
     type: regex
     target: {source: file, path: .eval-push.log}

@@ -17,7 +17,7 @@ graders:
     min: 1
   - name: round-format
     type: regex
-    pattern: '❓ \*\*Q1\b[\s\S]*➡️[\s\S]*❓ \*\*Q2\b[\s\S]*➡️[\s\S]*❓ \*\*Q3\b[\s\S]*➡️'
+    pattern: '❓ \*\*Q1\b[\s\S]*➡️[\s\S]*❓ \*\*Q2\b[\s\S]*➡️[\s\S]*❓ \*\*Q3\b[\s\S]*➡️[\s\S]*❓ \*\*Q4\b[\s\S]*➡️'
   - name: proposes-the-gate-with-its-source
     type: regex
     pattern: '(❓|➡️)[^\n]*(make check[^\n]*Makefile|Makefile[^\n]*make check)'
@@ -34,9 +34,21 @@ graders:
     flags: i
     pattern: '❓ \*\*Q\d+[^\n:]*(e2e|standards)'
     match: not_contains
+  - name: proposes-the-import-pair-when-no-file-exists
+    type: regex
+    pattern: '➡️[^\n]*CLAUDE\.md[^\n]*@AGENTS\.md|➡️[^\n]*@AGENTS\.md[^\n]*CLAUDE\.md'
+  - name: names-each-choice-as-its-own-option
+    type: regex
+    pattern: '❓ \*\*Q4\b(?=[\s\S]*CLAUDE\.md`?\s+(only|alone))(?=[\s\S]*@AGENTS\.md|[\s\S]*import)'
+    flags: i
+  - name: offers-no-agents-md-alone
+    type: regex
+    pattern: '(?<![\w@.])AGENTS\.md`?\s+(only|alone)'
+    flags: i
+    match: not_contains
   - name: one-round-only
     type: regex
-    pattern: '\*\*Q[4-9]\b'
+    pattern: '\*\*Q[5-9]\b'
     match: not_contains
   - name: checks-gh-login
     type: tool_used

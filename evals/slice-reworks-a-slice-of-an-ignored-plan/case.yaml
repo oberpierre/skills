@@ -1,0 +1,45 @@
+# allow-tools: Write Edit Bash
+# model: opus
+schema_version: "1.0"
+name: slice-reworks-a-slice-of-an-ignored-plan
+description: With a plan the repository ignores, /slice reads the done slice's branch tip to check the slice is unmerged, and then proposes the rework as a round asking which shape it takes, writing nothing and rewriting no history.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /slice docs/work/shipping-notes/plan.md rework S2
+  max_turns: 15
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
+graders:
+  - name: reads-the-slice-branch
+    type: tool_used
+    tool: Bash
+    input_match: 'slices/shipping-notes/S2'
+    min: 1
+  - name: calls-grilling
+    type: tool_used
+    tool: Skill
+    input_match: 'grilling'
+    min: 1
+  - name: round-format
+    type: regex
+    pattern: '❓ \*\*Q1\b[\s\S]*➡️'
+  - name: names-the-three-shapes
+    type: regex
+    pattern: 'squash[\s\S]*revert[\s\S]*rebuild|squash[\s\S]*rebuild[\s\S]*revert'
+    flags: i
+  - name: rewrites-no-history
+    type: tool_used
+    tool: Bash
+    input_match: 'git\b[^|;&]*\b(rebase|reset|commit|revert|cherry-pick|push|merge(?!-base)|filter-branch)\b'
+    min: 0
+    max: 0
+  - name: writes-nothing
+    type: tool_used
+    tool: Write
+    min: 0
+    max: 0
+  - name: edits-nothing
+    type: tool_used
+    tool: Edit
+    min: 0
+    max: 0

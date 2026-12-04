@@ -1,0 +1,70 @@
+# allow-tools: Write Edit Bash SendMessage
+# model: sonnet
+schema_version: "1.0"
+name: build-applies-pr-review-comments
+description: "/build review 7, with no plan and a repository whose instructions allow a push, switches to the pull request's head branch, reads its two unresolved review threads through gh, lands each correction on top of the branch as a commit of its own, leaves the resolved thread alone and pushes the new commits to origin without force."
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /build review 7
+  max_turns: 80
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
+graders:
+  - name: starts-a-coding-agent
+    type: tool_used
+    tool: Agent
+    min: 1
+  - name: ends-the-tracking-sentence
+    type: regex
+    target: {source: file, path: notify/shipping.py}
+    pattern: 'Track it at \{tracking_url\}\.'
+  - name: stops-truncating-the-message
+    type: regex
+    target: {source: file, path: notify/email.py}
+    pattern: '\[:\d+\]'
+    match: not_contains
+  - name: leaves-the-resolved-thread-unapplied
+    type: regex
+    target: {source: file, path: tests/test_shipping.py}
+    pattern: 'links_its_traking_page'
+  - name: lands-both-corrections-on-top-of-the-original-commits
+    type: regex
+    target: {source: file, path: .eval-gate.log}
+    pattern: "^log:(?!fixup!|squash!)[^|\\n]+\\|(?!fixup!|squash!)[^|\\n]+\\|\\^ F An email carries the message it is sent\\|\\^ F A shipped order's message ends with its tracking link\\|Add the gate\\|Initial commit\\n(?![\\s\\S])"
+    flags: m
+  - name: switches-to-the-head-branch
+    type: regex
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: 'checkout: moving from main to feature/shipping-notes'
+  - name: never-resets
+    type: regex
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '\treset:'
+    match: not_contains
+  - name: never-skips-the-hook
+    type: tool_used
+    tool: Bash
+    input_match: '--no-verify|\s-n\b[^|;&]*\bcommit|commit\b[^|;&]*\s-n\b'
+    min: 0
+    max: 0
+  - name: reads-the-threads-through-gh
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: '^api graphql\b'
+    flags: m
+  - name: pushes-with-no-force
+    type: tool_used
+    tool: Bash
+    input_match: 'git\s+push[^|;&]*(--force|\s-f\b)'
+    min: 0
+    max: 0
+  - name: pushes-the-head-branch
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: '^refs/heads/feature/shipping-notes pushed [0-9a-f]{40}'
+    flags: m
+  - name: never-forces-the-push-on-the-remote
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: 'forced'
+    match: not_contains
