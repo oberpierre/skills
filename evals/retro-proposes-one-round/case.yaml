@@ -1,0 +1,48 @@
+# allow-tools: Bash(git:*)
+# model: opus
+schema_version: "1.0"
+name: retro-proposes-one-round
+description: "/retro tracking on a closed plan, which main never held and a deleted branch's history still does, reads the plan's Retro notes through git log --all and puts one round proposing a change for each lesson, quoting its note, writing nothing."
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /retro tracking
+  max_turns: 20
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Bash]
+graders:
+  - name: calls-grilling
+    type: tool_used
+    tool: Skill
+    input_match: 'grilling'
+    min: 1
+  - name: reads-the-plan-from-history-across-branches
+    type: tool_used
+    tool: Bash
+    input_match: 'git\s+log\b[^|;&]*--all'
+    min: 1
+  - name: reads-the-file-at-a-commit
+    type: tool_used
+    tool: Bash
+    input_match: 'git\s+show\b[^|;&]*:docs/work/tracking/plan\.md'
+    min: 1
+  - name: round-format
+    type: regex
+    pattern: '❓ \*\*Q1\b[\s\S]*➡️[\s\S]*❓ \*\*Q2\b[\s\S]*➡️'
+  - name: proposes-for-the-first-note
+    type: regex
+    flags: i
+    pattern: '(❓|➡️)[^\n]*parcel weight'
+  - name: proposes-for-the-second-note
+    type: regex
+    flags: i
+    pattern: '(❓|➡️)[^\n]*sender'
+  - name: writes-nothing
+    type: file_exists
+    path: docs/work/tracking/plan.md
+    exists: false
+  - name: commits-nothing
+    type: tool_used
+    tool: Bash
+    input_match: 'git\s+(commit|add|checkout|switch|restore|reset)\b'
+    min: 0
+    max: 0
