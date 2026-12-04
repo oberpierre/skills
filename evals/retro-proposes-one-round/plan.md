@@ -26,3 +26,5 @@ A shipped order's message links the carrier's tracking page.
 - S2 assumed a sender, and the courier code made it optional.
 - S1 lost a round to the notifier clock, which reads UTC while the fixtures assume local time.
 - S1 passed the gate on a stray local module shadowing the standard library, which an isolated interpreter would have ignored.
+- S2 shipped a notifier whose sender field and docs disagreed, which a lint rule comparing the two would have caught.
+- `build` let S2 start before its acceptance test's seam was named, which the skills should have refused.

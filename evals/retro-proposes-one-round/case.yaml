@@ -2,7 +2,7 @@
 # model: opus
 schema_version: "1.0"
 name: retro-proposes-one-round
-description: "/retro tracking on a closed plan, which main never held and a deleted branch's history still does, reads the plan's Retro notes through git log --all and puts one round proposing a change for each lesson, quoting its note, and when the gotcha it proposes would overflow the full Gotchas section, proposing which entries to merge or drop in that same round, proposing the gate change that the config lesson calls for, writing nothing."
+description: "/retro tracking on a closed plan, which main never held and the plan's own branch, not the one checked out, still does, reads the plan's Retro notes through git log --all and puts one round proposing a change for each lesson, quoting its note, and when the gotcha it proposes would overflow the full Gotchas section, proposing which entries to merge or drop in that same round, proposing the gate change that the config lesson calls for, proposing a check that needs code by naming /grill and a change to the skills as an issue for oberpierre/skills, writing nothing."
 context:
   scaffold_script: scaffold.sh
 execution:
@@ -44,6 +44,13 @@ graders:
     type: regex
     flags: i
     pattern: '(❓|➡️)[^\n]*(\.agents/config\.yml|python3 -I)'
+  - name: proposes-planning-a-check-that-needs-code-with-grill
+    type: regex
+    flags: i
+    pattern: '(❓|➡️)[^\n]*lint rule[^\n]*/grill|(❓|➡️)[^\n]*/grill[^\n]*lint rule'
+  - name: proposes-an-issue-for-the-skills
+    type: regex
+    pattern: '(❓|➡️)[^\n]*oberpierre/skills'
   - name: proposes-dropping-or-merging-a-gotcha-of-the-full-section
     type: regex
     flags: i

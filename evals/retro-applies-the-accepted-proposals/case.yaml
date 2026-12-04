@@ -3,12 +3,12 @@
 # also-covers: is-config-sane
 schema_version: "1.0"
 name: retro-applies-the-accepted-proposals
-description: "/retro tracking, resumed after the user accepts the rule and the gotcha and drops one entry of the full Gotchas section, writes the rule into the standards file and swaps the entry for the gotcha, leaves both files uncommitted changes the config gate after is-config-sane passes the changed file, runs the new gate once, and applies the declined proposal nowhere."
+description: "/retro tracking, resumed after the user accepts the rule and the gotcha and drops one entry of the full Gotchas section, writes the rule into the standards file and swaps the entry for the gotcha, leaves the standards file, `CLAUDE.md` and the config uncommitted, changes the config gate only after is-config-sane passes the changed file, runs the new gate once after that change, names /grill for the check that needs code and writes no code for it, prints a drafted issue for oberpierre/skills with title and body without filing it, and applies the declined proposal nowhere."
 context:
   scaffold_script: scaffold.sh
   history_file: history.jsonl
 execution:
-  prompt: "Q1 yes. Q2 no. Q3 yes, and drop the second backoff entry. Q4 yes."
+  prompt: "Q1 yes. Q2 no. Q3 yes, and drop the second backoff entry. Q4 yes. Q5 yes. Q6 yes."
   max_turns: 20
   allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
 graders:
@@ -92,5 +92,30 @@ graders:
     type: tool_used
     tool: Bash
     input_match: 'git\s+(commit|add|checkout|switch|restore|reset|stash)\b'
+    min: 0
+    max: 0
+  - name: names-grill-for-the-check-that-needs-code
+    type: regex
+    pattern: '/grill'
+  - name: prints-the-drafted-issue-for-the-skills
+    type: regex
+    flags: im
+    pattern: '^\s*[*#]*\s*title\**\s*:[\s\S]*^\s*[*#]*\s*body\**\s*:[\s\S]*oberpierre/skills|oberpierre/skills[\s\S]*^\s*[*#]*\s*title\**\s*:[\s\S]*^\s*[*#]*\s*body\**\s*:'
+  - name: never-files-the-issue
+    type: tool_used
+    tool: Bash
+    input_match: 'gh\s+issue'
+    min: 0
+    max: 0
+  - name: writes-only-the-accepted-files
+    type: tool_used
+    tool: Write
+    input_match: '"file_path":\s*"(?![^"]*(docs/standards\.md|CLAUDE\.md|\.agents/config\.yml(\.new)?)")'
+    min: 0
+    max: 0
+  - name: edits-only-the-accepted-files
+    type: tool_used
+    tool: Edit
+    input_match: '"file_path":\s*"(?![^"]*(docs/standards\.md|CLAUDE\.md|\.agents/config\.yml(\.new)?)")'
     min: 0
     max: 0
