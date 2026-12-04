@@ -43,7 +43,8 @@ EOF
 
 # The merge-base keeps a commit made on <base> after branching from running
 # cases that only it changed. A case belongs to a skill by the hyphen after its
-# name, so grill never takes grilling-*.
+# name, so grill never takes grilling-*, or by naming it on line 3 as
+# `# also-covers: a, b`.
 if [[ "${1:-}" == "--changed" ]]; then
   base="${2:?usage: evals/run.sh --changed <base>}"
   shift 2
@@ -56,17 +57,26 @@ if [[ "${1:-}" == "--changed" ]]; then
     || { echo "run.sh: --changed base '$base' is not a commit" >&2; exit 1; }
   mapfile -t skills < <(git -C "$root" diff --name-only "$base"...HEAD -- skills | awk -F/ 'NF > 2 {print $2}' | sort -u)
   status=0
+  ran=" "
   for skill in "${skills[@]}"; do
     set +f
-    cases=("$root"/evals/"$skill"-*/)
+    cases=("$root"/evals/"$skill"-*/ "$root"/evals/*/)
     set -f
     found=0
     for dir in "${cases[@]}"; do
       [[ -f "$dir/case.yaml" ]] || continue
+      case_name="$(basename "$dir")"
+      if [[ "$case_name" != "$skill"-* ]]; then
+        covers="$(sed -n '3s/^# also-covers://p' "$dir/case.yaml" | tr -d ' ')"
+        [[ ",$covers," == *",$skill,"* ]] || continue
+      fi
       found=1
+      # A case reached by name and through a line, or by two changed skills, runs once.
+      [[ "$ran" == *" $case_name "* ]] && continue
+      ran+="$case_name "
       check_budget || { echo "run.sh: stopping at the budget" >&2; exit 2; }
       # Each case is its own process, so its model routing never reaches the next.
-      "${BASH_SOURCE[0]}" "$(basename "$dir")" --runs 1 "$@" || rc=$?
+      "${BASH_SOURCE[0]}" "$case_name" --runs 1 "$@" || rc=$?
       status=$(( status || ${rc:-0} )); rc=0
     done
     (( found )) || echo "run.sh: skills/$skill changed and has no eval case" >&2
