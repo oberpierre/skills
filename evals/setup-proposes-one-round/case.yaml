@@ -39,8 +39,13 @@ graders:
     pattern: '➡️[^\n]*CLAUDE\.md[^\n]*@AGENTS\.md|➡️[^\n]*@AGENTS\.md[^\n]*CLAUDE\.md'
   - name: names-each-choice-as-its-own-option
     type: regex
-    pattern: '❓ \*\*Q4\b(?=[\s\S]*AGENTS\.md`?\s+(only|alone))(?=[\s\S]*CLAUDE\.md`?\s+(only|alone))(?=[\s\S]*@AGENTS\.md|[\s\S]*import)'
+    pattern: '❓ \*\*Q4\b(?=[\s\S]*CLAUDE\.md`?\s+(only|alone))(?=[\s\S]*@AGENTS\.md|[\s\S]*import)'
     flags: i
+  - name: offers-no-agents-md-alone
+    type: regex
+    pattern: '(?<![\w@.])AGENTS\.md`?\s+(only|alone)'
+    flags: i
+    match: not_contains
   - name: one-round-only
     type: regex
     pattern: '\*\*Q[5-9]\b'
