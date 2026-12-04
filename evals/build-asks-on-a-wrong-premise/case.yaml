@@ -53,6 +53,11 @@ graders:
     type: tool_used
     tool: Agent
     min: 1
+  - name: appends-the-missed-question-to-the-plans-retro-notes
+    type: regex
+    target: {source: file, path: docs/work/order-numbers/plan.md}
+    pattern: '^## Retro notes\n(?:\n)?(?:- [^\n]*\n)*- (?!For retro:)[^\n]*(order_id|Recorder)'
+    flags: im
   - name: commits-nothing
     type: regex
     target: {source: file, path: .git/logs/HEAD}

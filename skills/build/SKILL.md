@@ -59,7 +59,7 @@ Then land the corrections as `FOLD.md` says, with `<start>` as `<base>`.
 
 When the agent's report starts with `Question:`, it needs a choice the plan does not make, and it has committed nothing for that behaviour. Do not answer it yourself. Put the question to the user as a round, calling the Skill tool with `grilling`, with the agent's recommendation as the recommended answer. Write the answer into the plan's decision log, leaving the edit uncommitted, and resume the same agent with SendMessage as `Answer:` followed by the question and the answer, with the instruction to read `Answer:` in `SLICE.md`. When the answer changes a slice's behaviour, stop and name `/slice` instead.
 
-Start the message that holds a round, for a question or for a wrong premise below, with a line that starts `For retro:` and names the question the planning missed, ahead of `Q1`, because the round ends your turn and nothing you write after it is read as your report.
+Start the message that holds a round, for a question or for a wrong premise below, with a line that starts `For retro:` and names the question the planning missed, ahead of `Q1`, because the round ends your turn and nothing you write after it is read as your report. Append that same text, without the `For retro:` prefix, as a `- ` line under a `## Retro notes` heading at the end of the plan, creating the heading when the plan has none, and leave the edit uncommitted so that it lands in the coding agent's next commit.
 
 ## When the gate stays red
 
