@@ -10,11 +10,13 @@ Switch to `headRefName` with `git switch` unless you are on it, and stop when th
 
 ## Read the threads
 
-Run the command below, and keep each thread whose `isResolved` is false. A thread's `path` and `line` say where it points, `line` being null for an outdated one, and its first comment says what the reviewer wants.
+Run the command below, whose `--paginate` follows `reviewThreads` page by page and prints one JSON object per page, and keep each thread whose `isResolved` is false. A thread's `path` and `line` say where it points, `line` being null for an outdated one, and its first comment says what the reviewer wants.
 
 ```
-gh api graphql -F owner='{owner}' -F repo='{repo}' -F number=<PR> -f query='query($owner:String!,$repo:String!,$number:Int!){repository(owner:$owner,name:$repo){pullRequest(number:$number){reviewThreads(first:100){nodes{isResolved isOutdated path line comments(first:20){nodes{author{login} body}}}}}}}'
+gh api graphql --paginate -F owner='{owner}' -F repo='{repo}' -F number=<PR> -f query='query($owner:String!,$repo:String!,$number:Int!,$endCursor:String){repository(owner:$owner,name:$repo){pullRequest(number:$number){reviewThreads(first:100,after:$endCursor){pageInfo{hasNextPage endCursor} nodes{isResolved isOutdated path line comments(first:20){pageInfo{hasNextPage} nodes{author{login} body}}}}}}}'
 ```
+
+When a kept thread's `comments` has `hasNextPage` true, stop and say so, since its later replies may already answer it.
 
 Skip a kept thread that is already answered, since no thread is resolved here: one this conversation corrected on an earlier run, and one whose request the code at its `path` already meets, which you check by reading it. List each skipped thread in the report as already answered. Sort each remaining thread, whether a human or a review bot wrote it:
 

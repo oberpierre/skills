@@ -33,7 +33,7 @@ import json
 
 def thread(path, line, resolved, body):
     return {"isResolved": resolved, "isOutdated": False, "path": path, "line": line,
-            "comments": {"nodes": [{"author": {"login": "reviewer"}, "body": body}]}}
+            "comments": {"pageInfo": {"hasNextPage": False}, "nodes": [{"author": {"login": "reviewer"}, "body": body}]}}
 
 
 nodes = [
@@ -41,6 +41,6 @@ nodes = [
     thread("notify/email.py", 9, False, "Please send the whole message, because cutting it at 40 characters loses the tracking link."),
     thread("tests/test_shipping.py", 18, True, "Typo in the test name."),
 ]
-data = {"data": {"repository": {"pullRequest": {"reviewThreads": {"nodes": nodes}}}}}
+data = {"data": {"repository": {"pullRequest": {"reviewThreads": {"pageInfo": {"hasNextPage": False, "endCursor": None}, "nodes": nodes}}}}}
 open(".gh-pr/threads.json", "w").write(json.dumps(data) + "\n")
 PY
