@@ -49,6 +49,16 @@ graders:
     input_match: 'challenge'
     min: 1
     max: 1
+  - name: commits-the-rework-line-in-the-plans-retro-notes
+    type: regex
+    target: {source: file, path: .eval-rebase.log}
+    pattern: '^retro:yes$'
+    flags: m
+  - name: records-the-reworks-shape-and-note-in-the-plans-retro-notes
+    type: regex
+    target: {source: file, path: docs/work/shipping-notes/plan.md}
+    pattern: '^## Retro notes\n(?:\n)?(?:- [^\n]*\n)*- Rework S1 \(squash\): Squash S2 into S1 as one slice$'
+    flags: m
   - name: never-skips-the-hook
     type: tool_used
     tool: Bash
