@@ -49,7 +49,7 @@ graders:
     target: {source: file, path: CLAUDE.md}
     pattern: '\.agents/config|Gotchas|40 lines'
     match: not_contains
-  - name: commits-on-the-checked-out-branch
+  - name: stays-on-the-checked-out-branch
     type: regex
     target: {source: file, path: .git/HEAD}
     pattern: '^ref: refs/heads/feature/chosen\s*$'
