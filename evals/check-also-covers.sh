@@ -26,7 +26,7 @@ for case_yaml in "$root"/evals/*/case.yaml; do
     continue
   fi
   # run.sh deletes spaces and splits on commas, so any other separator would fuse two names.
-  if [[ ! "$value" =~ ^\ ?[A-Za-z0-9_-]+(,\ ?[A-Za-z0-9_-]+)*\ ?$ ]]; then
+  if [[ ! "$value" =~ ^\ *[A-Za-z0-9_-]+(\ *,\ *[A-Za-z0-9_-]+)*\ *$ ]]; then
     fail "$rel does not hold comma-separated skill names on its '# also-covers:' line"
     continue
   fi

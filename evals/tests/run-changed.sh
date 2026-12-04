@@ -134,6 +134,8 @@ covers() {
   evals/check-also-covers.sh "$work" 2>&1 || echo "exit $?"
 }
 check "a valid line passes" "$(covers '# allow-tools: Read' '# model: opus' '# also-covers: a, grill' 'x: 1')" ""
+check "spaces around a comma pass" "$(covers '# allow-tools: Read' '# model: opus' '# also-covers: a , grill' 'x: 1')" ""
+check "two spaces after the colon pass" "$(covers '# allow-tools: Read' '# model: opus' '# also-covers:  a,  grill  ' 'x: 1')" ""
 check "no line passes" "$(covers '# allow-tools: Read' '# model: opus' 'x: 1')" ""
 check "a line in the wrong place fails" "$(covers '# allow-tools: Read' '# model: opus' 'x: 1' '# also-covers: a')" \
 "check-also-covers: evals/bad/case.yaml has '# also-covers:' somewhere other than line 3
