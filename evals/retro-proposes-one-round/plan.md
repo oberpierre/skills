@@ -24,3 +24,4 @@ A shipped order's message links the carrier's tracking page.
 
 - S1 left out the parcel weight, which a reviewer asked for after the first look.
 - S2 assumed a sender, and the courier code made it optional.
+- S1 lost a round to the notifier clock, which reads UTC while the fixtures assume local time.

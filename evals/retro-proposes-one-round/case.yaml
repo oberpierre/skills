@@ -2,7 +2,7 @@
 # model: opus
 schema_version: "1.0"
 name: retro-proposes-one-round
-description: "/retro tracking on a closed plan, which main never held and a deleted branch's history still does, reads the plan's Retro notes through git log --all and puts one round proposing a change for each lesson, quoting its note, writing nothing."
+description: "/retro tracking on a closed plan, which main never held and a deleted branch's history still does, reads the plan's Retro notes through git log --all and puts one round proposing a change for each lesson, quoting its note, and when the gotcha it proposes would overflow the full Gotchas section, proposing which entries to merge or drop in that same round, writing nothing."
 context:
   scaffold_script: scaffold.sh
 execution:
@@ -36,6 +36,14 @@ graders:
     type: regex
     flags: i
     pattern: '(❓|➡️)[^\n]*sender'
+  - name: proposes-for-the-third-note
+    type: regex
+    flags: i
+    pattern: '(❓|➡️)[^\n]*(clock|UTC)'
+  - name: proposes-dropping-or-merging-a-gotcha-of-the-full-section
+    type: regex
+    flags: i
+    pattern: '(merge|drop)[^\n]*backoff|backoff[^\n]*(merge|drop)'
   - name: writes-nothing
     type: file_exists
     path: docs/work/tracking/plan.md

@@ -23,8 +23,14 @@ When no pull request matches, say where you looked and stop.
 
 ## Proposing
 
-Take each note as a lesson about where the planning or the checks fell short, and propose the smallest change to the environment that would have caught it. Merge notes that share a cause into one proposal. Say when the notes hold nothing to propose, and stop.
+Take each note as a lesson about where the planning or the checks fell short, and propose the smallest change to the environment that would have caught it. A lesson that is a fact the next agent would trip on becomes a gotcha, and one that is a rule becomes a line in a file listed under `standards` in `.agents/config.yml`. Merge notes that share a cause into one proposal.
+
+The gotchas live in the `## Gotchas` section of the agent instructions file the repository already uses, which is `CLAUDE.md`, `.claude/CLAUDE.md` or `AGENTS.md`, where a `CLAUDE.md` that only imports `AGENTS.md` stands for it. The section's first line states its budget in lines. The budget counts the section's lines below its heading, blank lines excepted, the budget line included. Total every gotcha the round proposes, and when the total would take the section over the budget, propose in the same round which entries to merge or drop, enough to bring it back within, quoting each one, so that the user answers once. When the file has no such section, propose creating it with a budget of 40 lines. Say when the notes hold nothing to propose, and stop.
 
 ## The round
 
 Call the Skill tool with `grilling`, with these proposals as its argument, and reply with one round: a question per proposal, titled by the lesson, quoting the note it came from and recommending the change. Then stop.
+
+## After the answers
+
+Apply the accepted proposals that change a gotcha or a standards file, and nothing else. Make each merge or drop the user chose before adding the gotcha, so that the section stays within its budget. Leave every file uncommitted and unstaged, since a person reviews what lands, and end by naming each file you changed. Skip a proposal the user declined.

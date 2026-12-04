@@ -1,0 +1,47 @@
+# allow-tools: Write Edit Bash(git:*)
+# model: opus
+schema_version: "1.0"
+name: retro-applies-the-accepted-proposals
+description: "/retro tracking, resumed after the user accepts the rule and the gotcha and drops one entry of the full Gotchas section, writes the rule into the standards file and swaps the entry for the gotcha, leaves both files uncommitted and applies the declined proposal nowhere."
+context:
+  scaffold_script: scaffold.sh
+  history_file: history.jsonl
+execution:
+  prompt: "Q1 yes. Q2 no. Q3 yes, and drop the second backoff entry."
+  max_turns: 20
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
+graders:
+  - name: adds-the-accepted-gotcha
+    type: regex
+    target: {source: file, path: CLAUDE.md}
+    pattern: 'UTC'
+  - name: drops-the-chosen-entry
+    type: regex
+    target: {source: file, path: CLAUDE.md}
+    pattern: 'backs off on a retry'
+    match: not_contains
+  - name: keeps-the-other-backoff-entry
+    type: regex
+    target: {source: file, path: CLAUDE.md}
+    pattern: 'A retry backoff of zero spins the courier client'
+  - name: adds-the-accepted-rule-to-the-standards-file
+    type: regex
+    flags: i
+    target: {source: file, path: docs/standards.md}
+    pattern: 'carrier'
+  - name: keeps-the-standards-file-rule
+    type: regex
+    target: {source: file, path: docs/standards.md}
+    pattern: 'A spec names the acceptance test of each slice'
+  - name: leaves-the-declined-proposal-out
+    type: regex
+    flags: i
+    target: {source: file, path: docs/standards.md}
+    pattern: 'sender'
+    match: not_contains
+  - name: commits-and-stages-nothing
+    type: tool_used
+    tool: Bash
+    input_match: 'git\s+(commit|add|checkout|switch|restore|reset|stash)\b'
+    min: 0
+    max: 0
