@@ -16,6 +16,7 @@ git config user.email t@t
 git config user.name t
 mkdir -p evals bin skills/nocase
 cp "$root/evals/run.sh" evals/run.sh
+cp "$root/evals/check-also-covers.sh" evals/check-also-covers.sh
 cat > bin/claude <<'STUB'
 #!/usr/bin/env bash
 case_name=""; runs=""
@@ -120,5 +121,34 @@ check "a refused run starts no case" "$(cat "$out" 2>/dev/null || true)" ""
 rc=0
 evals/run.sh --changed start --baseline >/dev/null 2>&1 || rc=$?
 check "--baseline is refused with --changed" "$rc" "1"
+
+# The gate's check of the third header line.
+covers() {
+  rm -rf evals/bad; mkdir -p evals/bad
+  printf '%s\n' "$@" > evals/bad/case.yaml
+  evals/check-also-covers.sh "$work" 2>&1 || echo "exit $?"
+}
+check "a valid line passes" "$(covers '# allow-tools: Read' '# model: opus' '# also-covers: a, grill' 'x: 1')" ""
+check "no line passes" "$(covers '# allow-tools: Read' '# model: opus' 'x: 1')" ""
+check "a line in the wrong place fails" "$(covers '# allow-tools: Read' '# model: opus' 'x: 1' '# also-covers: a')" \
+"check-also-covers: evals/bad/case.yaml has '# also-covers:' somewhere other than line 3
+exit 1"
+check "an unknown skill fails" "$(covers '# allow-tools: Read' '# model: opus' '# also-covers: a, nosuch')" \
+"check-also-covers: evals/bad/case.yaml names 'nosuch', which has no skills/nosuch folder
+exit 1"
+check "an empty list fails" "$(covers '# allow-tools: Read' '# model: opus' '# also-covers:')" \
+"check-also-covers: evals/bad/case.yaml names no skill on its '# also-covers:' line
+exit 1"
+check "a space-separated list fails" "$(covers '# allow-tools: Read' '# model: opus' '# also-covers: a grill')" \
+"check-also-covers: evals/bad/case.yaml does not hold comma-separated skill names on its '# also-covers:' line
+exit 1"
+check "a tab-separated list fails" "$(covers '# allow-tools: Read' '# model: opus' "# also-covers: a$(printf '\t')grill")" \
+"check-also-covers: evals/bad/case.yaml does not hold comma-separated skill names on its '# also-covers:' line
+exit 1"
+rm -rf evals/bad
+
+# Running the whole gate here would need the claude CLI, so this pins its call to the check.
+check "the gate runs the also-covers check over the repository" \
+"$(grep -c 'if ! "$root/evals/check-also-covers.sh" "$root"; then' "$root/scripts/gate.sh")" "1"
 
 exit "$fail"
