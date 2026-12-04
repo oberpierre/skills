@@ -2,7 +2,7 @@
 
 `/build close [plan]` and `/build [plan] close` close the feature's plan. `ARGUMENTS.md` says how to recognise `close` and which plan is meant, so apply it before anything below. Running the command is the user's approval of the last slice.
 
-Before anything else, compare the branch you are on with the plan's `**Branch:**` line. When they differ, close nothing, and stop, naming the plan's branch as the one to switch to. Delete no file, commit nothing, push nothing, merge nothing and open no pull request, since the plan is deleted and the branch landed from the branch it names.
+Before anything else, compare the branch you are on with the plan's `**Branch:**` line. When they differ, close nothing, and stop, naming the plan's branch as the one to switch to. Delete no file, commit nothing, push nothing, merge nothing and open no pull request, since the plan is deleted unless the repository ignores it, and the branch landed from the branch it names.
 
 Check the config, the plan and the working tree as `CHECKS.md` says, leaving out the check of a named slice, and read the default branch from `origin/HEAD`.
 

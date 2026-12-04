@@ -69,7 +69,7 @@ A correction folded into the commit it corrects, before the user reviews it.
 A correction kept in history as its own commit, because it records a discovery.
 
 **Close**:
-The last step of a feature, run by `/build close` once every slice is `done`. Running it is the user's approval of the last slice: it promotes the decisions the user picks to ADRs, carries the rest into the pull request or merge message, and deletes the plan.
+The last step of a feature, run by `/build close` once every slice is `done`. Running it is the user's approval of the last slice: it promotes the decisions the user picks to ADRs, carries the rest into the pull request or merge message, and deletes the plan unless the repository ignores it.
 _Avoid_: finish, wrap up
 
 **Commit style**:

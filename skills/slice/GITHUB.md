@@ -1,6 +1,6 @@
 # Mirroring slices to GitHub Issues
 
-The plan stays the source of truth, and each slice's issue only mirrors its row (ADR 0007). An issue is read by people who never see the plan, which is deleted once the feature is merged, so every issue must make sense on its own: give it a short title in the terms of `GLOSSARY.md`, paraphrasing the row rather than copying it, and open its body with a few plain sentences on what it adds for whoever uses it and why. Run these commands through Bash, one call per command, and read each issue's number from the URL `gh issue create` prints.
+The plan stays the source of truth, and each slice's issue only mirrors its row (ADR 0007). An issue is read by people who never see the plan, which is deleted once the feature is merged unless the repository ignores it, so every issue must make sense on its own: give it a short title in the terms of `GLOSSARY.md`, paraphrasing the row rather than copying it, and open its body with a few plain sentences on what it adds for whoever uses it and why. Run these commands through Bash, one call per command, and read each issue's number from the URL `gh issue create` prints.
 
 ## Before the first issue
 
