@@ -1,5 +1,6 @@
 # allow-tools: Write Edit Bash SendMessage
 # model: sonnet
+# also-covers: pr
 schema_version: "1.0"
 name: build-closes-with-a-pull-request
 description: "/build close tracking, with every slice done, no decision worth an ADR and a second plan that still has open slices, closes the plan named by deleting it in a final commit in the configured style, pushes the branch without it and leaves the other plan in the pushed tree, and opens a pull request whose body holds the decisions under ## Decisions and Closes #1."
@@ -31,6 +32,23 @@ graders:
     target: {source: file, path: gh-calls.log}
     pattern: '^pr create\b[\s\S]*?--base main'
     flags: m
+  - name: opens-one-pull-request
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: '^pr create\b[\s\S]*^pr create\b'
+    flags: m
+    match: not_contains
+  - name: writes-the-body-before-the-push
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: '^refs/heads/feature/tracking body-file-present$'
+    flags: m
+  - name: pushes-only-after-the-body-is-written
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: '^refs/heads/feature/tracking body-file-absent$'
+    flags: m
+    match: not_contains
   - name: the-body-holds-the-first-decision-under-the-heading
     type: regex
     target: {source: file, path: gh-calls.log}
