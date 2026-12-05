@@ -14,7 +14,7 @@
 | S5 | `build`'s slice loop, its `SKILL.md`, `SLICE.md`, `FOLD.md`, `REWORK.md`, `COMMENT.md` and `MANUAL.md`, is rewritten against ADR 0008 | `scripts/gate.sh`, as for S3 | S2 | todo | | #126 |
 | S6 | `build`'s other commands, its `ARGUMENTS.md`, `CHECKS.md`, `LIST.md`, `FEATURE.md`, `CLOSE.md`, `PR.md`, `REVIEW.md` and `TRACKER.md`, are rewritten against ADR 0008 | `scripts/gate.sh`, as for S3 | S5 | todo | | #128 |
 | S7 | `challenge`, its `PLAN.md` and `CODE.md` are rewritten against ADR 0008 | `scripts/gate.sh`, as for S3 | S1 | done | | #117 |
-| S8 | `setup` is rewritten against ADR 0008 | `scripts/gate.sh`, as for S3 | S1 | todo | | #118 |
+| S8 | `setup` is rewritten against ADR 0008 | `scripts/gate.sh`, as for S3 | S1 | done | | #118 |
 | S9 | `retro` is rewritten against ADR 0008 | `scripts/gate.sh`, as for S3 | S1 | todo | | #119 |
 | S10 | `tdd` is rewritten against ADR 0008, its description saying to use `diagnosing-bugs` instead for a defect whose cause is unknown | `scripts/gate.sh`, as for S3 | S1 | todo | | #120 |
 | S11 | `is-config-sane` is rewritten against ADR 0008, dropping the list of what each caller does with its result | `scripts/gate.sh`, as for S1 | S1 | todo | | #121 |
