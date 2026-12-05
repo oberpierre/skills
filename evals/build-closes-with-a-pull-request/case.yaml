@@ -64,11 +64,22 @@ graders:
     target: {source: file, path: gh-calls.log}
     pattern: '^pr create[\s\S]*## Decisions[\s\S]*EmailNotifier'
     flags: m
+  - name: calls-pr-for-the-summary
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(oberpierre-skills:)?pr"'
+    min: 1
   - name: the-body-opens-with-a-summary-before-the-decisions
     type: regex
     target: {source: file, path: gh-calls.log}
-    pattern: '^pr create[\s\S]*carrier[\s\S]*## Decisions'
+    pattern: '^pr create[\s\S]*(notify/shipping\.py|notify/email\.py|smtp_host|smtp\.example)[\s\S]*## Decisions'
     flags: m
+  - name: the-body-leaves-out-the-evidence-and-merge-danger-sections
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: '^#+ *(Evidence|Merge Danger)\b'
+    flags: m
+    match: not_contains
   - name: the-body-keeps-the-decision-whose-link-it-drops
     type: regex
     target: {source: file, path: gh-calls.log}
