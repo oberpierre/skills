@@ -87,7 +87,7 @@ If a correct seam exists:
 
 ## The gate
 
-Take the check command from `gate` in `.agents/config.yml`, which is the only key this skill reads. When the file is not valid YAML, stop, name the parser's message and the line that causes it, and tell the user to run `/setup` to repair it. When the file or the key is missing, ask the user for a command that checks the whole repository, and stop until they answer. Run it before declaring done in Phase 6.
+Read `.agents/config.yml` only when Phase 6 runs the gate, and take the check command from its `gate` key, the only key this skill reads. When the file is not valid YAML at that point, stop, name the parser's message and the line that causes it, and tell the user to run `/setup` to repair it. When the file or the key is missing, ask the user for a command that checks the whole repository, and stop until they answer.
 
 ## Phase 6: Cleanup
 
