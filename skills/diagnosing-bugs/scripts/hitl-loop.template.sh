@@ -17,16 +17,20 @@
 
 set -euo pipefail
 
+CAPTURED=()
+
+# Read from the terminal, since the agent runs this script with no terminal on stdin.
 step() {
   printf '\n>>> %s\n' "$1"
-  read -r -p "    [Enter when done] " _
+  read -r -p "    [Enter when done] " _ </dev/tty
 }
 
 capture() {
   local var="$1" question="$2" answer
   printf '\n>>> %s\n' "$question"
-  read -r -p "    > " answer
+  read -r -p "    > " answer </dev/tty
   printf -v "$var" '%s' "$answer"
+  CAPTURED+=("$var")
 }
 
 # --- edit below ---------------------------------------------------------
@@ -40,5 +44,6 @@ capture ERROR_MSG "Paste the error message (or 'none'):"
 # --- edit above ---------------------------------------------------------
 
 printf '\n--- Captured ---\n'
-printf 'ERRORED=%s\n' "$ERRORED"
-printf 'ERROR_MSG=%s\n' "$ERROR_MSG"
+for name in "${CAPTURED[@]}"; do
+  printf '%s=%s\n' "$name" "${!name}"
+done
