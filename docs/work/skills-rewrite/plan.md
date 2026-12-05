@@ -19,7 +19,7 @@
 | S10 | `tdd` is rewritten against ADR 0008, its description saying to use `diagnosing-bugs` instead for a defect whose cause is unknown | `scripts/gate.sh`, as for S3 | S1 | done | | #120 |
 | S11 | `is-config-sane` is rewritten against ADR 0008, dropping the list of what each caller does with its result | `scripts/gate.sh`, as for S1 | S1 | done | | #121 |
 | S12 | `diagnosing-bugs`, its `LOOP.md`, `MINIMISE.md`, `INSTRUMENT.md` and `scripts/hitl-loop.template.sh` get a cut-only pass, removing filler, explanations the agent does not need and mixed terms and adding no behaviour, its description saying to use `tdd` instead for a known behaviour | `scripts/gate.sh`, as for S1 | S1, S10 | todo | | #127 |
-| S13 | `pr` and its `VISUALS.md` get a cut-only pass, the show-me leftover included | `scripts/gate.sh`, as for S1 | S1 | todo | | #122 |
+| S13 | `pr` and its `VISUALS.md` get a cut-only pass, the show-me leftover included | `scripts/gate.sh`, as for S1 | S1 | done | | #122 |
 | S14 | `prototype` and its `LOGIC.md` and `UI.md` get a cut-only pass | `scripts/gate.sh`, as for S1 | S1 | todo | | #123 |
 | S15 | The rewritten text reads as decided | manual: ADR 0008 states the rules S1 adds; each skill of S2 to S11 follows the whole of ADR 0008; `diagnosing-bugs`, `pr` and `prototype` differ from their text at the plan's start commit only by removals, the description, a table of contents, script fixes and term fixes that add no behaviour; `wait-what` is unchanged; `grilling` alone states the wording of a findings round and `build` still sends defects to the coding agent; one term names one concept across all the skills; every model-invoked description follows ADR 0008 | S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14 | todo | | #129 |
 

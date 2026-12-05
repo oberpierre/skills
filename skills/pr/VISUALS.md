@@ -1,5 +1,13 @@
 # Summary visuals
 
+- Pseudocode
+- Call tree
+- Component tree
+- File tree
+- Mermaid
+- Diff
+- Whole block
+
 - Show logic or an algorithm as pseudocode:
 
 ```text
@@ -68,7 +76,7 @@ For a file-layout change:
 ```diff
  src/
  ├── commands/
-+│   └── show-me.ts       # expands the slash command
++│   └── expand.ts        # expands the slash command
  ├── sessions/
 -└── transport.ts
 +└── transport/
@@ -100,7 +108,7 @@ For a state or control-flow change:
 +  invalidate cache
 ```
 
-- Show the whole block when most of it is new, when omitted context would hide ownership or order, or when the user needs a copyable target shape:
+- Show the whole block when most of it is new, or when omitted context would hide ownership or order:
 
 ```ts
 function expandSkill(command: string): string {
