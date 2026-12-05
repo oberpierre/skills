@@ -17,7 +17,7 @@
 | S8 | `setup` is rewritten against ADR 0008 | `scripts/gate.sh`, as for S3 | S1 | done | | #118 |
 | S9 | `retro` is rewritten against ADR 0008 | `scripts/gate.sh`, as for S3 | S1 | done | | #119 |
 | S10 | `tdd` is rewritten against ADR 0008, its description saying to use `diagnosing-bugs` instead for a defect whose cause is unknown | `scripts/gate.sh`, as for S3 | S1 | done | | #120 |
-| S11 | `is-config-sane` is rewritten against ADR 0008, dropping the list of what each caller does with its result | `scripts/gate.sh`, as for S1 | S1 | todo | | #121 |
+| S11 | `is-config-sane` is rewritten against ADR 0008, dropping the list of what each caller does with its result | `scripts/gate.sh`, as for S1 | S1 | done | | #121 |
 | S12 | `diagnosing-bugs`, its `LOOP.md`, `MINIMISE.md`, `INSTRUMENT.md` and `scripts/hitl-loop.template.sh` get a cut-only pass, removing filler, explanations the agent does not need and mixed terms and adding no behaviour, its description saying to use `tdd` instead for a known behaviour | `scripts/gate.sh`, as for S1 | S1, S10 | todo | | #127 |
 | S13 | `pr` and its `VISUALS.md` get a cut-only pass, the show-me leftover included | `scripts/gate.sh`, as for S1 | S1 | todo | | #122 |
 | S14 | `prototype` and its `LOGIC.md` and `UI.md` get a cut-only pass | `scripts/gate.sh`, as for S1 | S1 | todo | | #123 |
