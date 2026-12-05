@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: Ask the user, in numbered rounds with a recommended answer each, until every decision a subject raises is made. Use when a skill or task needs the user to decide something with more than one defensible answer.
+description: Puts decisions to the user in numbered rounds, each question with a recommended answer, until every decision a subject raises is made. Use when a skill or task needs the user to decide something with more than one defensible answer, or to put a challenge's findings to the user.
 argument-hint: "[what to grill]"
 metadata:
   credits:
@@ -36,3 +36,12 @@ When a recommendation rests on a fact about the repository or a tool, name where
 Word each question so that "yes" accepts your recommendation. End every round with that closing line. Answers to every question in a round are not a go-ahead to build, only material for the next round.
 
 When nothing is open, stop asking. If a skill called for the grilling, go on with its next step, which lists the decisions. Otherwise list them for the user to confirm.
+
+## A challenge's findings
+
+When the subject is a challenge's findings, you word the round as follows:
+
+- Word each finding that is a question with a title starting `Challenge:`.
+- Phrase a defect as "Fix as stated?" recommending yes, since a fact settles it.
+- Where a finding is wrong, recommend dismissing it and say why.
+- List the Minor findings under the round, headed `Minor findings`, with duplicates merged and an ID each in order, `M1`, `M2` and so on, for the user to pick from.
