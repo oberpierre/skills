@@ -43,7 +43,7 @@ Skip all preambles and keep prose brief. Use the user's domain language from `GL
 
 ### Summary
 
-Pick the smallest view that makes the key point clear. [VISUALS.md](VISUALS.md) shows each kind, and you may use one or several, though it is unlikely you will use all of them. Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
+Pick the smallest view that makes the key point clear. [VISUALS.md](VISUALS.md) shows each kind, and you may use one or several, though it is unlikely you will use all of them. Use your judgement and don't overwhelm the user. Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
 
 ### Evidence
 
