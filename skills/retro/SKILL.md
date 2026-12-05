@@ -13,7 +13,7 @@ The agent instructions file wins over this skill's defaults: when one of its rul
 
 ## Finding the notes
 
-`$ARGUMENTS` names the feature, which is the folder `docs/work/<feature>/`. Read `## Retro notes` from `docs/work/<feature>/plan.md` and nothing else, since `build` records every lesson there as one `- ` line, and derive no input from the commits.
+`$ARGUMENTS` names the feature, which is the folder `docs/work/<feature>/`. Read `## Retro notes` from `docs/work/<feature>/plan.md`, its history and the body of the pull request that closed it, and from nothing else, since `build` records every lesson there as one `- ` line, and derive no input from the commits.
 
 When the file is missing from the working tree, the plan is closed and its history holds it. Find the last commit that added or changed it with `git log --all -n 1 --diff-filter=AM --format=%H -- docs/work/<feature>/plan.md`, and read the file at that commit with `git show`. A plain `git log` misses it, because a closed plan's branch is often not the one checked out.
 
@@ -23,7 +23,7 @@ When `gh` is missing, or no pull request matches, there is nothing to read: say 
 
 ## Proposing
 
-Take each note as a lesson about where the planning or the checks fell short, and propose the smallest change to the environment that would have caught it. A lesson that is a fact the next agent would trip on becomes a gotcha, one that is a rule becomes a line in a file listed under `standards` in `.agents/config.yml`, and one that a different value of a key in `.agents/config.yml` would have caught becomes a proposal to change that value, one that only code would have caught, such as a lint rule or a gate script, becomes a proposal that names `/grill` to plan it, and one that a change to these skills would have caught becomes a proposal to file an issue for `oberpierre/skills`. Merge notes that share a cause into one proposal.
+Take each note as a lesson about where the planning or the checks fell short, and propose the smallest change to the environment that would have caught it. A lesson that is a fact the next agent would trip on becomes a gotcha, one that is a rule becomes a line in a file listed under `standards` in `.agents/config.yml`, one that a different value of a key in `.agents/config.yml` would have caught becomes a proposal to change that value, one that only code would have caught, such as a lint rule or a gate script, becomes a proposal that names `/grill` to plan it, and one that a change to these skills would have caught becomes a proposal to file an issue for `oberpierre/skills`. Merge notes that share a cause into one proposal.
 
 Before proposing a change to `.agents/config.yml`, call the Skill tool with `is-config-sane`. When the file is missing or it reports a problem, propose no config change and say to run `/setup`, which repairs a bad config.
 
