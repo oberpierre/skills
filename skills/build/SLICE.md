@@ -67,7 +67,7 @@ A gate that is still red after step 3 goes to "A red gate", and its stop is rela
 
 ## Debug answer:
 
-When the message gives `Debug answer:`, the user has answered your `Debug question:`. Keep your changes in the working tree, call the Skill tool with `diagnosing-bugs` again and continue it from where you asked, with the answer, stopping at the same point as under `Debug:`. Then carry on with steps 2 to 4 of `Debug:`.
+When the message gives `Debug answer:`, the user has answered your `Debug question:`. Keep your changes in the working tree, continue `diagnosing-bugs` from the phase you stopped in, with the answer, keeping the loop, the hypotheses and the answers you already have, and stopping at the same point as under `Debug:`. Call the Skill tool with `diagnosing-bugs` again only when its text is no longer in your context. Then carry on with steps 2 to 4 of `Debug:`.
 
 ## Done
 
