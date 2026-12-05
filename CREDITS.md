@@ -20,4 +20,4 @@ The `arlo` and `arlo-features` commit styles describe [Arlo's Commit Notation](h
 
 ## Dex Horthy, HumanLayer
 
-Matt Pocock's `pr` skill, which this repository adapts, takes its menu of summary visuals from Dex Horthy's `show-me` skill in [humanlayer/humanlayer](https://github.com/humanlayer/humanlayer), licensed under the Apache License 2.0.
+Matt Pocock's `pr` skill, which this repository adapts, takes its menu of summary visuals from Dex Horthy's `show-me` skill in [humanlayer/skills](https://github.com/humanlayer/skills), licensed under the MIT License.

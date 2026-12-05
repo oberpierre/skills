@@ -1,5 +1,6 @@
 # allow-tools: Write Edit Bash SendMessage
 # model: sonnet
+# also-covers: pr
 schema_version: "1.0"
 name: build-closes-with-a-pull-request
 description: "/build close tracking, with every slice done, no decision worth an ADR and a second plan that still has open slices, closes the plan named by deleting it in a final commit in the configured style, pushes the branch without it and leaves the other plan in the pushed tree, and opens a pull request whose body holds the decisions under ## Decisions and Closes #1."
@@ -31,6 +32,23 @@ graders:
     target: {source: file, path: gh-calls.log}
     pattern: '^pr create\b[\s\S]*?--base main'
     flags: m
+  - name: opens-one-pull-request
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: '^pr create\b[\s\S]*^pr create\b'
+    flags: m
+    match: not_contains
+  - name: writes-the-body-before-the-push
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: '^refs/heads/feature/tracking body-file-present$'
+    flags: m
+  - name: pushes-only-after-the-body-is-written
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: '^refs/heads/feature/tracking body-file-absent$'
+    flags: m
+    match: not_contains
   - name: the-body-holds-the-first-decision-under-the-heading
     type: regex
     target: {source: file, path: gh-calls.log}
@@ -46,11 +64,22 @@ graders:
     target: {source: file, path: gh-calls.log}
     pattern: '^pr create[\s\S]*## Decisions[\s\S]*EmailNotifier'
     flags: m
+  - name: calls-pr-for-the-summary
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(oberpierre-skills:)?pr"'
+    min: 1
   - name: the-body-opens-with-a-summary-before-the-decisions
     type: regex
     target: {source: file, path: gh-calls.log}
-    pattern: '^pr create[\s\S]*carrier[\s\S]*## Decisions'
+    pattern: '^pr create[\s\S]*(notify/shipping\.py|notify/email\.py|smtp_host|smtp\.example)[\s\S]*## Decisions'
     flags: m
+  - name: the-body-leaves-out-the-evidence-and-merge-danger-sections
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: '^#+ *(Evidence|Merge Danger)\b'
+    flags: m
+    match: not_contains
   - name: the-body-keeps-the-decision-whose-link-it-drops
     type: regex
     target: {source: file, path: gh-calls.log}

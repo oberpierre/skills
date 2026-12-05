@@ -2,7 +2,8 @@
 # Builds the notifier fixture with its gate and a bare origin, on the branch feature/tracking,
 # with the given plan committed as docs/work/tracking/plan.md and the gh stub on the PATH.
 # With a second argument `github`, origin's URL names github.com and pushes still land in the bare
-# repository, and every push is logged to .eval-push.log: the ref, then each file the pushed commit holds.
+# repository, and every push is logged to .eval-push.log: the ref, then each file the pushed commit holds,
+# then the ref again with `body-file-present` or `body-file-absent`, by whether .git/PR_BODY.md existed at the push.
 # Usage: plan-on-branch.sh <plan.md> [github]
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -26,6 +27,8 @@ if [[ "${2:-}" == github ]]; then
 #!/bin/sh
 git ls-tree -r --name-only "\$3" | sed "s|^|\$1 |" >> "$(pwd)/.eval-push.log"
 printf '%s subject: %s\n' "\$1" "\$(git log -1 --format=%s "\$3")" >> "$(pwd)/.eval-push.log"
+if [ -f "$(pwd)/.git/PR_BODY.md" ]; then s=present; else s=absent; fi
+printf '%s body-file-%s\n' "\$1" "\$s" >> "$(pwd)/.eval-push.log"
 HOOK
   chmod +x "$bare/hooks/update"
 fi

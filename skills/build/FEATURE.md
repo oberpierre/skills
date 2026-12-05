@@ -12,7 +12,7 @@ Skip a slice whose `Blocked by` names a slice still unfinished, and return to it
 
 ## Questions
 
-A question the coding agent returns and a red gate are handled at once, as `SKILL.md` says in "When the agent returns a question" and "When the gate stays red": the user is asked, the answer logged and the same agent resumed. A challenge's Critical and Important question findings wait for the stop, and so do its Minor findings, which are listed and never asked.
+A question the coding agent returns, a debug question and a red gate are handled at once, as `SKILL.md` says in "When the agent returns a question", "When the agent returns a debug question" and "When the gate stays red": the user is asked and the same agent resumed, with the answer logged for a question and a red gate. A debug question's answer is not logged, so the run writes no decision or retro note for it and resumes the agent with `Debug answer:`. A challenge's Critical and Important question findings wait for the stop, and so do its Minor findings, which are listed and never asked.
 
 Every question you must put to the user is appended to a queue as it arises, whether a challenge's finding, an agent's question or a wrong premise. Whenever you go back to the user, at an early stop or at the final one, put the whole queue as one round, oldest first. When slice N stops the run, the earlier slices' collected findings come first and slice N's question comes last.
 

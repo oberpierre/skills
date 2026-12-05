@@ -31,6 +31,8 @@ When the message gives an `E2E` command, run it once, after the slice's last beh
 
 When you stop, whether `tdd` stopped or a run of your own failed, commit nothing for the behaviour that is red and leave its changes in the working tree. Behaviours that went green earlier stay committed. Never weaken, skip or delete a test, or change the gate, to turn it green.
 
+Call `diagnosing-bugs` only under `Debug:`, never on a red run, since a fix made inside it escapes `tdd`'s attempt counter.
+
 Reply with the stop, relayed from `tdd` or your own: the failing command, the output that matters, what was tried, the commits already in `<start>..HEAD`, and the kind of failure you believe it is:
 
 - **a defect in your own code**;
@@ -51,6 +53,21 @@ When the message gives `Answer:`, the user has answered that question, and the p
 ## Premise answer:
 
 When the message gives `Premise answer:`, the user has answered the question you stopped on, and the plan's decision log now holds the answer. Read the decision log again, keep your changes in the working tree, and call `tdd` again with the same argument (behaviour, seam, gate) plus the answer, which starts a fresh count of three attempts in `tdd`. The plan edit is uncommitted, and your next commit includes it.
+
+## Debug:
+
+When the message gives `Debug:`, the user accepted the offer to debug a defect, and the message gives the failing command and its output. Keep your changes in the working tree and:
+
+1. Call the Skill tool with `diagnosing-bugs`, and stop it at a confirmed diagnosis and a reproduction, which are its Phases 1 to 4. Make no fix inside it. Every stop or request for the user inside `diagnosing-bugs` comes back as a debug question: something only the user knows about the defect, access, an artifact or a permission when it cannot build a loop, and a redaction it asks about. For the ranked hypothesis list of its Phase 3, do not stop: proceed on your own ranking, as that skill allows when the user is away. On a debug question, commit nothing, leave your changes in the working tree, and reply with `Debug question:` and the question, with the options you see and the one you would recommend.
+2. Remove what the diagnosis left in the working tree, as Phase 6 of `diagnosing-bugs` says: every `[DEBUG-...]` line of instrumentation, and every throwaway harness or script, keeping only the reproduction that becomes `tdd`'s test.
+3. Call the Skill tool with `tdd`, with the same argument as the behaviour that was red (behaviour, seam, gate) plus the diagnosis, which starts a fresh count of three attempts.
+4. Finish the section of this file you stopped in, under that section's own rules. From a first build, that is the remaining behaviours, the commit that sets the row to `done`, and the reply under "Done". From `Findings:` or `Comment:`, it is what that section says, so you add no second `done` commit and touch no plan that section leaves alone.
+
+A gate that is still red after step 3 goes to "A red gate", and its stop is relayed as it says.
+
+## Debug answer:
+
+When the message gives `Debug answer:`, the user has answered your `Debug question:`. Keep your changes in the working tree, continue `diagnosing-bugs` from the phase you stopped in, with the answer, keeping the loop, the hypotheses and the answers you already have, and stopping at the same point as under `Debug:`. Call the Skill tool with `diagnosing-bugs` again only when its text is no longer in your context. Then carry on with steps 2 to 4 of `Debug:`.
 
 ## Done
 
