@@ -8,6 +8,14 @@ User-invoked: `setup`, `grill`, `slice`, `build`, `retro`, `wait-what`. Model-in
 
 **Size.** A `SKILL.md` stays under about 100 lines, and detail goes into sibling files that the skill reads when it needs them. Repository specifics never appear in a skill: they come from `.agents/config.yml`.
 
+**Description.** A model-invoked skill's description says what the skill does and when to use it, in third person, with the trigger words first. Where two skills could be confused, it also says when not to use it, as `tdd` points to `diagnosing-bugs` for a defect whose cause is unknown. A user-invoked skill's description is not held to that and stays written for a person browsing the `/` menu.
+
+**One job.** A skill does one job. A second job that has its own trigger becomes a second skill.
+
+**Reference files.** A sibling file is linked from `SKILL.md` and never from another sibling, so every one sits one level deep. A reference file over 100 lines opens with a table of contents, which lets the agent see its scope when it reads only part of it.
+
+**Scripts.** A script handles its own errors rather than leaving them to the agent. It gives each constant a reason, since a number the author cannot justify is one the agent cannot choose. The skill says whether the agent runs the script or reads it.
+
 **No history.** A skill states a rule once and never the incident that produced it. The incident goes into an ADR in this repository.
 
 **Claude Code mechanisms.** `argument-hint` shows a skill's arguments in the `/` menu, `$ARGUMENTS` carries what the user typed, a `` !`command` `` line injects live state when the skill loads, and `model` routes reasoning-heavy skills to a stronger model.
@@ -25,3 +33,7 @@ Instructions that carry their incidents grow with every incident and get skimmed
 A user types to an agent, not a parser, so a strict grammar for arguments only costs the user a rerun when the intent was already clear. Anthropic's guidance matches specificity to fragility: reading the argument is an open field, and the steps with side effects are the narrow bridge.
 
 The writing guidance follows what the organisations that make the coding agents publish: Anthropic's skill best practices, OpenAI's Codex skills and AGENTS.md documentation, and GitHub's Copilot custom-instructions guidance. They have done the research, so a choice that cites it needs no fresh justification.
+
+## Note, 2026-12-05
+
+The writing guidance lacked what the vendors publish about a description (what it says, third person, trigger words first, and when not to use the skill), one level of reference files with a table of contents past 100 lines, scripts that handle their own errors and justify their constants and are named as run or read, and one job per skill. A skill rewritten against the older text could comply with all of it and still be hard to trigger or to navigate.
