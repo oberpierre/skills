@@ -31,6 +31,8 @@ When the message gives an `E2E` command, run it once, after the slice's last beh
 
 When you stop, whether `tdd` stopped or a run of your own failed, commit nothing for the behaviour that is red and leave its changes in the working tree. Behaviours that went green earlier stay committed. Never weaken, skip or delete a test, or change the gate, to turn it green.
 
+Call `diagnosing-bugs` only under `Debug:`, never on a red run, since a fix made inside it escapes `tdd`'s attempt counter.
+
 Reply with the stop, relayed from `tdd` or your own: the failing command, the output that matters, what was tried, the commits already in `<start>..HEAD`, and the kind of failure you believe it is:
 
 - **a defect in your own code**;
