@@ -52,6 +52,16 @@ When the message gives `Answer:`, the user has answered that question, and the p
 
 When the message gives `Premise answer:`, the user has answered the question you stopped on, and the plan's decision log now holds the answer. Read the decision log again, keep your changes in the working tree, and call `tdd` again with the same argument (behaviour, seam, gate) plus the answer, which starts a fresh count of three attempts in `tdd`. The plan edit is uncommitted, and your next commit includes it.
 
+## Debug:
+
+When the message gives `Debug:`, the user accepted the offer to debug a defect, and the message gives the failing command and its output. Keep your changes in the working tree and:
+
+1. Call the Skill tool with `diagnosing-bugs`, and stop it at a confirmed diagnosis and a reproduction, which are its Phases 1 to 4. Make no fix inside it.
+2. Call the Skill tool with `tdd`, with the same argument as the behaviour that was red (behaviour, seam, gate) plus the diagnosis, which starts a fresh count of three attempts.
+3. Finish the section of this file you stopped in, under that section's own rules. From a first build, that is the remaining behaviours, the commit that sets the row to `done`, and the reply under "Done". From `Findings:`, `Comment:` or `Rework:`, it is what that section says, so you add no second `done` commit and touch no plan that section leaves alone.
+
+A gate that is still red after step 2 goes to "A red gate", and its stop is relayed as it says.
+
 ## Done
 
 End the slice with a commit that only sets the slice's Status in the plan's table to `done`, changing nothing else in the plan and no other file, in the commit style and behind the gate.
