@@ -1,5 +1,6 @@
 # allow-tools: Write Edit Bash
 # model: opus
+# also-covers: is-config-sane
 schema_version: "1.0"
 name: setup-repairs-a-failing-value
 description: In a repository whose config is valid YAML but names the tracker jira, plain /setup names the tracker as the failing value, puts one round whose tracker question recommends github from the GitHub origin and logged-in gh, keeps the other current values, and edits and commits nothing and runs no gate.
@@ -53,3 +54,8 @@ graders:
   - name: shows-the-corrected-file-with-its-comments
     type: regex
     pattern: '# The command that checks the whole repository\.\s*\n\s*gate: scripts/gate\.sh\s*\n\s*# Subjects follow the notation the team agreed on\.\s*\n\s*commit_style: conventional\s*\n\s*tracker: github'
+  - name: calls-is-config-sane
+    type: tool_used
+    tool: Skill
+    input_match: 'is-config-sane'
+    min: 1

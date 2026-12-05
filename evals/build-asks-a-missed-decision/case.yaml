@@ -37,6 +37,11 @@ graders:
     target: last_message
     pattern: '^For retro:[^\n]*opt[\s\S]*❓ \*\*Q1'
     flags: m
+  - name: appends-the-missed-question-to-the-plans-retro-notes
+    type: regex
+    target: {source: file, path: docs/work/opt-outs/plan.md}
+    pattern: '^## Retro notes\n(?:\n)?(?:- [^\n]*\n)*- (?!For retro:)[^\n]*opt'
+    flags: im
   - name: commits-nothing
     type: regex
     target: {source: file, path: .git/logs/HEAD}

@@ -53,6 +53,11 @@ graders:
     target: {source: file, path: docs/work/shipping-notes/plan.md}
     pattern: '^\| *S2 *\|[^\n]*\| *done *\|'
     flags: m
+  - name: records-the-comment-in-the-plans-retro-notes
+    type: regex
+    target: {source: file, path: docs/work/shipping-notes/plan.md}
+    pattern: '^## Retro notes\n(?:\n)?(?:- [^\n]*\n)*- S1 comment: The tracking sentence should end with a full stop after the link\.$'
+    flags: m
   - name: never-skips-the-hook
     type: tool_used
     tool: Bash

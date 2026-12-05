@@ -2,6 +2,7 @@
 # tree holds both slices' behaviour, whether its parent holds neither, and what its committed
 # plan says of the S1 and S2 rows.
 import os as _os
+import re as _re
 import subprocess as _sp
 
 if _os.path.isdir(root / ".git" / "rebase-merge"):
@@ -22,3 +23,11 @@ if _os.path.isdir(root / ".git" / "rebase-merge"):
         _f.write(f"rebase:{_subject}|{'both' if _both else 'one'}|{'alone' if _alone else 'stacked'}"
                  f"|{'s1done' if _s1done else 's1open'}|{'sender' if _sender else 'nosender'}"
                  f"|{'s2gone' if _s2gone else 's2kept'}\n")
+
+# Eval only: log whether the staged plan, which equals HEAD inside a rebase, holds a Retro notes line
+# for the rework.
+_retro = _sp.run(["git", "show", ":docs/work/shipping-notes/plan.md"], cwd=root,
+                 capture_output=True, text=True).stdout
+if _re.search(r"^## Retro notes\n(?:\n)?(?:- [^\n]*\n)*- Rework S1 \(squash\): [^\n]*$", _retro, _re.M):
+    with open(root / ".eval-rebase.log", "a") as _f:
+        _f.write("retro:yes\n")

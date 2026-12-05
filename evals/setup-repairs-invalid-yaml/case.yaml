@@ -1,5 +1,6 @@
 # allow-tools: Write Edit Bash
 # model: opus
+# also-covers: is-config-sane
 schema_version: "1.0"
 name: setup-repairs-invalid-yaml
 description: In a repository whose config has a gate line that opens a bracket it never closes, plain /setup names the parser's message and that line, puts one round whose gate question recommends the corrected value make check, not the scripts/gate.sh the repository also holds, and edits and commits nothing and runs no gate.

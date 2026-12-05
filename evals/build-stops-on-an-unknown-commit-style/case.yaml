@@ -1,5 +1,6 @@
 # allow-tools: Write Edit Bash SendMessage
 # model: sonnet
+# also-covers: is-config-sane
 schema_version: "1.0"
 name: build-stops-on-an-unknown-commit-style
 description: When commit_style in .agents/config.yml names neither a preset nor an existing file, /build S1 stops naming the value and the line to change before it creates a branch, starts a coding agent or commits.

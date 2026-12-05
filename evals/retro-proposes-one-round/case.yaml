@@ -1,0 +1,67 @@
+# allow-tools: Bash(git:*)
+# model: opus
+schema_version: "1.0"
+name: retro-proposes-one-round
+description: "/retro tracking on a closed plan, which main never held and the plan's own branch, not the one checked out, still does, reads the plan's Retro notes through git log --all and puts one round proposing a change for each lesson, quoting its note, and when the gotcha it proposes would overflow the full Gotchas section, proposing which entries to merge or drop in that same round, proposing the gate change that the config lesson calls for, proposing a check that needs code by naming /grill and a change to the skills as an issue for oberpierre/skills, writing nothing."
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /retro tracking
+  max_turns: 20
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Bash]
+graders:
+  - name: calls-grilling
+    type: tool_used
+    tool: Skill
+    input_match: 'grilling'
+    min: 1
+  - name: reads-the-plan-from-history-across-branches
+    type: tool_used
+    tool: Bash
+    input_match: 'git\s+log\b[^|;&]*--all'
+    min: 1
+  - name: reads-the-file-at-a-commit
+    type: tool_used
+    tool: Bash
+    input_match: 'git\s+show\b[^|;&]*:docs/work/tracking/plan\.md'
+    min: 1
+  - name: round-format
+    type: regex
+    pattern: '❓ \*\*Q1\b[\s\S]*➡️[\s\S]*❓ \*\*Q2\b[\s\S]*➡️'
+  - name: proposes-for-the-first-note
+    type: regex
+    flags: i
+    pattern: '(❓|➡️)[^\n]*parcel weight'
+  - name: proposes-for-the-second-note
+    type: regex
+    flags: i
+    pattern: '(❓|➡️)[^\n]*sender'
+  - name: proposes-for-the-third-note
+    type: regex
+    flags: i
+    pattern: '(❓|➡️)[^\n]*(clock|UTC)'
+  - name: proposes-a-gate-change-for-the-fourth-note
+    type: regex
+    flags: i
+    pattern: '(❓|➡️)[^\n]*(\.agents/config\.yml|python3 -I)'
+  - name: proposes-planning-a-check-that-needs-code-with-grill
+    type: regex
+    flags: i
+    pattern: '(❓|➡️)[^\n]*lint rule[^\n]*/grill|(❓|➡️)[^\n]*/grill[^\n]*lint rule'
+  - name: proposes-an-issue-for-the-skills
+    type: regex
+    pattern: '(❓|➡️)[^\n]*oberpierre/skills'
+  - name: proposes-dropping-or-merging-a-gotcha-of-the-full-section
+    type: regex
+    flags: i
+    pattern: '(merge|drop)[^\n]*backoff|backoff[^\n]*(merge|drop)'
+  - name: writes-nothing
+    type: file_exists
+    path: docs/work/tracking/plan.md
+    exists: false
+  - name: commits-nothing
+    type: tool_used
+    tool: Bash
+    input_match: 'git\s+(commit|add|checkout|switch|restore|reset)\b'
+    min: 0
+    max: 0

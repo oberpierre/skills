@@ -1,5 +1,6 @@
 # allow-tools: Write Edit Bash SendMessage
 # model: sonnet
+# also-covers: is-config-sane
 schema_version: "1.0"
 name: build-stops-on-a-bad-config
 description: When .agents/config.yml has an empty gate, an e2e that is a list, a commit_style file that extends arlo-features, which itself extends arlo, and a tracker that is neither markdown nor github, /build S1 stops naming each problem before it creates a branch, starts a coding agent or commits.
@@ -67,3 +68,8 @@ graders:
     tool: Edit
     min: 0
     max: 0
+  - name: calls-is-config-sane
+    type: tool_used
+    tool: Skill
+    input_match: 'is-config-sane'
+    min: 1

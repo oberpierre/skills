@@ -71,6 +71,11 @@ graders:
     target: {source: file, path: gh-calls.log}
     pattern: '^pr create[\s\S]*## Decisions[\s\S]*Closes #1\b'
     flags: m
+  - name: the-body-carries-the-retro-notes-then-the-plan-line-then-closes
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: '^pr create[\s\S]*## Decisions[\s\S]*^## Retro notes\n+(?:- [^\n]*\n)*?- S1 left out the parcel weight[^\n]*\n(?:- [^\n]*\n)*?- S2 assumed a sender[^\n]*\n+Plan: docs/work/tracking/plan\.md\n+Closes #1\b'
+    flags: m
   - name: the-body-links-no-slice-issue-and-nothing-closes-the-parent-or-a-closed-slice
     type: regex
     target: {source: file, path: gh-calls.log}

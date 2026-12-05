@@ -23,7 +23,7 @@ Start the coding agent as `SKILL.md` describes under "Building", with `Start: <b
 - when the style makes corrections fixups, such as `arlo-features`, a revert drops the slice's commits by interactive rebase, and a squash and a rebuild rewrite them there;
 - when the style makes each correction a commit of its own, such as `arlo`, history is never rewritten: a revert adds `git revert` commits, and a squash or a rebuild adds commits that do the same work.
 
-The agent runs the gate on every rewritten commit, and returns the table's final state in the rework's last commit, or with an ignored plan in the working tree and the slice branches. When it reports a red commit, run `git rebase --abort` if a rebase is open, run `git reset --hard <pre>`, put each slice branch back with `git branch -f`, and stop, naming the commit that went red and the kind of failure.
+The agent runs the gate on every rewritten commit, and returns the table's final state, with the rework's line in `## Retro notes`, in the rework's last commit, or with an ignored plan in the working tree and the slice branches. When it reports a red commit, run `git rebase --abort` if a rebase is open, run `git reset --hard <pre>`, put each slice branch back with `git branch -f`, and stop, naming the commit that went red and the kind of failure.
 
 ## Challenge and stop
 
