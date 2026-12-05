@@ -61,6 +61,10 @@ When the agent's report starts with `Question:`, it needs a choice the plan does
 
 Start the message that holds a round, for a question or for a wrong premise below, with a line that starts `For retro:` and names the question the planning missed, ahead of `Q1`, because the round ends your turn and nothing you write after it is read as your report. Append that same text, without the `For retro:` prefix, as a `- ` line under a `## Retro notes` heading at the end of the plan, creating the heading when the plan has none, and leave the edit uncommitted so that it lands in the coding agent's next commit.
 
+## When the agent returns a debug question
+
+When the agent's report starts with `Debug question:`, it is diagnosing a defect and needs something only the user knows. Put the question to the user as a round, calling the Skill tool with `grilling`, with the agent's recommendation as the recommended answer. Write nothing to the plan's decision log, add no `For retro:` line and add no `## Retro notes` entry, because the question is about the defect and not a choice the plan missed. Resume the same agent with SendMessage as `Debug answer:` followed by the question and the answer, with the instruction to read `Debug answer:` in `SLICE.md`.
+
 ## When the gate stays red
 
 When the agent reports that the gate stayed red, it has left the red behaviour's attempt uncommitted and the behaviours that went green earlier committed. Fix nothing yourself. Tell the user the failing command, the kind of failure it reports, written as the bold phrase of the matching item below, and the commits already in `<start>..HEAD`, as `git log --oneline --reverse <start>..HEAD` prints them, or that there are none:

@@ -56,11 +56,15 @@ When the message gives `Premise answer:`, the user has answered the question you
 
 When the message gives `Debug:`, the user accepted the offer to debug a defect, and the message gives the failing command and its output. Keep your changes in the working tree and:
 
-1. Call the Skill tool with `diagnosing-bugs`, and stop it at a confirmed diagnosis and a reproduction, which are its Phases 1 to 4. Make no fix inside it.
+1. Call the Skill tool with `diagnosing-bugs`, and stop it at a confirmed diagnosis and a reproduction, which are its Phases 1 to 4. Make no fix inside it. When it needs something only the user knows about the defect, commit nothing, leave your changes in the working tree, and reply with `Debug question:` and the question, with the options you see and the one you would recommend.
 2. Call the Skill tool with `tdd`, with the same argument as the behaviour that was red (behaviour, seam, gate) plus the diagnosis, which starts a fresh count of three attempts.
 3. Finish the section of this file you stopped in, under that section's own rules. From a first build, that is the remaining behaviours, the commit that sets the row to `done`, and the reply under "Done". From `Findings:`, `Comment:` or `Rework:`, it is what that section says, so you add no second `done` commit and touch no plan that section leaves alone.
 
 A gate that is still red after step 2 goes to "A red gate", and its stop is relayed as it says.
+
+## Debug answer:
+
+When the message gives `Debug answer:`, the user has answered your `Debug question:`. Keep your changes in the working tree, call the Skill tool with `diagnosing-bugs` again and continue it from where you asked, with the answer, stopping at the same point as under `Debug:`. Then carry on with steps 2 and 3 of `Debug:`.
 
 ## Done
 
