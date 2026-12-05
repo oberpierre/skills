@@ -1,49 +1,66 @@
 #!/usr/bin/env bash
-# Human-in-the-loop reproduction loop.
-# Copy this file, edit the steps below, and run it.
-# The agent runs the script; the user follows prompts in their terminal.
+# Human-in-the-loop reproduction loop. Copy this file, edit the steps below, run it.
+# It reads no input, since an agent's shell has no terminal. Each run prints the
+# next unanswered prompt as JSON and exits 0. Ask the user, then run it again
+# with every answer so far as KEY=value arguments:
 #
-# Usage:
-#   bash hitl-loop.template.sh
+#   bash hitl-loop.template.sh                       -> first prompt
+#   bash hitl-loop.template.sh STEP_1=Done ERRORED=y -> next prompt
 #
-# Two helpers:
-#   step "<instruction>"          → show instruction, wait for Enter
-#   capture VAR "<question>"      → show question, read response into VAR
-#
-# At the end, captured values are printed as KEY=VALUE for the agent to parse.
-#
-# `capture` prints its value back to the terminal, where the agent reads it,
-# so capture observations, and leave signing in to the user as a `step`.
+# A prompt has kind (step or capture), key, question and options. An empty
+# options list means free text. When all are answered it prints
+# {"kind":"done","captured":{...}}, whatever the captures are named.
 
 set -euo pipefail
 
+declare -A ANS=()
+for kv in "$@"; do ANS["${kv%%=*}"]="${kv#*=}"; done
 CAPTURED=()
+N=0
 
-# Read from the terminal, since the agent runs this script with no terminal on stdin.
-step() {
-  printf '\n>>> %s\n' "$1"
-  read -r -p "    [Enter when done] " _ </dev/tty
+json() {
+  local s=${1//\\/\\\\}
+  s=${s//\"/\\\"}
+  s=${s//$'\n'/\\n}
+  s=${s//$'\t'/\\t}
+  s=${s//$'\r'/\\r}
+  printf '"%s"' "$s"
 }
 
-capture() {
-  local var="$1" question="$2" answer
-  printf '\n>>> %s\n' "$question"
-  read -r -p "    > " answer </dev/tty
-  printf -v "$var" '%s' "$answer"
+ask() { # ask KEY KIND QUESTION [OPTION...]
+  local key=$1 kind=$2 q=$3 first=1 o
+  shift 3
+  [[ -v ANS[$key] ]] && return 0
+  printf '{"kind":"%s","key":%s,"question":%s,"options":[' "$kind" "$(json "$key")" "$(json "$q")"
+  for o in "$@"; do ((first)) || printf ','; first=0; json "$o"; done
+  printf ']}\n'
+  exit 0
+}
+
+step() { N=$((N + 1)); ask "STEP_$N" step "$1" "Done" "Could not do it"; }
+
+capture() { # capture VAR "<question>" [OPTION...]
+  local var=$1 question=$2
+  shift 2
   CAPTURED+=("$var")
+  ask "$var" capture "$question" "$@"
 }
 
 # --- edit below ---------------------------------------------------------
 
 step "Open the app at http://localhost:3000 and sign in."
 
-capture ERRORED "Click the 'Export' button. Did it throw an error? (y/n)"
+capture ERRORED "Click the 'Export' button. Did it throw an error?" "y" "n"
 
 capture ERROR_MSG "Paste the error message (or 'none'):"
 
 # --- edit above ---------------------------------------------------------
 
-printf '\n--- Captured ---\n'
-for name in "${CAPTURED[@]}"; do
-  printf '%s=%s\n' "$name" "${!name}"
+printf '{"kind":"done","captured":{'
+first=1
+for k in "${CAPTURED[@]}"; do
+  ((first)) || printf ','
+  first=0
+  printf '%s:%s' "$(json "$k")" "$(json "${ANS[$k]}")"
 done
+printf '}}\n'
