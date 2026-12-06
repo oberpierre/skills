@@ -33,7 +33,7 @@ Take the findings from the latest report in this conversation of `challenge` or 
 - A `challenge` finding keeps its kind and rating. A `/code-review` finding rated `important` is an Important defect, one rated `nit` is Minor, and one marked `pre_existing` is listed in the report and never corrected.
 - **Critical and Important defects** are corrected without asking.
 - **Critical and Important questions** are kept for the report, with nothing corrected for them. The user answers one by running `/revise` again, and a question answered in this conversation is then an Important defect whose fix is that answer.
-- **Minor findings** are not corrected unless the argument picks them, and then they are corrected as Important defects. The rest are listed in the report, as `grilling` words Minor findings, keeping the IDs of the report the user is answering.
+- **Minor findings** are not corrected unless the argument picks them, and then they are corrected as Important defects. The rest are listed once in the report, with duplicates merged, as a list headed `Minor findings` where each has an ID in order, `M1`, `M2` and so on, its title and where it is. When the argument answers an earlier report, keep that report's IDs.
 
 ## Find each correction's commit
 
@@ -60,7 +60,7 @@ Check that `git log --oneline --reverse <built>..HEAD` shows no `fixup!` or `squ
 - the corrections, each with the commit it corrected, and whether it was folded into it or landed on top;
 - the `pre_existing` findings, left uncorrected;
 - the questions, as one round, calling the Skill tool with `grilling` with the findings, the user's answer given by running `/revise` again;
-- the Minor findings left, under that round, for the user to pick from with `/revise M1 M3`, left out when there are none;
+- the Minor findings left, as the list headed `Minor findings` above, for the user to pick from with `/revise M1 M3`, left out when there are none;
 - anything the agent could not verify.
 
 Ask the user to review the commits, and stop.
