@@ -18,11 +18,11 @@ Pushing at close used to be unconditional. It stays the default, and a repositor
 
 ## Note, 2026-12-03
 
-This used to allow `build` no push before close. A pull request's review comments arrive after close, with the branch already pushed, so `/revise <PR>` lands each correction on top and pushes it, which rewrites nothing and so needs no force.
+This used to allow `build` no push before close. A pull request's review comments arrive after close, with the branch already pushed, so `build`'s review command (now `/revise`), given a pull request, lands each correction on top and pushes it, which rewrites nothing and so needs no force.
 
 ## Note, 2026-12-04
 
-This used to let `/revise` fold every correction with a target, whether or not the branch was already on `origin`, which made the next plain push fail. A target reachable from `origin/<branch>` now stays unfolded.
+This used to let `build`'s review command (now `/revise`) fold every correction with a target, whether or not the branch was already on `origin`, which made the next plain push fail. A target reachable from `origin/<branch>` now stays unfolded.
 
 ## Note, 2026-12-06
 

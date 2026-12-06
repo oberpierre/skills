@@ -1,6 +1,6 @@
 ---
 name: revise
-description: Apply the findings of the last challenge or code review that you pick, or a pull request's unresolved review comments, as corrections on the branch you are on.
+description: Correct the defects of the last challenge or code review and the Minor findings you pick, or a pull request's unresolved review comments, as corrections on the branch you are on.
 argument-hint: "[M<n> ... | <PR>]"
 disable-model-invocation: true
 ---

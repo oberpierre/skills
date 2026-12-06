@@ -83,7 +83,7 @@ An adversarial review from a context that never saw how the artifact was made. A
 _Avoid_: review pass, critique
 
 **Revise**:
-Correcting the branch from the findings of a challenge or code review that the user picks, or from a pull request's unresolved review comments, run by `/revise`.
+Correcting the branch from the defects of a challenge or code review and the Minor findings the user picks, or from a pull request's unresolved review comments, run by `/revise`.
 _Avoid_: review, apply review
 
 **Lens**:

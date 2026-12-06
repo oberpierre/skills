@@ -28,7 +28,7 @@ You take part in grilling, in approving the slices and in reviewing each slice's
 | `slice` | you | Turns the decisions into a plan of vertical slices |
 | `build` | you | Builds slices serially, each in a fresh subagent, challenged before it stops |
 | `close` | you | Closes a finished plan: promotes decisions to ADRs, then opens the pull request or merges locally |
-| `revise` | you | Corrects the branch from the findings you pick, or from a pull request's review comments |
+| `revise` | you | Corrects a review's defects and the Minor findings you pick, or a pull request's review comments |
 | `retro` | you | Proposes improvements to the environment after a feature |
 | `wait-what` | you | Re-explains a message that did not land |
 | `grilling` | agent or you | Asks in numbered rounds, a recommended answer each, until a subject's decisions are made |
