@@ -1,6 +1,6 @@
 # Conventional Commits
 
-A condensed version of [Conventional Commits 1.0](https://www.conventionalcommits.org/en/v1.0.0/), written for an agent to apply.
+A condensed [Conventional Commits 1.0](https://www.conventionalcommits.org/en/v1.0.0/).
 
 ## Format
 
