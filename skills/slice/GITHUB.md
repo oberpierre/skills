@@ -26,7 +26,7 @@ gh issue create --title "<Behaviour>" --body "<body>" --parent <parent> [--block
 
 Then close the issue of every `done` slice with `gh issue close <n> --reason completed`.
 
-Add an `Issue` column after `Note`, holding `#<n>` for each slice, and write a `` **Issue:** #<parent> `` line under the plan's `**Branch:**` line. The parent stays open until `build` closes the plan.
+Add an `Issue` column after `Note`, holding `#<n>` for each slice, and write a `` **Issue:** #<parent> `` line under the plan's `**Branch:**` line. The parent stays open until `/close` closes the plan.
 
 ## Later runs: the table has an `Issue` column
 

@@ -1,7 +1,7 @@
 ---
 name: build
 description: Build one slice of a feature's plan, or every remaining slice, test-first and one commit per behaviour behind the gate, challenge the result, then stop for your review.
-argument-hint: "[plan] [S<n> [comment] | close]"
+argument-hint: "[plan] [S<n> [comment]]"
 disable-model-invocation: true
 ---
 
@@ -11,7 +11,6 @@ Read `ARGUMENTS.md` in this skill's folder first and follow it: it says which pl
 
 - `S<n>` alone builds that slice from the feature's plan, with the sections below.
 - `S<n>` followed by words is a review comment, and builds nothing: see "When the slice is a rework, or there is a review comment".
-- `close` follows `CLOSE.md`.
 - A plan alone follows `FEATURE.md`, which builds every remaining slice with the sections below.
 - A slice whose Acceptance test cell starts with `manual:` is never built: follow `MANUAL.md` for it, wherever it comes up.
 - No other word follows `LIST.md`, which lists the slices of the plan, or of every plan, and suggests the next one. Skip everything below.

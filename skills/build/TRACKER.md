@@ -1,6 +1,6 @@
 # Closing slice issues
 
-Only when `tracker` is `github`. `build` closes each issue once, at the stop `SKILL.md` describes under "Stopping for review", for a slice and for a rework alike, and close is the backstop for any issue a stop missed, as `CLOSE.md` says.
+Only when `tracker` is `github`. `build` closes each issue once, at the stop `SKILL.md` describes under "Stopping for review", for a slice and for a rework alike.
 
 - Inside `/build <plan>` the stop is the final one. Every issue closes there, a rework's removed rows included, once the whole-branch challenge and its gate rerun are green, and none closes as its slice reaches `done` within the run.
 - A single-slice `/build S<n>` closes at its own stop.

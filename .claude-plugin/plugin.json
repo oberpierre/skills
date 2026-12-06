@@ -10,5 +10,5 @@
   "repository": "https://github.com/oberpierre/skills",
   "license": "MIT",
   "keywords": ["engineering", "skills", "grilling", "tdd", "atomic-commits"],
-  "skills": ["./skills/build", "./skills/challenge", "./skills/diagnosing-bugs", "./skills/grill", "./skills/grilling", "./skills/is-config-sane", "./skills/pr", "./skills/prototype", "./skills/retro", "./skills/revise", "./skills/setup", "./skills/slice", "./skills/tdd", "./skills/wait-what"]
+  "skills": ["./skills/build", "./skills/challenge", "./skills/close", "./skills/diagnosing-bugs", "./skills/grill", "./skills/grilling", "./skills/is-config-sane", "./skills/pr", "./skills/prototype", "./skills/retro", "./skills/revise", "./skills/setup", "./skills/slice", "./skills/tdd", "./skills/wait-what"]
 }

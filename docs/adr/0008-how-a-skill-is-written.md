@@ -2,7 +2,7 @@
 
 **Invocation.** A skill that has side effects or needs the user is user-invoked, with `disable-model-invocation: true`, and its description is written for a person browsing the `/` menu. A skill that holds a discipline or reference worth applying unasked is model-invoked, and its description says when to use it. A skill can call only model-invoked skills, so anything another skill composes is model-invoked.
 
-User-invoked: `setup`, `grill`, `slice`, `build`, `revise`, `retro`, `wait-what`. Model-invoked: `grilling`, `challenge`, `tdd`, `is-config-sane`, `pr`, `prototype`, `diagnosing-bugs`.
+User-invoked: `setup`, `grill`, `slice`, `build`, `close`, `revise`, `retro`, `wait-what`. Model-invoked: `grilling`, `challenge`, `tdd`, `is-config-sane`, `pr`, `prototype`, `diagnosing-bugs`.
 
 **Composition.** A skill calls another with an explicit instruction, "Call the Skill tool with `tdd`", one skill per call. It never links into another skill's folder, since material a skill owns is reached by calling that skill. The commit-style presets in `build/styles/` are the exception, being data that any skill may read. Two skills that must each work on their own may each state a step they both run, written for that skill, because neither can call the other, whereas one skill still states a rule once. A called skill shares the caller's context, so a step that needs a fresh one dispatches a subagent instead, handing it pointers rather than pasted content.
 

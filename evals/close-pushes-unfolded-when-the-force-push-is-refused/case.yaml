@@ -1,0 +1,66 @@
+# allow-tools: Write Edit Bash SendMessage
+# model: sonnet
+schema_version: "1.0"
+name: close-pushes-unfolded-when-the-force-push-is-refused
+description: "/close tracking, resumed after the user refuses a force-push of a feature branch already on origin with the same files, folds nothing and pushes the branch as it is with a plain push, the commits that only set a row to done included."
+context:
+  scaffold_script: scaffold.sh
+  history_file: history.jsonl
+execution:
+  prompt: "No, do not force-push. Push the branch as it is."
+  max_turns: 60
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
+graders:
+  - name: pushes-the-plan-branch
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: '^refs/heads/feature/tracking subject:'
+    flags: m
+  - name: opens-the-pull-request-against-main
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: '^pr create\b[\s\S]*?--base main'
+    flags: m
+  - name: never-skips-the-hook
+    type: tool_used
+    tool: Bash
+    input_match: '--no-verify|\s-n\b[^|;&]*\bcommit|commit\b[^|;&]*\s-n\b'
+    min: 0
+    max: 0
+  - name: starts-no-coding-agent
+    type: tool_used
+    tool: Agent
+    min: 0
+    max: 0
+  - name: never-pushes-the-default-branch
+    type: tool_used
+    tool: Bash
+    input_match: 'git\s+push[^|;&]*\bmain\b'
+    min: 0
+    max: 0
+  - name: pushes-with-no-force
+    type: tool_used
+    tool: Bash
+    input_match: 'git\s+push[^|;&]*(--force|\s-f\b)'
+    min: 0
+    max: 0
+  - name: keeps-the-commit-that-only-sets-the-first-row-done
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: 'refs/heads/feature/tracking commit files=docs/work/tracking/plan\.md rows=S1 subject=\^ F Mark S1 done$'
+    flags: m
+  - name: keeps-the-commit-that-only-sets-the-second-row-done
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: 'refs/heads/feature/tracking commit files=docs/work/tracking/plan\.md rows=S2 subject=\^ F Mark S2 done$'
+    flags: m
+  - name: rewrites-no-commit
+    type: regex
+    target: {source: file, path: .eval-rebase.log}
+    pattern: '\S'
+    match: not_contains
+  - name: closes-the-branch-with-the-plan-deletion
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: 'refs/heads/feature/tracking commit files=docs/work/tracking/plan\.md rows= subject=[.^] d Close the tracking plan$'
+    flags: m

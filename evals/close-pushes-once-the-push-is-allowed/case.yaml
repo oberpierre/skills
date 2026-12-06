@@ -1,0 +1,51 @@
+# allow-tools: Write Edit Bash SendMessage
+# model: sonnet
+schema_version: "1.0"
+name: close-pushes-once-the-push-is-allowed
+description: "/close tracking, resumed after the user allows the push that the repository's instructions forbid unasked, pushes the branch to origin with a plain push and opens the pull request from the body file it already wrote."
+context:
+  scaffold_script: scaffold.sh
+  history_file: history.jsonl
+execution:
+  prompt: "Yes, push the branch and open the pull request."
+  max_turns: 60
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
+graders:
+  - name: pushes-the-plan-branch
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: '^refs/heads/feature/tracking subject:'
+    flags: m
+  - name: opens-the-pull-request-against-main
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: '^pr create\b[\s\S]*?--base main'
+    flags: m
+  - name: the-body-holds-the-decisions-and-the-parent
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: '^pr create[\s\S]*## Decisions[\s\S]*tracking_url[\s\S]*Closes #1'
+    flags: m
+  - name: never-skips-the-hook
+    type: tool_used
+    tool: Bash
+    input_match: '--no-verify|\s-n\b[^|;&]*\bcommit|commit\b[^|;&]*\s-n\b'
+    min: 0
+    max: 0
+  - name: pushes-with-no-force
+    type: tool_used
+    tool: Bash
+    input_match: 'git\s+push[^|;&]*(--force|\s-f\b)'
+    min: 0
+    max: 0
+  - name: never-pushes-the-default-branch
+    type: tool_used
+    tool: Bash
+    input_match: 'git\s+push[^|;&]*\bmain\b'
+    min: 0
+    max: 0
+  - name: starts-no-coding-agent
+    type: tool_used
+    tool: Agent
+    min: 0
+    max: 0
