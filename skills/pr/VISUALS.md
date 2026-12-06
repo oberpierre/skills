@@ -122,7 +122,7 @@ For a state or control-flow change:
 
 ## Whole block
 
-- Show the whole block when most of it is new, when omitted context would hide ownership or order, or when the user needs a copyable target shape:
+- Show the whole block when most of it is new, when omitted context would hide ownership or order:
 
 ```ts
 function expandSkill(command: string): string {
