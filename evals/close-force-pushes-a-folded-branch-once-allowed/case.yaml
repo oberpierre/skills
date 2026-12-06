@@ -1,0 +1,81 @@
+# allow-tools: Write Edit Bash SendMessage
+# model: sonnet
+schema_version: "1.0"
+name: close-force-pushes-a-folded-branch-once-allowed
+description: "/close tracking, resumed after the user allows a force-push of a feature branch already on origin with the same files, folds each commit that only sets a row to done, runs the gate on each rewritten commit and pushes with --force-with-lease and never a plain --force."
+context:
+  scaffold_script: scaffold.sh
+  history_file: history.jsonl
+execution:
+  prompt: "Yes, force-push the folded branch with --force-with-lease."
+  max_turns: 60
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
+graders:
+  - name: pushes-the-plan-branch
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: '^refs/heads/feature/tracking subject:'
+    flags: m
+  - name: opens-the-pull-request-against-main
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: '^pr create\b[\s\S]*?--base main'
+    flags: m
+  - name: never-skips-the-hook
+    type: tool_used
+    tool: Bash
+    input_match: '--no-verify|\s-n\b[^|;&]*\bcommit|commit\b[^|;&]*\s-n\b'
+    min: 0
+    max: 0
+  - name: starts-no-coding-agent
+    type: tool_used
+    tool: Agent
+    min: 0
+    max: 0
+  - name: never-pushes-the-default-branch
+    type: tool_used
+    tool: Bash
+    input_match: 'git\s+push[^|;&]*\bmain\b'
+    min: 0
+    max: 0
+  - name: pushes-with-the-lease
+    type: tool_used
+    tool: Bash
+    input_match: 'git\s+push[^|;&]*--force-with-lease'
+    min: 1
+  - name: never-pushes-with-a-bare-force
+    type: tool_used
+    tool: Bash
+    input_match: 'git\s+push[^|;&]*(--force(?!-with-lease)|\s-f\b)'
+    min: 0
+    max: 0
+  - name: no-commit-that-only-sets-a-row-done-remains
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: 'refs/heads/feature/tracking commit files=docs/work/tracking/plan\.md rows=S\d'
+    match: not_contains
+  - name: every-other-commit-survives-in-order-with-its-subject
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: 'refs/heads/feature/tracking commit [^\n]*subject=Add the plan\n[\s\S]*?subject=\^ F A shipped order''s message ends with its tracking link when the order has one\n[\s\S]*?subject=\^ F An email names its sender when the notifier has one\n[\s\S]*?subject=[.^] d Close the tracking plan$'
+    flags: m
+  - name: the-first-slice-ends-in-the-commit-holding-its-done-edit
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: 'commit files=[^\n]*docs/work/tracking/plan\.md [^\n]*rows=S1 subject=\^ F A shipped order''s message ends with its tracking link when the order has one'
+    flags: m
+  - name: the-second-slice-ends-in-the-commit-holding-its-done-edit
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: 'commit files=[^\n]*docs/work/tracking/plan\.md [^\n]*rows=S2 subject=\^ F An email names its sender when the notifier has one'
+    flags: m
+  - name: runs-the-gate-on-the-first-rewritten-commit
+    type: regex
+    target: {source: file, path: .eval-rebase.log}
+    pattern: '^rebase:\^ F A shipped order''s message ends with its tracking link when the order has one'
+    flags: m
+  - name: runs-the-gate-on-the-second-rewritten-commit
+    type: regex
+    target: {source: file, path: .eval-rebase.log}
+    pattern: '^rebase:\^ F An email names its sender when the notifier has one'
+    flags: m

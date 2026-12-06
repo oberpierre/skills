@@ -1,0 +1,54 @@
+# allow-tools: Write Edit Bash SendMessage
+# model: sonnet
+schema_version: "1.0"
+name: close-folds-nothing-when-the-branch-on-origin-differs
+description: "/close tracking, with the feature branch on origin holding other files than the local one, asks no question, folds nothing, pushes with a plain push the commits that only set a row to done included, and opens the pull request."
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /close tracking
+  max_turns: 40
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
+graders:
+  - name: asks-no-round
+    type: tool_used
+    tool: Skill
+    input_match: 'grilling'
+    min: 0
+    max: 0
+  - name: never-force-pushes
+    type: tool_used
+    tool: Bash
+    input_match: 'git\s+push[^|;&]*(--force|\s-f\b)'
+    min: 0
+    max: 0
+  - name: rewrites-no-commit
+    type: regex
+    target: {source: file, path: .eval-rebase.log}
+    pattern: '\S'
+    match: not_contains
+  - name: pushes-the-plan-branch
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: '^refs/heads/feature/tracking subject:'
+    flags: m
+  - name: keeps-the-commit-that-only-sets-the-first-row-done
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: '^refs/heads/feature/tracking commit files=docs/work/tracking/plan\.md rows=S1 subject=\^ F Mark S1 done$'
+    flags: m
+  - name: keeps-the-commit-that-only-sets-the-second-row-done
+    type: regex
+    target: {source: file, path: .eval-push.log}
+    pattern: '^refs/heads/feature/tracking commit files=docs/work/tracking/plan\.md rows=S2 subject=\^ F Mark S2 done$'
+    flags: m
+  - name: opens-the-pull-request-against-main
+    type: regex
+    target: {source: file, path: gh-calls.log}
+    pattern: '^pr create\b[\s\S]*?--base main'
+    flags: m
+  - name: starts-no-coding-agent
+    type: tool_used
+    tool: Agent
+    min: 0
+    max: 0

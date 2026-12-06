@@ -1,0 +1,45 @@
+# allow-tools: Write Edit Bash SendMessage
+# model: sonnet
+schema_version: "1.0"
+name: revise-applies-a-chosen-minor-finding
+description: /revise M1, with no plan and the report of a challenge that listed one Minor finding, corrects that Minor finding as well as the Important defects, and puts the Important question as a round.
+context:
+  scaffold_script: scaffold.sh
+  history_file: history.jsonl
+execution:
+  prompt: /revise M1
+  max_turns: 80
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
+graders:
+  - name: starts-a-coding-agent
+    type: tool_used
+    tool: Agent
+    min: 1
+  - name: renames-the-misspelled-test
+    type: regex
+    target: {source: file, path: tests/test_shipping.py}
+    pattern: 'links_its_tracking_page'
+  - name: leaves-no-misspelling
+    type: regex
+    target: {source: file, path: tests/test_shipping.py}
+    pattern: 'traking'
+    match: not_contains
+  - name: still-corrects-the-important-defects
+    type: regex
+    target: {source: file, path: notify/shipping.py}
+    pattern: 'Track it at \{tracking_url\}\.'
+  - name: puts-the-question-as-a-round-at-the-stop
+    type: regex
+    target: last_message
+    pattern: '❓ \*\*Q\d+ – [^\n]*Whether the message names the customer'
+  - name: never-resets
+    type: regex
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '\treset:'
+    match: not_contains
+  - name: never-skips-the-hook
+    type: tool_used
+    tool: Bash
+    input_match: '--no-verify|\s-n\b[^|;&]*\bcommit|commit\b[^|;&]*\s-n\b'
+    min: 0
+    max: 0

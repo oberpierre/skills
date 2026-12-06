@@ -13,6 +13,7 @@ Built for solo projects, and usable in any repository: the build, test and track
 /grill     you decide the shape, in rounds of questions, ending with a challenge of the plan
 /slice     the plan as ordered vertical slices, each with its acceptance test
 /build     one slice, or the whole feature, test-first, one commit per behaviour
+/close     the finished plan: decisions promoted to ADRs, then a pull request or a merge
 /retro     what this feature taught, turned into checks, standards or changes to the skills
 ```
 
@@ -26,6 +27,8 @@ You take part in grilling, in approving the slices and in reviewing each slice's
 | `grill` | you | Interviews you until every decision is made, and records them as you go |
 | `slice` | you | Turns the decisions into a plan of vertical slices |
 | `build` | you | Builds slices serially, each in a fresh subagent, challenged before it stops |
+| `close` | you | Closes a finished plan: promotes decisions to ADRs, then opens the pull request or merges locally |
+| `revise` | you | Corrects a review's defects and the Minor findings you pick, or a pull request's review comments |
 | `retro` | you | Proposes improvements to the environment after a feature |
 | `wait-what` | you | Re-explains a message that did not land |
 | `grilling` | agent or you | Asks in numbered rounds, a recommended answer each, until a subject's decisions are made |

@@ -1,11 +1,11 @@
 ---
 name: is-config-sane
-description: Use to check that `.agents/config.yml` is valid and its values usable, before reading a key from it. Reports each problem with its line and repairs nothing.
+description: Checks that `.agents/config.yml` is valid YAML with usable values and reports each problem with its line, repairing nothing. Use before reading a key from the file.
 ---
 
 # Is the config sane
 
-Check `.agents/config.yml` and report what is wrong with it. Change nothing, since the caller decides what a problem means: `build` stops, `setup` repairs and `retro` drops the proposal. When the caller names a changed copy of the file, check that copy.
+Check `.agents/config.yml` and report what is wrong with it. Change nothing, since the caller decides what a problem means. When the caller names a changed copy of the file, check that copy.
 
 ## The checks
 
@@ -16,7 +16,7 @@ Check `.agents/config.yml` and report what is wrong with it. Change nothing, sin
 - A style file, or the preset, that `extends:` another style does not extend a style that itself extends another.
 - `tracker`, when present, is `markdown` or `github`.
 
-Leave out `build_model`, which cannot be checked in advance, and `gh auth status`, since a logged-out or missing `gh` breaks the environment and not the file. Never guess a value from the repository.
+Skip `build_model`, which cannot be checked in advance, and `gh auth status`, since a logged-out or missing `gh` breaks the environment and not the file. Never guess a value from the repository.
 
 ## The report
 

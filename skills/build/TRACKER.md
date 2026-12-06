@@ -1,11 +1,11 @@
 # Closing slice issues
 
-Only when `tracker` is `github`. `build` closes each issue once, at the stop `SKILL.md` describes under "Stopping for review", for a slice and for a rework alike, and close is the backstop for any issue a stop missed, as `CLOSE.md` says.
+Only when `tracker` is `github`. Close each issue once, at the stop `SKILL.md` describes under "Stopping for review", for a slice and for a rework alike.
 
 - Inside `/build <plan>` the stop is the final one. Every issue closes there, a rework's removed rows included, once the whole-branch challenge and its gate rerun are green, and none closes as its slice reaches `done` within the run.
 - A single-slice `/build S<n>` closes at its own stop.
 
-The plan stays the source of truth and an issue only mirrors its row, so close an issue only after the table says so, and find it only by the number in the slice's `Issue` cell, never by searching GitHub. Run each command through Bash, one call per command.
+An issue mirrors its row, so close it only after the table says so, and find it only by the number in the slice's `Issue` cell, never by searching GitHub. Run each command through Bash, one call per command.
 
 ## A slice that is done
 
@@ -15,7 +15,7 @@ Once the stop's check shows the slice marked `done`, which is after the challeng
 gh issue close <n> --reason completed
 ```
 
-This holds for a rework that returns a row to `done` too, since `/slice` reopened that issue when it marked the row, and for the surviving row of a squash. Close nothing while the gate is red or the run stopped early, because the slice is not done then.
+This holds for a rework that returns a row to `done`, whose issue `/slice` reopened, and for the surviving row of a squash. Close nothing while the gate is red or the run stopped early.
 
 ## A manual slice
 
@@ -36,4 +36,4 @@ gh issue close <n> --reason "not planned" --comment "<comment>"
 - For a squash, the comment names the slice that absorbed it: `Absorbed by S<m>`, using the surviving row's id.
 - For a revert, the comment is `Reverted by rework of S<n>`, naming the slice whose rework reverted it.
 
-Read the removed row's issue number from the table before the rework rewrites it, since the row is gone afterwards.
+Read the removed row's issue number before the rework rewrites the table, since the row is gone afterwards.

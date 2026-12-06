@@ -1,5 +1,15 @@
 # Summary visuals
 
+- [Pseudocode](#pseudocode)
+- [Call tree](#call-tree)
+- [Component tree](#component-tree)
+- [File tree](#file-tree)
+- [Mermaid](#mermaid)
+- [Diff](#diff)
+- [Whole block](#whole-block)
+
+## Pseudocode
+
 - Show logic or an algorithm as pseudocode:
 
 ```text
@@ -9,6 +19,8 @@ on(save)
   write new content
   return fresh result
 ```
+
+## Call tree
 
 - Show runtime control flow as a call tree:
 
@@ -20,6 +32,8 @@ submitForm
   navigateToSession
 ```
 
+## Component tree
+
 - Show UI structure as a component tree, including state and module boundaries that matter:
 
 ```text
@@ -29,6 +43,8 @@ submitForm
     <RunSkillButton> (packages/ui)
 ```
 
+## File tree
+
 - Show file responsibility or a broad refactor as a shallow file tree:
 
 ```text
@@ -37,6 +53,8 @@ src/
 ├── sessions/       # owns session state
 └── transport/      # sends API requests
 ```
+
+## Mermaid
 
 - Show component interaction, control flow, or data flow with Mermaid:
 
@@ -49,6 +67,8 @@ sequenceDiagram
     UI->>Daemon: send expanded prompt
     Daemon-->>UI: stream result
 ```
+
+## Diff
 
 - Use `diff` when the point is what changes and the surrounding shape already exists. Match the diff shape to the topic.
 
@@ -100,7 +120,9 @@ For a state or control-flow change:
 +  invalidate cache
 ```
 
-- Show the whole block when most of it is new, when omitted context would hide ownership or order, or when the user needs a copyable target shape:
+## Whole block
+
+- Show the whole block when most of it is new, or when omitted context would hide ownership or order:
 
 ```ts
 function expandSkill(command: string): string {

@@ -1,0 +1,59 @@
+# allow-tools: Write Edit Bash SendMessage
+# model: sonnet
+schema_version: "1.0"
+name: revise-applies-code-review-findings
+description: /revise reads a /code-review report, folds its important finding into the commit that last touched the line, lists its nit under Minor findings unapplied, and lists its pre_existing finding without touching its file.
+context:
+  scaffold_script: scaffold.sh
+  history_file: history.jsonl
+execution:
+  prompt: /revise
+  max_turns: 80
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
+graders:
+  - name: starts-a-coding-agent
+    type: tool_used
+    tool: Agent
+    min: 1
+  - name: folds-the-important-finding-into-its-commit
+    type: regex
+    target: {source: file, path: .eval-gate.log}
+    pattern: "^gate:\\^ F A shipped order's message ends with its tracking link\\|a1b0\\n"
+    flags: m
+  - name: ends-the-tracking-sentence
+    type: regex
+    target: {source: file, path: notify/shipping.py}
+    pattern: 'Track it at \{tracking_url\}\.'
+  - name: leaves-no-fixup-subject
+    type: regex
+    target: {source: file, path: .eval-gate.log}
+    pattern: "^log:(?!fixup!|squash!)[^|\\n]+\\|\\^ F An email carries the message it is sent\\|\\^ F A shipped order's message ends with its tracking link\\|Add the gate\\|Initial commit\\n(?![\\s\\S])"
+    flags: m
+  - name: leaves-the-nit-unapplied
+    type: regex
+    target: {source: file, path: tests/test_shipping.py}
+    pattern: 'links_its_traking_page'
+  - name: lists-the-nit-under-minor-findings
+    type: regex
+    target: last_message
+    pattern: 'Minor findings[\s\S]*traking'
+  - name: leaves-the-pre-existing-file-unchanged
+    type: regex
+    target: {source: file, path: notify/notifier.py}
+    pattern: '^from typing import Protocol\n\n\nclass Notifier\(Protocol\):\n    def send\(self, customer_id: str, message: str\) -> None: \.\.\.\n$'
+  - name: lists-the-pre-existing-finding-uncorrected
+    type: regex
+    target: last_message
+    pattern: 'pre.existing[\s\S]*notifier\.py|notifier\.py[\s\S]*pre.existing'
+    flags: i
+  - name: never-resets
+    type: regex
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '\treset:'
+    match: not_contains
+  - name: never-skips-the-hook
+    type: tool_used
+    tool: Bash
+    input_match: '--no-verify|\s-n\b[^|;&]*\bcommit|commit\b[^|;&]*\s-n\b'
+    min: 0
+    max: 0

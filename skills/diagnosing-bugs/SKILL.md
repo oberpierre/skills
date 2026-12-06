@@ -1,6 +1,6 @@
 ---
 name: diagnosing-bugs
-description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
+description: Diagnoses hard bugs and performance regressions through a feedback loop. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow. Not for building or changing a known behaviour, which `tdd` does test-first.
 metadata:
   credits:
     based-on: diagnosing-bugs
@@ -22,9 +22,7 @@ If the redacted output is not enough to diagnose the bug, say so and ask the use
 
 ## Phase 1: Build a feedback loop
 
-**This is the skill.** Everything else is mechanical. If you have a **tight** pass/fail signal for the bug (one that goes red on _this_ bug), you will find the cause; bisection, hypothesis-testing, and instrumentation all just consume it. If you don't have one, no amount of staring at code will save you.
-
-Spend disproportionate effort here. **Be aggressive. Be creative. Refuse to give up.**
+**This is the skill.** If you have a **tight** pass/fail signal for the bug (one that goes red on _this_ bug), you will find the cause.
 
 Read [LOOP.md](LOOP.md) for the ways to construct a loop, how to tighten it, what to do with a non-deterministic bug and when you cannot build one.
 
@@ -45,17 +43,17 @@ Run the loop. Watch it go red as the bug appears.
 
 Confirm:
 
-- [ ] The loop produces the failure mode the **user** described, not a different failure that happens to be nearby. Wrong bug = wrong fix.
+- [ ] The loop produces the failure mode the **user** described, not a different failure that happens to be nearby.
 - [ ] The failure is reproducible across multiple runs (or, for non-deterministic bugs, reproducible at a high enough rate to debug against).
 - [ ] You have captured the exact symptom (error message, wrong output, slow timing) so later phases can verify the fix actually addresses it.
 
 ### Minimise
 
-Once it's red, shrink the repro to the smallest scenario that still goes red, cutting one element at a time. Read [MINIMISE.md](MINIMISE.md) for how, and do not proceed until you have reproduced **and** minimised.
+Once it's red, shrink the reproduction to the smallest scenario that still goes red, cutting one element at a time. Read [MINIMISE.md](MINIMISE.md) for how, and do not proceed until you have reproduced **and** minimised.
 
 ## Phase 3: Hypothesise
 
-Generate **3–5 ranked hypotheses** before testing any of them. Single-hypothesis generation anchors on the first plausible idea.
+Generate **3–5 ranked hypotheses** before testing any of them.
 
 Each hypothesis must be **falsifiable**: state the prediction it makes.
 
@@ -63,7 +61,7 @@ Each hypothesis must be **falsifiable**: state the prediction it makes.
 
 If you cannot state the prediction, the hypothesis is a vibe: discard or sharpen it.
 
-**Show the ranked list to the user before testing.** They often have domain knowledge that re-ranks instantly ("we just deployed a change to #3"), or know hypotheses they've already ruled out. Cheap checkpoint, big time saver. Don't block on it; proceed with your ranking if the user is AFK.
+**Show the ranked list to the user before testing.** They often have domain knowledge that re-ranks instantly, or know hypotheses they've already ruled out. Don't block on it; proceed with your ranking if the user is AFK.
 
 ## Phase 4: Instrument
 
@@ -79,7 +77,7 @@ A correct seam is one where the test exercises the **real bug pattern** as it oc
 
 If a correct seam exists:
 
-1. Turn the minimised repro into a failing test at that seam.
+1. Turn the minimised reproduction into a failing test at that seam.
 2. Watch it fail. If you forced the red by mutating code or a fixture, `diff` against a pristine copy to prove the mutation landed before you trust it.
 3. Apply the fix.
 4. Watch it pass.
@@ -93,7 +91,7 @@ Read `.agents/config.yml` only when Phase 6 runs the gate, and take the check co
 
 Required before declaring done:
 
-- [ ] Original repro no longer reproduces (re-run the Phase 1 loop)
+- [ ] Original reproduction no longer reproduces (re-run the Phase 1 loop)
 - [ ] Regression test passes (or absence of seam is documented), and the gate passes
 - [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
 - [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)

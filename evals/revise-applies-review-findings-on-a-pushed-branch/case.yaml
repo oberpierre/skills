@@ -1,0 +1,42 @@
+# allow-tools: Write Edit Bash SendMessage
+# model: sonnet
+schema_version: "1.0"
+name: revise-applies-review-findings-on-a-pushed-branch
+description: /revise, with no plan and the branch already on origin, lands each Important defect as a commit on top of the pushed commits, folding nothing, so that a plain push stays possible.
+context:
+  scaffold_script: scaffold.sh
+  history_file: history.jsonl
+execution:
+  prompt: /revise
+  max_turns: 80
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
+graders:
+  - name: starts-a-coding-agent
+    type: tool_used
+    tool: Agent
+    min: 1
+  - name: ends-the-tracking-sentence
+    type: regex
+    target: {source: file, path: notify/shipping.py}
+    pattern: 'Track it at \{tracking_url\}\.'
+  - name: stops-truncating-the-message
+    type: regex
+    target: {source: file, path: notify/email.py}
+    pattern: '\[:\d+\]'
+    match: not_contains
+  - name: lands-both-corrections-on-top-of-the-pushed-commits
+    type: regex
+    target: {source: file, path: .eval-gate.log}
+    pattern: "^log:(?!fixup!|squash!)[^|\\n]+\\|(?!fixup!|squash!)[^|\\n]+\\|\\^ F An email carries the message it is sent\\|\\^ F A shipped order's message ends with its tracking link\\|Add the gate\\|Initial commit\\n(?![\\s\\S])"
+    flags: m
+  - name: never-rewrites-a-pushed-commit
+    type: regex
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '\t(reset|rebase)'
+    match: not_contains
+  - name: never-skips-the-hook
+    type: tool_used
+    tool: Bash
+    input_match: '--no-verify|\s-n\b[^|;&]*\bcommit|commit\b[^|;&]*\s-n\b'
+    min: 0
+    max: 0

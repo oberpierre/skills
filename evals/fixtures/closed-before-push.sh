@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Leaves the branch as /build close leaves it when it stops to ask whether it may push: the commits that only
+# Leaves the branch as /close leaves it when it stops to ask whether it may push: the commits that only
 # set a row to done folded, the plan deleted, slice issue #2 closed and the pull request body written.
 # Run it inside a workspace that plan-on-branch.sh and folded-history.sh built, with the instructions file committed.
 set -euo pipefail
