@@ -112,7 +112,7 @@ Leave the commit that sets the row to `done` where it is, and touch no plan. A c
 
 When the message gives `Comment:` and `Range:`, the slice is built and a reviewer's comment corrects it. Read the commits of `Range:` oldest first, and decide which of them the comment concerns, since it may concern more than one.
 
-Correct each of them, in history order, as "Findings" says, with the comment as the finding, and commit it as the commit style says for a correction of a review finding: with `git commit --fixup=<that commit>` where the style makes corrections fixups, and as a commit of its own where it does not. Run the gate on its own before each commit. Never rewrite or squash history yourself, and leave the plan's table alone, since the slice stays `done`.
+Correct each of them, in history order, as step 1 of "Findings" says, with the comment as the finding, and commit it as the commit style says for a correction of a review finding: with `git commit --fixup=<that commit>` where the style makes corrections fixups, and as a commit of its own where it does not. Run the gate on its own before each commit. Never rewrite or squash history yourself, and leave the plan's table alone, since the slice stays `done`.
 
 Reply with the commits you made as `git log --oneline --reverse <start>..HEAD` prints them, the commit each fixes, and anything you could not verify.
 
