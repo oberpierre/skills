@@ -51,11 +51,11 @@ Gate: <gate command>
 Commit style: <absolute path of the style file>
 ```
 
-Fold the corrections as `FOLD.md` says, with `<base>` the parent of the oldest target. Skip the fold when no defect has a target.
+When the agent reports a stop instead of its commits, relay the stop to the user, fold nothing and stop, since its red changes are left in the working tree. Otherwise fold the corrections as `FOLD.md` says, with `<base>` the parent of the oldest target, and skip the fold when no defect has a target.
 
 ## Report
 
-Check that `git log --oneline --reverse <built>..HEAD` shows no `fixup!` or `squash!` subject. When the agent reports a stop instead, relay it to the user, and stop. Otherwise report:
+Check that `git log --oneline --reverse <built>..HEAD` shows no `fixup!` or `squash!` subject. Then report:
 
 - the corrections, each with the commit it corrected, and whether it was folded into it or landed on top;
 - the `pre_existing` findings, left uncorrected;
