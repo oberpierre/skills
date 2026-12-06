@@ -1,6 +1,6 @@
 # Applying a pull request's review comments
 
-`/revise <PR>` corrects the head branch of an open pull request from its unresolved review threads. Do the config, working tree and default branch steps of "Before correcting" in `SKILL.md`, except stopping on the default branch.
+`/revise <PR>` corrects the head branch of an open pull request from its unresolved review threads. Do steps 1 to 4 of "Before correcting" in `SKILL.md`, so the config is checked and `gate`, `commit_style` and `build_model` are read, except that step 4 does not stop on the default branch, since the pull request's own branch is checked below.
 
 ## Before correcting
 
