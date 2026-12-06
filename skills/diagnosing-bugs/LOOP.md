@@ -13,21 +13,17 @@
 9. **Differential loop.** Run the same input through old-version vs new-version (or two configs) and diff outputs.
 10. **HITL bash script.** Last resort. If a human must click, drive _them_ with `scripts/hitl-loop.template.sh` so the loop is still structured. The script reads no input: run it, ask the user the prompt it prints with the harness's question tool, or as a message that ends your turn when there is none, then run it again with the answers so far as `KEY=value` arguments, until it prints `done` with the captured values, or `blocked` when the user could not do a step, which is a stop. Inside a subagent, hand the prompt to your caller. With no user present, stop and say that a person is needed.
 
-Build the right feedback loop, and the bug is 90% fixed.
-
 ## Tighten the loop
 
-Treat the loop as a product. Once you have _a_ loop, **tighten** it:
+Once you have a loop, **tighten** it:
 
 - Can I make it faster? (Cache setup, skip unrelated init, narrow the test scope.)
 - Can I make the signal sharper? (Assert on the specific symptom, not "didn't crash".)
 - Can I make it more deterministic? (Pin time, seed RNG, isolate filesystem, freeze network.)
 
-A 30-second flaky loop is barely better than no loop; a 2-second deterministic one is tight, a debugging superpower.
-
 ## Non-deterministic bugs
 
-The goal is not a clean repro but a **higher reproduction rate**. Loop the trigger 100×, parallelise, add stress, narrow timing windows, inject sleeps. A 50%-flake bug is debuggable; 1% is not, so keep raising the rate until it's debuggable.
+The goal is not a clean reproduction but a **higher reproduction rate**. Loop the trigger 100×, parallelise, add stress, narrow timing windows, inject sleeps. Keep raising the rate until the bug is debuggable.
 
 ## When you genuinely cannot build a loop
 
