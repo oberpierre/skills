@@ -4,7 +4,7 @@
 
 User-invoked: `setup`, `grill`, `slice`, `build`, `retro`, `wait-what`. Model-invoked: `grilling`, `challenge`, `tdd`, `is-config-sane`, `pr`, `prototype`, `diagnosing-bugs`.
 
-**Composition.** A skill calls another with an explicit instruction, "Call the Skill tool with `tdd`", one skill per call. It never links into another skill's folder, since material a skill owns is reached by calling that skill. The commit-style presets in `build/styles/` are the exception, being data that any skill may read. A called skill shares the caller's context, so a step that needs a fresh one dispatches a subagent instead, handing it pointers rather than pasted content.
+**Composition.** A skill calls another with an explicit instruction, "Call the Skill tool with `tdd`", one skill per call. It never links into another skill's folder, since material a skill owns is reached by calling that skill. The commit-style presets in `build/styles/` are the exception, being data that any skill may read. Two skills that must each work on their own may each state a step they both run, written for that skill, because neither can call the other, whereas one skill still states a rule once. A called skill shares the caller's context, so a step that needs a fresh one dispatches a subagent instead, handing it pointers rather than pasted content.
 
 **Size.** A `SKILL.md` stays under about 100 lines, and detail goes into sibling files that the skill reads when it needs them. Repository specifics never appear in a skill: they come from `.agents/config.yml`.
 
@@ -12,7 +12,7 @@ User-invoked: `setup`, `grill`, `slice`, `build`, `retro`, `wait-what`. Model-in
 
 **One job.** A skill does one job. A second job that has its own trigger becomes a second skill.
 
-**Reference files.** A sibling file is linked from `SKILL.md` and never from another sibling, so every one sits one level deep. A reference file over 100 lines opens with a table of contents, which lets the agent see its scope when it reads only part of it.
+**Reference files.** Every sibling file is linked from `SKILL.md`, and one may link another that `SKILL.md` also links, so none sits more than one hop away. The exception is `build/styles/`, which holds data and is read rather than followed. A reference file over 100 lines opens with a table of contents, which lets the agent see its scope when it reads only part of it.
 
 **Scripts.** A script handles its own errors rather than leaving them to the agent. It gives each constant a reason, since a number the author cannot justify is one the agent cannot choose. The skill says whether the agent runs the script or reads it.
 
@@ -37,3 +37,7 @@ The writing guidance follows what the organisations that make the coding agents 
 ## Note, 2026-12-05
 
 The writing guidance lacked what the vendors publish about a description (what it says, third person, trigger words first, and when not to use the skill), one level of reference files with a table of contents past 100 lines, scripts that handle their own errors and justify their constants and are named as run or read, and one job per skill. A skill rewritten against the older text could comply with all of it and still be hard to trigger or to navigate.
+
+## Note, 2026-12-06
+
+The reference-file rule said a sibling is never linked from another sibling, which would have made `build` restate shared steps such as its checks in every command, whereas the vendors' concern is a deep chain an agent reads only partly. The Composition rule also lacked a way for two skills that must each work on their own to share a step without one calling the other.
