@@ -12,7 +12,7 @@
 | S3 | `grill` is rewritten against ADR 0008 | `scripts/gate.sh`, through `refresh-history.py --check` after `python3 evals/refresh-history.py` rewrites the recorded skill text | S2 | done | | #124 |
 | S4 | `slice` and its `GITHUB.md` are rewritten against ADR 0008 | `scripts/gate.sh`, as for S3 | S2 | done | | #125 |
 | S5 | ADR 0008's reference-file rule lets a reference file link another that `SKILL.md` also links and names `build/styles/` as the exception that holds data, and ADR 0008 lets two skills that must each work on their own each state a step they both run | `scripts/gate.sh`, as for S1 | S1 | done | | #126 |
-| S6 | `grilling`'s Rounds text is rewritten against ADR 0008, its general stop rule sits outside the findings section, and it words a findings round without deciding where each finding goes | `scripts/gate.sh`, as for S3 | S2 | todo | | #128 |
+| S6 | `grilling`'s Rounds text is rewritten against ADR 0008, its general stop rule sits outside the findings section, and it words a findings round without deciding where each finding goes | `scripts/gate.sh`, as for S3 | S2 | done | | #128 |
 | S7 | `challenge`, its `PLAN.md` and `CODE.md` are rewritten against ADR 0008 | `scripts/gate.sh`, as for S3 | S1 | done | | #117 |
 | S8 | `setup` is rewritten against ADR 0008 | `scripts/gate.sh`, as for S3 | S1 | done | | #118 |
 | S9 | `retro` is rewritten against ADR 0008 | `scripts/gate.sh`, as for S3 | S1 | done | | #119 |

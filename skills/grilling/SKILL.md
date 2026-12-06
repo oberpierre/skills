@@ -15,11 +15,11 @@ Ask the user until every decision this subject raises is made. A decision is an 
 
 ## Rounds
 
-Work in rounds. A round asks every question that can be answered now, numbered, each with your recommended answer. Then stop and wait for the user's answers before working out the next round.
+Work in rounds. A round asks every question that can be answered now, numbered, each with your recommended answer, then stops for the user's answers.
 
-A question whose answer depends on another question still open waits for a later round. After each round's answers, work out what they settled, what they made moot and what they opened. Ask only what they opened and what was waiting on them. A question an answer opened is the user's to decide like any other, so it goes into the next round with your recommendation rather than being settled by you. Never ask again what the user has decided.
+A question that depends on a question still open waits for a later round. After each round's answers, work out what they settled, made moot and opened. Ask what they opened and what was waiting on them, each with your recommendation, and never what the user already decided. Numbering continues across rounds.
 
-Every round uses this format, the first and every later one alike, and its numbering continues from the round before it:
+Use this format for every round:
 
 ```
 ❓ **Q1 – <short title>:** <the question, with the options where they matter>
@@ -31,17 +31,19 @@ Every round uses this format, the first and every later one alike, and its numbe
 Answer by number, and "yes" accepts a recommendation. I'll ask the next round, or list the decisions for you to confirm once nothing is open.
 ```
 
-When a recommendation rests on a fact about the repository or a tool, name where you found it, as `(evidence: <path>, <symbol or search string>)` or the command that showed it, so an unchecked premise shows. A recommendation that rests on no fact needs none.
+Word each question so that "yes" accepts your recommendation, and end every round with the closing line. A recommendation that rests on a fact about the repository or a tool names its source, as `(evidence: <path>, <symbol or search string>)` or the command that showed it.
 
-Word each question so that "yes" accepts your recommendation. End every round with that closing line. Answers to every question in a round are not a go-ahead to build, only material for the next round.
+Answers to a round are material for the next round, never a go-ahead to build.
 
-When nothing is open, stop asking. If a skill called for the grilling, go on with its next step, which lists the decisions. Otherwise list them for the user to confirm.
+## When nothing is open
+
+Stop asking. When a skill called this one, go on with that skill's next step. Otherwise list the decisions for the user to confirm.
 
 ## A challenge's findings
 
-When the subject is a challenge's findings, you word the round as follows:
+When the subject is a challenge's findings, word the round as follows. The caller says where each finding goes.
 
-- Word each finding that is a question with a title starting `Challenge:`.
-- Phrase a defect as "Fix as stated?" recommending yes, since a fact settles it.
+- Start the title of each finding that is a question with `Challenge:`.
+- Phrase a defect as "Fix as stated?", recommending yes.
 - Where a finding is wrong, recommend dismissing it and say why.
-- List the Minor findings under the round, headed `Minor findings`, with duplicates merged and an ID each in order, `M1`, `M2` and so on, for the user to pick from.
+- Merge duplicate Minor findings and give each an ID in order, `M1`, `M2` and so on.
