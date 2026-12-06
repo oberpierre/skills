@@ -24,7 +24,7 @@ Reply with the commits you made as `git log --oneline --reverse <Start>..HEAD` p
 
 `tdd` stops at the third failure of the gate per defect. The same rule covers every gate run of your own: fix the cause, run it again, and stop at the third failure after a change. Stop at once, spending no attempts, when you see that the defect contradicts the code.
 
-When you stop, commit nothing for the red defect and leave its changes in the working tree. Defects that went green earlier stay committed. Reply with the failing command, the output that matters, what was tried, the commits in `<Start>..HEAD`, and the kind of failure you believe it is:
+When you stop, commit nothing for the red defect and leave its changes in the working tree. Defects that went green earlier stay committed, and your reply names them, since `/revise` folds or rewords them later. Reply with the failing command, the output that matters, what was tried, the commits in `<Start>..HEAD`, and the kind of failure you believe it is:
 
 - **a defect in your own code**;
 - **a wrong premise**, where the defect contradicts what the code does: quote both sides and put the question the user must answer;
