@@ -8,11 +8,10 @@ Instructions for developing this plugin. They sit in `.claude/` because the plug
 - **Commits:** `arlo-features` as ADR 0003 describes, one behaviour per commit (ADR 0002).
   - Commits in this repository carry no `Co-Authored-By` trailer, whatever an attribution reminder says.
 - **Evals:** a skill's behaviour is pinned by eval cases in `evals/<skill>-*`, run only with `evals/run.sh <case>`, which grants the tools the case's first line names (`# allow-tools: …`) and runs it on the model its second line names (`# model: opus`), the one its author runs that skill on (`opus` for planning skills, `sonnet` for `build`). It pins which model a result came from, and asks nothing of users: a skill should work on any model.
-- **Eval budget:** evals spend the user's usage limit, which belongs to feature work, so no case runs live while a skill is being built (ADR 0010). `evals/run.sh` refuses to start once the last five hours' evals reached `EVAL_BUDGET_USD` (default $3). Never bypass the runner or raise the budget yourself: stop and ask.
+- **Eval budget:** evals spend the user's usage limit, which belongs to feature work, so no case runs live unless the user asks for it, and no release waits on a live run (ADR 0010). `evals/run.sh` refuses to start once the last five hours' evals reached `EVAL_BUDGET_USD` (default $3). Never bypass the runner or raise the budget yourself: stop and ask.
   - A slice writes its cases and checks each grader offline, against saved traces where they exist, otherwise against output that should pass it and output that should fail it.
   - A new property is graded on an existing case whose setup already reaches it. Two cases stay separate only when their setups cannot share one run.
-  - A commit made while a skill is built carries `!` until the pre-release eval run, since no case has run live and something is always unverified.
-  - The whole suite runs once before a release, starting with one case whose trace shows it ran on the models it was routed to. A later release runs `evals/run.sh --changed <previous release tag>`.
+  - A commit that changes a skill's behaviour carries `!`, since no case has run live on it.
   - When a run fails, read its kept trace and check the grader offline before rerunning anything. One judge split is not a finding until it repeats.
 
 ## Gotchas
