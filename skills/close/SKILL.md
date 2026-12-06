@@ -22,7 +22,7 @@ Do each step before any change, name each problem, and repair nothing yourself, 
 1. Read the plan's `**Branch:**` line and compare it with the branch you are on. Stop, naming the problem, when the plan has no `**Branch:**` line. When they differ, stop, naming the plan's branch as the one to switch to, since the branch lands from the branch the plan names.
 2. Call the Skill tool with `is-config-sane`. Stop, naming each problem it reports with its line, when it reports any, and say to run `/setup`, which repairs the file. Then read `gate`, `commit_style` and `tracker`, which is `markdown` when the key is missing. `commit_style` is a preset, `arlo`, `arlo-features`, `conventional` or `plain`, which is the file of that name in the `styles` folder of the `build` skill, a sibling of this skill's folder, or it is a path to a style file in the repository.
 3. Stop when `tracker` is `github` and `gh auth status` fails or `gh` is missing.
-4. Stop when the plan has no slices table, or its table has a status other than `todo`, `done` or `rework`, or `tracker` is `github` and the table has no `Issue` column, and then say to run `/slice`.
+4. Stop when the plan has no slices table, or its table has a status other than `todo`, `done` or `rework`, a slice id used twice, or a `Blocked by` that names a slice not in the table, or `tracker` is `github` and the table has no `Issue` column, and then say to run `/slice`.
 5. Run `git status --porcelain --untracked-files=no`, and stop, naming each file and saying to commit, stash or discard it, when a tracked file other than the plan has uncommitted changes.
 6. Read the default branch from `origin/HEAD`, and ask the user which branch it is and stop when it is not set.
 
