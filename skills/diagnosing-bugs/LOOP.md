@@ -15,7 +15,7 @@
 
 ## Tighten the loop
 
-Once you have a loop, **tighten** it:
+Once you have _a_ loop, **tighten** it:
 
 - Can I make it faster? (Cache setup, skip unrelated init, narrow the test scope.)
 - Can I make the signal sharper? (Assert on the specific symptom, not "didn't crash".)
@@ -23,7 +23,7 @@ Once you have a loop, **tighten** it:
 
 ## Non-deterministic bugs
 
-The goal is not a clean reproduction but a **higher reproduction rate**. Loop the trigger 100×, parallelise, add stress, narrow timing windows, inject sleeps. Keep raising the rate until the bug is debuggable.
+The goal is not a clean reproduction but a **higher reproduction rate**. Loop the trigger 100×, parallelise, add stress, narrow timing windows, inject sleeps. A 50%-flake bug is debuggable; 1% is not, so keep raising the rate until it's debuggable.
 
 ## When you genuinely cannot build a loop
 

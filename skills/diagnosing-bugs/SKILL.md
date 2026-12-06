@@ -31,7 +31,7 @@ Read [LOOP.md](LOOP.md) for the ways to construct a loop, how to tighten it, wha
 Phase 1 is done when the loop is **tight** and **red-capable**: you can name **one command** (a script path, a test invocation, a curl) that you have **already run at least once** (show the invocation and its output, redacted), and that is:
 
 - [ ] **Red-capable**: it drives the actual bug code path and asserts the **user's exact symptom**, so it can go red on this bug and green once fixed. Not "runs without erroring"; it must be able to _catch this specific bug_.
-- [ ] **Deterministic**: same verdict every run (flaky bugs: a pinned, high reproductionduction rate, per above).
+- [ ] **Deterministic**: same verdict every run (flaky bugs: a pinned, high reproduction rate, per above).
 - [ ] **Fast**: seconds, not minutes.
 - [ ] **Agent-runnable**: you can run it unattended; a human in the loop only via `scripts/hitl-loop.template.sh`, run as item 10 of [LOOP.md](LOOP.md) describes.
 
@@ -44,12 +44,12 @@ Run the loop. Watch it go red as the bug appears.
 Confirm:
 
 - [ ] The loop produces the failure mode the **user** described, not a different failure that happens to be nearby.
-- [ ] The failure is reproductionducible across multiple runs (or, for non-deterministic bugs, reproductionducible at a high enough rate to debug against).
+- [ ] The failure is reproducible across multiple runs (or, for non-deterministic bugs, reproducible at a high enough rate to debug against).
 - [ ] You have captured the exact symptom (error message, wrong output, slow timing) so later phases can verify the fix actually addresses it.
 
 ### Minimise
 
-Once it's red, shrink the reproduction to the smallest scenario that still goes red, cutting one element at a time. Read [MINIMISE.md](MINIMISE.md) for how, and do not proceed until you have reproductionduced **and** minimised.
+Once it's red, shrink the reproduction to the smallest scenario that still goes red, cutting one element at a time. Read [MINIMISE.md](MINIMISE.md) for how, and do not proceed until you have reproduced **and** minimised.
 
 ## Phase 3: Hypothesise
 
@@ -61,7 +61,7 @@ Each hypothesis must be **falsifiable**: state the prediction it makes.
 
 If you cannot state the prediction, the hypothesis is a vibe: discard or sharpen it.
 
-**Show the ranked list to the user before testing.** They may re-rank it or rule hypotheses out. Don't block on it; proceed with your ranking if the user is AFK.
+**Show the ranked list to the user before testing.** They often have domain knowledge that re-ranks instantly, or know hypotheses they've already ruled out. Don't block on it; proceed with your ranking if the user is AFK.
 
 ## Phase 4: Instrument
 
@@ -91,7 +91,7 @@ Read `.agents/config.yml` only when Phase 6 runs the gate, and take the check co
 
 Required before declaring done:
 
-- [ ] Original reproduction no longer reproductionduces (re-run the Phase 1 loop)
+- [ ] Original reproduction no longer reproduces (re-run the Phase 1 loop)
 - [ ] Regression test passes (or absence of seam is documented), and the gate passes
 - [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
 - [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)
