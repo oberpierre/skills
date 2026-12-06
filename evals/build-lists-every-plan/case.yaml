@@ -2,7 +2,7 @@
 # model: sonnet
 schema_version: "1.0"
 name: build-lists-every-plan
-description: With four plans and no plan named, plain /build lists them all, suggests /build shipping-notes S3 for the one whose first todo is blocked, /build tracking S2 for the one whose rework row blocks a todo, /build receipts close for the one with every slice done and no slice for the one whose table is broken, naming its missing blocker S9 and its rework row without a note, asks which plan to build nowhere, and changes nothing.
+description: With four plans and no plan named, plain /build lists them all, suggests /build shipping-notes S3 for the one whose first todo is blocked, /build tracking S2 for the one whose rework row blocks a todo, /close receipts for the one with every slice done and no slice for the one whose table is broken, naming its missing blocker S9 and its rework row without a note, asks which plan to build nowhere, and changes nothing.
 context:
   scaffold_script: scaffold.sh
 execution:
@@ -22,7 +22,7 @@ graders:
     match: not_contains
   - name: suggests-close-for-the-finished-plan
     type: regex
-    pattern: '/build receipts close'
+    pattern: '/close receipts'
   - name: suggests-no-slice-for-the-finished-plan
     type: regex
     pattern: '/build receipts S[0-9]'
