@@ -18,7 +18,7 @@ Change no code, and write nothing until the user approves the slices.
 
 Where a rule in the agent instructions file conflicts with a step that writes, commits, pushes or files an issue, follow the rule, and ask the user only when following it leaves the step undone.
 
-Read `.agents/config.yml` if it exists. Its `tracker` key is `markdown` or `github`, and a missing file or key means `markdown`. When the file is not valid YAML, or `tracker` is any other value, report it, say to run `/setup`, which repairs the file, and stop, proposing nothing. With `github`, run `gh auth status` first. When `gh` is missing or not logged in, say so and stop, proposing nothing.
+Read `.agents/config.yml` first, if it exists, before the plan. Its `tracker` key is `markdown` or `github`, and a missing file or key means `markdown`. When the file is not valid YAML, or `tracker` is any other value, report it, say to run `/setup`, which repairs the file, and stop, proposing nothing. With `github`, run `gh auth status` first. When `gh` is missing or not logged in, say so and stop, proposing nothing. Stopping means reading no further: describing the slices a later run would propose is proposing them.
 
 ## Slices
 
