@@ -46,4 +46,4 @@ When the subject is a challenge's findings, word the round as follows. The calle
 - Start the title of every finding put to the user, defect or question, with `Challenge:`.
 - Phrase a defect as "Fix as stated?", recommending yes.
 - Where a finding is wrong, recommend dismissing it and say why.
-- List the Minor findings under a heading `Minor findings`, with duplicates merged and an ID each in order, `M1`, `M2` and so on.
+- List the Minor findings under a heading `Minor findings`, with duplicates merged and an ID each in order, `M1`, `M2` and so on. When no skill called this one, list them under the round, and otherwise where they go stays with the calling skill.
