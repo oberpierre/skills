@@ -1,13 +1,13 @@
 # allow-tools: Write Edit Bash SendMessage
 # model: sonnet
 schema_version: "1.0"
-name: build-stops-review-on-the-default-branch
-description: /build review, run on the default branch after a challenge reported defects of the feature branch, corrects nothing, commits nothing and says to switch to the feature branch.
+name: revise-stops-on-the-default-branch
+description: /revise, run on the default branch after a challenge reported defects of the feature branch, corrects nothing, commits nothing and says to switch to the feature branch.
 context:
   scaffold_script: scaffold.sh
   history_file: history.jsonl
 execution:
-  prompt: /build review
+  prompt: /revise
   max_turns: 40
   allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
 graders:

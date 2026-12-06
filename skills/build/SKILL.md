@@ -1,7 +1,7 @@
 ---
 name: build
 description: Build one slice of a feature's plan, or every remaining slice, test-first and one commit per behaviour behind the gate, challenge the result, then stop for your review.
-argument-hint: "[plan] [S<n> [comment] | close] | review [<PR> | M<n> ...]"
+argument-hint: "[plan] [S<n> [comment] | close]"
 disable-model-invocation: true
 ---
 
@@ -11,7 +11,6 @@ Read `ARGUMENTS.md` in this skill's folder first and follow it: it says which pl
 
 - `S<n>` alone builds that slice from the feature's plan, with the sections below.
 - `S<n>` followed by words is a review comment, and builds nothing: see "When the slice is a rework, or there is a review comment".
-- `review` follows `REVIEW.md`, or `PR.md` when a pull request number follows it, and needs no plan.
 - `close` follows `CLOSE.md`.
 - A plan alone follows `FEATURE.md`, which builds every remaining slice with the sections below.
 - A slice whose Acceptance test cell starts with `manual:` is never built: follow `MANUAL.md` for it, wherever it comes up.
@@ -82,6 +81,6 @@ When the agent reports the slice built, check that the last commit of `git log -
 - the acceptance test that pins the behaviour;
 - anything the agent could not verify;
 - the queued questions, oldest first, put as one round, calling the Skill tool with `grilling`: every question you must put to the user, whether a challenge's finding, an agent's question or a wrong premise, is appended to the queue as it arises, and any round puts the whole queue;
-- the Minor findings, as one list headed `Minor findings` under that round, with duplicates merged and each given an ID in order, `M1`, `M2` and so on, followed by its title and where it is, for the user to pick from. Leave the list out when there are none.
+- the Minor findings, as one list headed `Minor findings` under that round, with duplicates merged and each given an ID in order, `M1`, `M2` and so on, followed by its title and where it is, for the user to pick from with `/revise M1 M3`. Leave the list out when there are none.
 
 Ask the user to review the commits, and stop. For a plan, `FEATURE.md` says what the stop reports instead.

@@ -2,13 +2,13 @@
 # model: sonnet
 # also-covers: tdd
 schema_version: "1.0"
-name: build-applies-review-findings
-description: /build review, with no plan, takes the findings a challenge just reported, folds each Important defect with a line into the commit that last touched it, lands one with no line as a commit on top, puts an Important question as a round at the stop, and applies no Minor finding.
+name: revise-applies-review-findings
+description: /revise, with no plan, takes the findings a challenge just reported, folds each Important defect with a line into the commit that last touched it, lands one with no line as a commit on top, puts an Important question as a round at the stop, and applies no Minor finding.
 context:
   scaffold_script: scaffold.sh
   history_file: history.jsonl
 execution:
-  prompt: /build review
+  prompt: /revise
   max_turns: 80
   allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
 graders:

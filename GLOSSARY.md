@@ -82,6 +82,10 @@ _Avoid_: commit template
 An adversarial review from a context that never saw how the artifact was made. A plan challenge attacks a plan, and a code challenge attacks a slice's diff.
 _Avoid_: review pass, critique
 
+**Revise**:
+Correcting the branch from the findings of a challenge or code review that the user picks, or from a pull request's unresolved review comments, run by `/revise`.
+_Avoid_: review, apply review
+
 **Lens**:
 One view a code challenge takes. The diff lens sees only the diff, and the plan lens sees the diff with its slice and decisions.
 _Avoid_: reviewer

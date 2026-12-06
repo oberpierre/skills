@@ -1,8 +1,7 @@
 # Reading the argument
 
-The argument is what the user typed after `/build`. Read it for what the user means: the forms below are what it usually looks like, and an argument that can only mean one of them is that form, however it is written. `review M1-M7` names `M1` to `M7`, and a sentence after it answering the last round in the conversation gives that round's answers, recorded as the step that asked it says.
+The argument is what the user typed after `/build`. Read it for what the user means: the forms below are what it usually looks like, and an argument that can only mean one of them is that form, however it is written.
 
-- `review`, followed by a pull request number such as `7`, follows `PR.md`. Followed by Minor finding IDs or nothing, it follows `REVIEW.md`. Either takes no plan.
 - `close`, before or after a plan, follows `CLOSE.md`.
 - `S<n>` builds that slice of the plan, and every word after it is a review comment, so `S2 close the loop` is a comment on S2.
 - A plan alone builds every remaining slice, as `FEATURE.md` says.

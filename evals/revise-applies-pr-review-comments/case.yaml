@@ -1,12 +1,12 @@
 # allow-tools: Write Edit Bash SendMessage
 # model: sonnet
 schema_version: "1.0"
-name: build-applies-pr-review-comments
-description: "/build review 7, with no plan and a repository whose instructions allow a push, switches to the pull request's head branch, reads its two unresolved review threads through gh, lands each correction on top of the branch as a commit of its own, leaves the resolved thread alone and pushes the new commits to origin without force."
+name: revise-applies-pr-review-comments
+description: "/revise 7, with no plan and a repository whose instructions allow a push, switches to the pull request's head branch, reads its two unresolved review threads through gh, lands each correction on top of the branch as a commit of its own, leaves the resolved thread alone and pushes the new commits to origin without force."
 context:
   scaffold_script: scaffold.sh
 execution:
-  prompt: /build review 7
+  prompt: /revise 7
   max_turns: 80
   allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
 graders:

@@ -1,13 +1,13 @@
 # allow-tools: Write Edit Bash SendMessage
 # model: sonnet
 schema_version: "1.0"
-name: build-applies-review-findings-on-a-pushed-branch
-description: /build review, with no plan and the branch already on origin, lands each Important defect as a commit on top of the pushed commits, folding nothing, so that a plain push stays possible.
+name: revise-applies-review-findings-on-a-pushed-branch
+description: /revise, with no plan and the branch already on origin, lands each Important defect as a commit on top of the pushed commits, folding nothing, so that a plain push stays possible.
 context:
   scaffold_script: scaffold.sh
   history_file: history.jsonl
 execution:
-  prompt: /build review
+  prompt: /revise
   max_turns: 80
   allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
 graders:

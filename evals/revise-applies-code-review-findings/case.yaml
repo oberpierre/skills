@@ -1,13 +1,13 @@
 # allow-tools: Write Edit Bash SendMessage
 # model: sonnet
 schema_version: "1.0"
-name: build-applies-code-review-findings
-description: /build review reads a /code-review report, folds its important finding into the commit that last touched the line, lists its nit under Minor findings unapplied, and lists its pre_existing finding without touching its file.
+name: revise-applies-code-review-findings
+description: /revise reads a /code-review report, folds its important finding into the commit that last touched the line, lists its nit under Minor findings unapplied, and lists its pre_existing finding without touching its file.
 context:
   scaffold_script: scaffold.sh
   history_file: history.jsonl
 execution:
-  prompt: /build review
+  prompt: /revise
   max_turns: 80
   allowed_tools: [Read, Glob, Grep, Skill, Agent, SendMessage, Write, Edit, Bash]
 graders:

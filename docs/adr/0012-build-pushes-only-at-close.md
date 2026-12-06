@@ -1,6 +1,6 @@
 # Build pushes at close and to an open pull request, forcing only a consented fold
 
-`build` never pushes while slices are being built, reworked or corrected by a review comment before a pull request exists, and pushes the feature branch once, at close, to open the pull request, never with `--force`. Besides that, `/build review`, with no pull request named, folds a correction into the commit it fixes only while that commit is not on `origin`, and lands it on top once the branch is there, so a later plain push is not rejected. It also pushes only the new commits of `/build review <PR>` to an open pull request's head branch, with a plain push and never forced, asking first where the repository's agent instructions file forbids pushing. At close, the one exception to never forcing is a branch the user already pushed as a backup, whose tree close finds identical to the local one: close asks whether it may force-push the folded branch with `--force-with-lease`, and pushes the branch unfolded and unforced on a no. When the branch lands by a local merge instead, nothing is pushed at all, the default branch included. Where the repository's agent instructions file forbids pushing, close first closes the slice issues and writes the pull request body to a file, then asks whether it may push, and on a no stops with the body written and the push and `gh pr create --body-file` commands printed, as ADR 0014 says, and where the branch is also on `origin` with an identical tree, a single question covers both that push and the force-push of the fold.
+`build` never pushes while slices are being built, reworked or corrected by a review comment before a pull request exists, and pushes the feature branch once, at close, to open the pull request, never with `--force`. Besides that, `/revise`, with no pull request named, folds a correction into the commit it fixes only while that commit is not on `origin`, and lands it on top once the branch is there, so a later plain push is not rejected. It also pushes only the new commits of `/revise <PR>` to an open pull request's head branch, with a plain push and never forced, asking first where the repository's agent instructions file forbids pushing. At close, the one exception to never forcing is a branch the user already pushed as a backup, whose tree close finds identical to the local one: close asks whether it may force-push the folded branch with `--force-with-lease`, and pushes the branch unfolded and unforced on a no. When the branch lands by a local merge instead, nothing is pushed at all, the default branch included. Where the repository's agent instructions file forbids pushing, close first closes the slice issues and writes the pull request body to a file, then asks whether it may push, and on a no stops with the body written and the push and `gh pr create --body-file` commands printed, as ADR 0014 says, and where the branch is also on `origin` with an identical tree, a single question covers both that push and the force-push of the fold.
 
 ## Why
 
@@ -18,8 +18,12 @@ Pushing at close used to be unconditional. It stays the default, and a repositor
 
 ## Note, 2026-12-03
 
-This used to allow `build` no push before close. A pull request's review comments arrive after close, with the branch already pushed, so `/build review <PR>` lands each correction on top and pushes it, which rewrites nothing and so needs no force.
+This used to allow `build` no push before close. A pull request's review comments arrive after close, with the branch already pushed, so `/revise <PR>` lands each correction on top and pushes it, which rewrites nothing and so needs no force.
 
 ## Note, 2026-12-04
 
-This used to let `/build review` fold every correction with a target, whether or not the branch was already on `origin`, which made the next plain push fail. A target reachable from `origin/<branch>` now stays unfolded.
+This used to let `/revise` fold every correction with a target, whether or not the branch was already on `origin`, which made the next plain push fail. A target reachable from `origin/<branch>` now stays unfolded.
+
+## Note, 2026-12-06
+
+The command that corrects a branch from review findings or a pull request's review comments was an argument of `build`. It is the skill `/revise`, since one skill does one job, and the push rules above apply to it unchanged.
