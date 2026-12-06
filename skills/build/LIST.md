@@ -1,6 +1,6 @@
 # Listing the slices
 
-Plain `/build` changes nothing. Read only the plans, which are the plan `ARGUMENTS.md` resolved or, when several exist and none was named, every plan under `docs/work/`. Read no config, create no branch, start no agent and commit nothing. With several plans, group the listing by plan, naming each, and ask no question.
+Plain `/build` changes nothing. Read only the plans: the one `ARGUMENTS.md` resolved or, when several exist and none was named, every plan under `docs/work/`. Read no config, create no branch, start no coding agent and commit nothing. With several plans, group the listing by plan, naming each.
 
 List every row of a plan's slices table, in the table's order, one line each: the slice id, its status as `todo`, `done` or `rework`, and the behaviour's first clause.
 

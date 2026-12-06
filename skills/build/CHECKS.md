@@ -1,22 +1,22 @@
 # Before building
 
-Every command of `build` runs the checks it needs from this file and builds nothing until they pass. Name each problem, say what to change, and repair nothing yourself, since a repair would change what the user approved.
+Run the checks the command needs, and build nothing until they pass. Name each problem and say what to change. Repair nothing yourself, since a repair would change what the user approved.
 
 ## The config
 
-Call the Skill tool with `is-config-sane`. Stop, naming each problem it reports with its line, when it reports any, and say to run `/setup`, which repairs the file. Then read the keys:
+Call the Skill tool with `is-config-sane`. When it reports a problem, stop, name each with its line and say to run `/setup`. Then read the keys:
 
-- `gate` is the command that checks the whole repository. A commit is made only when it passes.
+- `gate` is the command that checks the whole repository. Commit only when it passes.
 - `commit_style` names a preset, `arlo`, `arlo-features`, `conventional` or `plain`, which is the file of that name in the `styles` folder beside this skill, or a path to a style file in the repository.
 - `build_model` is the model the coding agent runs on, `sonnet` when the key is missing.
 - `e2e`, when present, is a command like `gate`.
 - `tracker` is `markdown` or `github`, `markdown` when the key is missing.
 
-Stop, naming the problem, when `tracker` is `github` and `gh auth status` fails or `gh` is missing. This concerns the environment, so `/setup` cannot repair it. An unknown `build_model` cannot be checked in advance, so when the coding agent fails to start on it, stop with that error.
+Stop, naming the problem, when `tracker` is `github` and `gh auth status` fails or `gh` is missing, since `/setup` cannot repair the environment. When the coding agent fails to start on an unknown `build_model`, stop with that error.
 
 ## The plan
 
-Read the plan's slices table and its `**Branch:**` line. Stop, naming each problem and building nothing, when:
+Read the plan's slices table and its `**Branch:**` line. Stop, naming each problem, when:
 
 - the plan has no `**Branch:**` line or no slices table;
 - the table breaks the rules `slice` sets for it, which are a missing column, a status other than `todo`, `done` or `rework`, an id used twice, or a `Blocked by` that names a slice that is not in the table. A `manual:` Acceptance test cell is no break;
@@ -28,7 +28,7 @@ A slice named by id must be `todo` or `rework`, and a plan builds every slice th
 
 ## The working tree
 
-Run `git status --porcelain --untracked-files=no`, and stop, building nothing, when a file other than the plan has uncommitted changes. The plan is exempt because its uncommitted edits are your own decision-log answers, which the coding agent commits next, and untracked files are exempt because `reset --hard` leaves them alone. Name each file and say to commit, stash or discard the changes, since `reset --hard` would erase them, a red-gate attempt a previous build left in a tracked file included. Touch nothing yourself.
+Run `git status --porcelain --untracked-files=no`, and stop when a file other than the plan has uncommitted changes. The plan is exempt because its uncommitted edits are your own decision-log answers, and untracked files are exempt because `reset --hard` leaves them alone. Name each file and say to commit, stash or discard the changes, since `reset --hard` would erase them. Touch nothing yourself.
 
 ## The branch
 
